@@ -1,0 +1,43 @@
+name: atlas-jdg
+services:
+  postgres:
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Uruchom 00_Infrastruktura/config/init_env.py}
+      POSTGRES_USER: ${POSTGRES_USER:?Uruchom 00_Infrastruktura/config/init_env.py}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Uruchom 00_Infrastruktura/config/init_env.py}
+    ports:
+      - "127.0.0.1:${PG_PORT:-55433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  jupyter:
+    build: .
+    user: "${DS_UID:-1000}:${DS_GID:-1000}"
+    init: true
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:?Uruchom 00_Infrastruktura/config/init_env.py}
+      PGUSER: ${POSTGRES_USER:?Uruchom 00_Infrastruktura/config/init_env.py}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Uruchom 00_Infrastruktura/config/init_env.py}
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:?Uruchom 00_Infrastruktura/config/init_env.py}
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8890}:8888"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./00_Infrastruktura/tests:/workspace/00_Infrastruktura/tests:ro,Z
+      - ./00_Infrastruktura/notebooks:/workspace/00_Infrastruktura/notebooks:Z
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8888/login', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 25
+volumes:
+  pgdata: {}
