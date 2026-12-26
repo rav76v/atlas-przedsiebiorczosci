@@ -36,3 +36,15 @@ Suma kontrolna wykrywa zmianę bajtów względem zapisanej wartości. Sama nie p
 Skrypt `migawka.py` odwołuje się do oryginalnego drzewa Git i sprawdza relację przodka. Historyczne polecenia `git diff` z identyfikatorami archiwum mają sens tylko w tamtym repozytorium. Nie podstawiamy w ich miejsce identyfikatorów Atlasu. Do prezentacji służą istniejące prognozy i zapisane wyniki. Testu nie uruchamia się ponownie.
 
 Nowa dokumentacja i zmiany w konfiguracji uruchomienia należą do wydania. Nie zmieniają historycznych decyzji badawczych. Zakres udziału właściciela, ChatGPT i Codex przedstawia [opis projektu](../README.md).
+
+## Kontrola plików źródłowych
+
+[Lista sum SHA-256](ARCHIWUM.sha256) wskazuje 129 plików do zachowania w oryginalnej postaci. Obejmuje m.in. materiały BDL, wyniki walidacji, prognozy i ranking, zapis oceny oraz wszystkie ścieżki z pól `zrodla` i `sha256` w manifestach treningu i otwarcia. Lista powstała ze spisu rewizji źródłowej przed kopiowaniem tych plików.
+
+Po przeniesieniu kompletu uruchom w katalogu głównym wydania na Linuksie
+
+```bash
+sha256sum --check --strict --quiet docs/ARCHIWUM.sha256
+```
+
+Kod wyjścia 0 potwierdza zgodność wszystkich pozycji. Do czasu włączenia plików do gałęzi kontrola zgłosi braki. Nie pomijaj brakujących plików przy odbiorze. Ta dodatkowa kontrola uzupełnia oryginalne manifesty. Nie obejmuje prywatnych pakietów modeli ani całej dokumentacji wydania.
