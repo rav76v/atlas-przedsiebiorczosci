@@ -27,3 +27,5 @@ W symulacji decyzji z 31 grudnia 2024 r. wykorzystano dane dostępne do 2023 r. 
 Wydanie powstało na podstawie wcześniejszego projektu badawczego. Właściciel określił zakres projektu i zatwierdzał decyzje metodologiczne, wybór finalistów, zamrożenie prognoz oraz otwarcie testu. W dyskusji nad problemami, hipotezami i interpretacją korzystał z ChatGPT. Codex uczestniczył w projektowaniu rozwiązań, tworzył kod, notebooki, testy i dokumentację, wykonywał obliczenia oraz przygotowywał commity.
 
 Historia tego repozytorium pokazuje prace nad wydaniem zaliczeniowym i portfolio. Oryginalna historia badań pozostaje w prywatnym archiwum.
+
+[Historia badań i zakres kontroli wydania](docs/POCHODZENIE_WYDANIA.md)
