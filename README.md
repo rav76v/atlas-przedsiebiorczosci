@@ -4,7 +4,18 @@
 
 Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
 
-> **Wydanie w przygotowaniu.** Badania i jednorazowy test 2025 zostały zakończone. Kolejne zmiany w tym repozytorium dokumentują przenoszenie i sprawdzanie wyników. Ten etap obejmuje podstawy wydania. Kod aplikacji i dane będą dostępne w kolejnych etapach.
+> **Wydanie w przygotowaniu.** Badania i jednorazowy test 2025 zostały zakończone. Na tym etapie można uruchomić środowisko analityczne i obejrzeć wyniki notebooka 00. Dane i aplikacja będą włączane w kolejnych etapach.
+
+## Pierwsze uruchomienie
+
+Z Dockerem, Compose, GNU Make i Pythonem 3.11+ uruchom w katalogu projektu
+
+```sh
+make test-infra
+make status
+```
+
+[Instrukcja środowiska](00_Infrastruktura/README.md) wyjaśnia logowanie do JupyterLab i połączenie z PostgreSQL. [Notebook 00](00_Infrastruktura/notebooks/00_Sprawdzenie_srodowiska.ipynb) pokazuje, jak sprawdzić wymiary panelu, kody TERYT oraz dostępność pomiarów. Zapisane wyniki można czytać bez Dockera. Do ponownego wykonania komórek potrzebny będzie panel z kolejnego etapu. Usługi zatrzymasz przez `make stop`.
 
 ## Trzy pytania o gminę
 
