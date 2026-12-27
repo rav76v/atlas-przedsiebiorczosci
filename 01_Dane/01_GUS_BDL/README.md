@@ -4,6 +4,8 @@ Wydanie **bdl-v1** obejmuje lata 2012–2025. Jeden wiersz odpowiada jednej gmin
 
 [Źródło, licencja i pochodzenie plików](docs/ZRODLO_I_LICENCJA.md) · [Manifest podgrup i adresów GUS](processed/bdl-v1/manifest.json) · [Raport jakości](docs/JAKOSC_BDL_V1.md)
 
+[Sześć lekcji w Pandas](notebooks/README.md) · [Dlaczego wpisy w REGON mogą obejmować zawieszone działalności](../00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md)
+
 ## Jak czytam to wydanie
 
 Najpierw zaglądam do [słownika](processed/bdl-v1/slownik.csv). Dla wybranej kolumny sprawdzam, co mierzy, w jakiej jednostce i od kiedy są dostępne wartości. Na przykład w kolumnie `przedsiebiorcy` znajduje się liczba osób na koniec roku. W `rejestracje` liczę zdarzenia z całego roku. Te dwie liczby odpowiadają na różne pytania.
