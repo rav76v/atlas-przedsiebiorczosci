@@ -4,7 +4,7 @@
 
 Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
 
-> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL i notebooki 00–08. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
+> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL, notebooki 00–08 oraz pięć analiz gospodarki. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
 
 ## Pierwsze uruchomienie
 
@@ -39,6 +39,12 @@ make sprawdz-bdl
 Do tej kontroli wystarcza GNU Make i Python 3.11+. Skrypt wykorzystuje archiwa z Git i w katalogu tymczasowym buduje siedem plików. Sprawdza 45 sum kontrolnych w próbie gmin, a następnie porównuje każdy odtworzony plik z wydaniem. Działa bez pobierania danych i bez uruchamiania modeli.
 
 [GUS BDL, dane z 2 grudnia 2026 r.](01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md) · [Jakość i porównywalność](01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md) · [Co zmieniają zawieszenia działalności](01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md)
+
+## Poznaj gospodarkę gmin
+
+W 2024 r. na 1000 mieszkańców Polski przypadało **100,23** przedsiębiorcy w rejestrze. Mediana dla gmin wyniosła **77,34**. [Przewodnik po dziesięciu notebookach](02_Analiza_gospodarki/README.md) wyjaśnia różnicę i prowadzi przez strukturę branżową, zmiany w czasie, specjalizacje oraz zależności społeczno-gospodarcze.
+
+Na początek sprawdź, [jak dodatnie saldo rejestracji może towarzyszyć spadkowi stanu](02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/README.md). Funkcje liczące wskaźniki przetestujesz przez `make test-analizy` bez uruchamiania treningu.
 
 ## Trzy pytania o gminę
 

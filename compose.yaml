@@ -38,6 +38,13 @@ services:
       # Odtwarzanie pełnego panelu. Notebooki zapisują tylko własne pliki robocze.
       - ./01_Dane:/workspace/01_Dane:ro,Z
       - ./01_Dane/01_GUS_BDL/notebooks:/workspace/01_Dane/01_GUS_BDL/notebooks:Z
+      # W analizach zapisujemy tylko notebooki. Moduły wskaźników są chronione.
+      - ./02_Analiza_gospodarki:/workspace/02_Analiza_gospodarki:ro,z
+      - ./02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/notebooks:Z
+      - ./02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/notebooks:Z
+      - ./02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/notebooks:Z
+      - ./02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/notebooks:Z
+      - ./02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks:Z
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8888/login', timeout=3).close()"]
       interval: 5s

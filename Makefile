@@ -1,7 +1,7 @@
 # Samo "make" wyświetla pomoc. Każdy cel używa projektu Atlasu.
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane
+.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy
 DC = docker compose -p atlas -f compose.yaml -f compose.rozwoj.yaml
 DR = $(DC) --profile rozwoj
 ROZWOJ = $(DR) run --rm --no-deps -T rozwoj python
@@ -19,6 +19,7 @@ help:
 	@echo 'make test-jakosc Uruchom testy jakości i notebook 08 w izolacji'
 	@echo 'make sql         Zweryfikuj próbny import wycinka do osobnej bazy'
 	@echo 'make test-dane   Sprawdź pełny panel i importer w tabelach tymczasowych'
+	@echo 'make test-analizy Sprawdź wskaźniki gospodarcze bez dopasowania modeli'
 	@echo 'make stop        Zatrzymaj usługi z zachowaniem wolumenu'
 
 setup:
@@ -59,6 +60,15 @@ sql: validate
 
 test-dane: up
 	$(PY) -m pytest -q -p no:cacheprovider $(GUS)/tests/test_panel.py 01_Dane/database/test_import_gus.py
+
+test-analizy: setup
+	$(DC) build jupyter
+	$(DC) run --rm --no-deps --pull never -T jupyter python -m pytest -q -p no:cacheprovider \
+		02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/tests \
+		02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/tests \
+		02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/tests \
+		02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/tests \
+		02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/tests
 
 stop:
 	$(DR) stop
