@@ -4,7 +4,7 @@
 
 Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
 
-> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS i notebooki 00–06. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
+> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL i notebooki 00–08. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
 
 ## Pierwsze uruchomienie
 
@@ -17,7 +17,18 @@ make test-infra
 make status
 ```
 
-[Instrukcja środowiska](00_Infrastruktura/README.md) wyjaśnia logowanie do JupyterLab i połączenie z PostgreSQL. Otwórz [lekcje 01–06](01_Dane/01_GUS_BDL/notebooks/README.md), aby prześledzić drogę od 15 eksportów GUS do jednego panelu. Usługi zatrzymasz przez `make stop`.
+[Instrukcja środowiska](00_Infrastruktura/README.md) wyjaśnia logowanie do JupyterLab i połączenie z PostgreSQL. Otwórz [lekcje 01–08](01_Dane/01_GUS_BDL/notebooks/README.md), aby prześledzić drogę od 15 eksportów GUS do jednego panelu. Usługi zatrzymasz przez `make stop`.
+
+## Kontrola danych przed modelowaniem
+
+| Polecenie | Co sprawdza |
+|---|---|
+| `make validate` | 22 reguły dla lat 2012–2023 i porównanie raportu z oryginałem |
+| `make test-jakosc` | Błędne kopie danych, izolację i ćwiczenie 08 w osobnym jądrze |
+| `make sql` | Po walidacji próbny import 29 734 wierszy w osobnej bazie w pamięci |
+| `make test-dane` | Pełny panel i próbne operacje SQL w tymczasowych tabelach |
+
+[Opis rozdzielenia środowisk](01_Dane/README.md) · [Próba importu i zasady trwałego zapisu](01_Dane/database/README.md)
 
 ## Odtworzenie i sprawdzenie
 
