@@ -1,7 +1,7 @@
 # Samo "make" wyświetla pomoc. Każdy cel używa projektu Atlasu.
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc
+.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane
 DC = docker compose -p atlas -f compose.yaml -f compose.rozwoj.yaml
 DR = $(DC) --profile rozwoj
 ROZWOJ = $(DR) run --rm --no-deps -T rozwoj python
@@ -17,6 +17,8 @@ help:
 	@echo 'make data        Odtwórz wycinek 2012–2023 z archiwów GUS'
 	@echo 'make validate    Sprawdź jakość wycinka i porównaj raport ze wzorcem'
 	@echo 'make test-jakosc Uruchom testy jakości i notebook 08 w izolacji'
+	@echo 'make sql         Zweryfikuj próbny import wycinka do osobnej bazy'
+	@echo 'make test-dane   Sprawdź pełny panel i importer w tabelach tymczasowych'
 	@echo 'make stop        Zatrzymaj usługi z zachowaniem wolumenu'
 
 setup:
@@ -49,6 +51,14 @@ validate: wycinek
 test-jakosc: validate
 	$(ROZWOJ) -m pytest -q -p no:cacheprovider $(GUS)/tests/test_jakosc.py $(GUS)/tests/test_izolacja.py
 	$(ROZWOJ) -m jupyter nbconvert --execute --to notebook --stdout $(GUS)/notebooks/08_Walidacja_jakosci_danych.ipynb >/dev/null
+
+sql: validate
+	@set -e; trap '$(DR) stop postgres-proba' EXIT; \
+	$(DR) up -d --wait postgres-proba; \
+	$(ROZWOJ) 01_Dane/database/proba_rozwojowa.py
+
+test-dane: up
+	$(PY) -m pytest -q -p no:cacheprovider $(GUS)/tests/test_panel.py 01_Dane/database/test_import_gus.py
 
 stop:
 	$(DR) stop
