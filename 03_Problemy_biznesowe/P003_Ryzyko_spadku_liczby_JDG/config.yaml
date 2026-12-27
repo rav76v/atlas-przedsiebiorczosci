@@ -1,0 +1,16 @@
+ziarno: 42
+strojenie: [2017, 2018]
+walidacja: [2020, 2021, 2022, 2023]
+koszt_fn: 3
+koszt_fp: 1
+min_poprawa: 0.10
+min_czulosc: 0.70
+limit_alarmow: 0.20
+top_pct: 10
+krok_progu_pct: 2
+parametry:
+  logit: [0.1, 1.0]
+  drzewo: [4, 7]
+  las: [6, 10]
+min_samples_leaf: 20
+n_estimators: 40

@@ -1,0 +1,9 @@
+ziarno: 42
+strojenie: [2017, 2018]
+walidacja: [2020, 2021, 2022, 2023]
+granice_ludnosci: [5000, 20000, 100000]
+minimum_poprawy_pct: 10
+prog_powierzchni_pct: 1
+liscie: [2, 12]
+las: {n_estimators: 32, max_depth: 10, max_features: 1.0, n_jobs: 1}
+boosting: {n_estimators: 40, max_depth: 2, learning_rate: 0.08, loss: squared_error}
