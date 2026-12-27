@@ -1,6 +1,16 @@
 # Środowisko analityczne Atlasu
 
-Kod komórek wykonuje jądro Pythona w kontenerze `jupyter`. Przeglądarka wyświetla JupyterLab. Osobny serwer `postgres` udostępnia bazę danych. Obie usługi działają w lokalnej sieci projektu `atlas-jdg`.
+Kod komórek wykonuje jądro Pythona w kontenerze `jupyter`. Przeglądarka wyświetla JupyterLab. Osobny serwer `postgres` udostępnia bazę danych. Obie usługi działają w lokalnej sieci projektu `atlas`.
+
+## Nazwy środowisk
+
+Nazwa projektu Compose to `atlas`. Domyślnie tworzy sieć `atlas_default`, kontenery `atlas-jupyter-1` i `atlas-postgres-1` oraz wolumen `atlas_pgdata`. Baza i użytkownik nazywają się `atlas`. Nazwa **Atlas JDG** opisuje pilotaż. Dla niezależnego środowiska demonstracyjnego zarezerwowano nazwę `atlas-demo`.
+
+### Przejście z wcześniejszej wersji
+
+Przy nowym klonie ten punkt można pominąć. Przy aktualizacji istniejącej kopii zatrzymaj poprzednie usługi, aby zwolnić porty, i zachowaj dotychczasowe ustawienia w bezpiecznym miejscu. Przed pierwszym startem sprawdź w lokalnym `.env` wartości `POSTGRES_DB=atlas` i `POSTGRES_USER=atlas`. Inicjalizator nigdy nie nadpisuje istniejącego pliku.
+
+Zmiana nazwy projektu Compose tworzy odrębny wolumen. Dawny wolumen pozostaje na dysku. Jeżeli zawiera własne dane, wykonaj i zweryfikuj ich kopię przed przeniesieniem. Zmiana zmiennych w pliku konfiguracyjnym nie zmienia ról ani nazw baz we wcześniej utworzonym klastrze. Nie podłączaj obu instalacji do tych samych plików PostgreSQL.
 
 ## Pierwsze uruchomienie
 

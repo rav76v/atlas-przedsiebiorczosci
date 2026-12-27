@@ -2,7 +2,7 @@
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
 .PHONY: help setup up status test-infra sprawdz-bdl stop
-DC = docker compose -p atlas-jdg -f compose.yaml
+DC = docker compose -p atlas -f compose.yaml
 PY = $(DC) exec -T jupyter python
 
 help:
