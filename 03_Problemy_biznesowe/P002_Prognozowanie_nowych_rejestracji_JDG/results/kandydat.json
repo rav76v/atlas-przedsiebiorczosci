@@ -1,0 +1,96 @@
+{
+  "kandydat_ml": "B_las",
+  "sukces": false,
+  "lisc": 2,
+  "etykiety_do": 2023,
+  "n": 24640,
+  "kolumny": [
+    "przedsiebiorcy",
+    "rejestracje",
+    "wyrejestrowania",
+    "ludnosc",
+    "wiek_prod",
+    "bezrobotni",
+    "powierzchnia_ha",
+    "przyrost_naturalny",
+    "zmiana_rej",
+    "typowe_rej",
+    "rej_na_1000",
+    "gestosc_zaludnienia",
+    "wiek_prod_pct",
+    "bezrobotni_na_100_prod",
+    "udzial_stan_F",
+    "udzial_stan_G",
+    "udzial_stan_I",
+    "hhi",
+    "cr3_pct"
+  ],
+  "parametry": {
+    "bootstrap": true,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 12,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 48,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "konfiguracja": {
+    "ziarno": 42,
+    "strojenie": [
+      2017,
+      2018
+    ],
+    "walidacja": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "liscie": [
+      2,
+      12
+    ],
+    "las": {
+      "n_estimators": 48,
+      "max_depth": 12,
+      "max_features": 1.0,
+      "n_jobs": 1
+    },
+    "boosting": {
+      "n_estimators": 60,
+      "max_depth": 3,
+      "learning_rate": 0.08,
+      "loss": "squared_error"
+    },
+    "segmentacja": {
+      "n_clusters": 3,
+      "n_init": 20,
+      "max_iter": 300,
+      "algorithm": "lloyd",
+      "init": "k-means++",
+      "tol": 0.0001
+    },
+    "minimum_poprawy_pct": 10,
+    "limit_sumy_pct": 5
+  },
+  "python": "3.13.18",
+  "sklearn": "1.10.0",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "panel_sha256": "54cd4850bfcbba28fbd57c1aa08f05619721089eb1cde8ead252ed1676d1fb94",
+  "test_wykonany": false,
+  "sekundy": 38.44686022199858,
+  "bajty": 6317314
+}

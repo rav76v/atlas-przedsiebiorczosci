@@ -8,6 +8,7 @@ Historia Git Atlasu dokumentuje dobór materiałów, ich przeniesienie, dostosow
 
 | Commit | Znaczenie |
 |---|---|
+| `54c046a` | Wersja odniesienia przed korektą populacji TERYT. Pierwotne prognozy walidacyjne P002 w Atlasie są zgodne bajtowo z tą wersją |
 | `aad8737` | Stan projektu z regułą wyboru pięciu finalistów po walidacji |
 | `3e29193` | Zatwierdzenie protokołu i zgoda na trening przed poznaniem wyników |
 | `805d4ea` | Wersja kodu wskazana przez manifest treningu |
