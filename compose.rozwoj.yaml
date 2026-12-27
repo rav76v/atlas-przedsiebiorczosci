@@ -1,0 +1,23 @@
+# Dodatkowa usługa tego samego projektu. Nie dziedziczy montowań JupyterLab.
+services:
+  rozwoj:
+    profiles: [rozwoj]
+    image: atlas-jupyter:latest
+    pull_policy: never
+    user: "${DS_UID:-1000}:${DS_GID:-1000}"
+    init: true
+    networks: [kontrola]
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    volumes:
+      - ./01_Dane/01_GUS_BDL/work/rozwoj/01_GUS_BDL/processed/bdl-v1:/workspace/01_Dane/01_GUS_BDL/processed/bdl-v1:ro,z
+      - ./01_Dane/01_GUS_BDL/src:/workspace/01_Dane/01_GUS_BDL/src:ro,z
+      - ./01_Dane/01_GUS_BDL/tests:/workspace/01_Dane/01_GUS_BDL/tests:ro,z
+      - ./01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb:/workspace/01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb:ro,z
+      - ./01_Dane/01_GUS_BDL/work/raporty:/workspace/raporty:z
+
+networks:
+  kontrola:
+    internal: true

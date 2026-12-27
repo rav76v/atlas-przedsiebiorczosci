@@ -1,8 +1,11 @@
 # Samo "make" wyświetla pomoc. Każdy cel używa projektu Atlasu.
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup up status test-infra sprawdz-bdl stop
-DC = docker compose -p atlas -f compose.yaml
+.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc
+DC = docker compose -p atlas -f compose.yaml -f compose.rozwoj.yaml
+DR = $(DC) --profile rozwoj
+ROZWOJ = $(DR) run --rm --no-deps -T rozwoj python
+GUS = 01_Dane/01_GUS_BDL
 PY = $(DC) exec -T jupyter python
 
 help:
@@ -11,6 +14,9 @@ help:
 	@echo 'make status      Sprawdź stan usług i porty'
 	@echo 'make test-infra  Uruchom środowisko, sprawdź zależności i połączenie SQL'
 	@echo 'make sprawdz-bdl  Odtwórz pliki GUS offline i porównaj je z wydaniem bdl-v1'
+	@echo 'make data        Odtwórz wycinek 2012–2023 z archiwów GUS'
+	@echo 'make validate    Sprawdź jakość wycinka i porównaj raport ze wzorcem'
+	@echo 'make test-jakosc Uruchom testy jakości i notebook 08 w izolacji'
 	@echo 'make stop        Zatrzymaj usługi z zachowaniem wolumenu'
 
 setup:
@@ -29,5 +35,20 @@ test-infra: up
 sprawdz-bdl:
 	python3 01_Dane/01_GUS_BDL/src/reproduce.py
 
+data: setup
+	python3 $(GUS)/src/rozwoj.py --archiwa
+
+wycinek: setup
+	python3 $(GUS)/src/rozwoj.py
+	$(DC) build jupyter
+
+validate: wycinek
+	$(ROZWOJ) $(GUS)/src/jakosc.py
+	cmp $(GUS)/docs/jakosc_rozwoj.csv $(GUS)/work/raporty/jakosc.csv
+
+test-jakosc: validate
+	$(ROZWOJ) -m pytest -q -p no:cacheprovider $(GUS)/tests/test_jakosc.py $(GUS)/tests/test_izolacja.py
+	$(ROZWOJ) -m jupyter nbconvert --execute --to notebook --stdout $(GUS)/notebooks/08_Walidacja_jakosci_danych.ipynb >/dev/null
+
 stop:
-	$(DC) stop
+	$(DR) stop
