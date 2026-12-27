@@ -2,7 +2,7 @@
 
 **Ilu przedsiębiorców przypada na 1000 mieszkańców?** W 2024 r. w Polsce było ich **100,23**. W połowie gmin wskaźnik nie przekraczał **77,34**. Skąd ta różnica? W pierwszym obliczeniu liczy się każdy mieszkaniec, w drugim każda gmina ma jeden głos. [Pierwszy notebook](01_Charakterystyka_populacji/01_JDG/notebooks/01_Charakterystyka_populacji_JDG.ipynb) pokazuje oba rachunki oraz średnią przy równych wagach gmin (81,16).
 
-## Pięć pytań o gospodarkę gmin
+## Sześć pytań o gospodarkę gmin
 
 Wybierz temat, aby poznać hipotezy. W ostatniej kolumnie znajdziesz obliczenia, wyniki i odnośniki do notebooków. Numery odpowiadają obszarom z oryginalnego planu badań.
 
@@ -13,6 +13,7 @@ Wybierz temat, aby poznać hipotezy. W ostatniej kolumnie znajdziesz obliczenia,
 | [03. Dynamika](03_Dynamika_gospodarcza/README.md) | Jak to możliwe, że saldo rejestracji jest dodatnie, a liczba przedsiębiorców maleje? | [Polska, gminy i branże](03_Dynamika_gospodarcza/01_JDG/README.md) |
 | [05. Koncentracja i specjalizacja](05_Koncentracja_i_specjalizacja/README.md) | Kiedy branża z jedną osobą może najbardziej wyróżniać gminę na tle kraju? | [HHI, CR3 i LQ](05_Koncentracja_i_specjalizacja/01_JDG/README.md) |
 | [06. Otoczenie gminy](06_Zaleznosci_spoleczno_gospodarcze/README.md) | Czy ten sam związek widać dla wszystkich gmin i dla samej wsi? | [Korelacje i modele opisowe](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/README.md) |
+| [07. Segmentacja](07_Segmentacja_gospodarcza/README.md) | Czy podobieństwo branżowe oznacza podobną dynamikę? | [Trzy segmentacje i wyszukiwanie gmin](07_Segmentacja_gospodarcza/01_JDG/README.md) |
 
 **Wskazówka do interpretacji.** W 493 gminach najwyższy iloraz lokalizacji (LQ) w 2024 r. dotyczył jednej osoby. Taki wynik jest możliwy przy bardzo małym udziale branży w kraju. Zanim nazwiesz branżę filarem lokalnej gospodarki, sprawdź jej liczebność, udział i podstawę odniesienia.
 
@@ -20,7 +21,7 @@ Wybierz temat, aby poznać hipotezy. W ostatniej kolumnie znajdziesz obliczenia,
 
 Zapisane tabele i wykresy można obejrzeć bez uruchamiania kodu. W [JupyterLab](../README.md#pierwsze-uruchomienie) otwórz katalog wybranego tematu, a następnie `01_JDG/notebooks`. Dziewięć ćwiczeń opisowych działa na lokalnym panelu bdl-v1. [Modele opisowe](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks/03_Modele_opisowe.ipynb) oglądaj z zapisanymi wynikami. Wykonanie tego notebooka ponownie dopasowuje regresje i drzewo.
 
-Polecenie `make test-analizy` w katalogu głównym sprawdza funkcje obliczające wskaźniki. Uruchamia pytest w jednorazowym kontenerze bez bazy i bez uczenia modeli. W JupyterLab panel i moduły obliczeń są dostępne do odczytu. Zmiany w katalogach notebooków zapisują się lokalnie.
+Polecenie `make test-analizy` w katalogu głównym sprawdza funkcje obliczające wskaźniki. Uruchamia pytest w jednorazowym kontenerze bez bazy i bez uczenia modeli. W JupyterLab panel i moduły obliczeń są dostępne do odczytu. W katalogach notebooków 01–06 można zapisywać zmiany. Cztery notebooki segmentacji są udostępnione do odczytu. Każdy przy wykonaniu dopasowuje modele. Do sprawdzenia gotowej tabeli i przykładu Karpacza służy `make test-segmenty`.
 
 ## Kogo i co liczę w pilotażu
 
