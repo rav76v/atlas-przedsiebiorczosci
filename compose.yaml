@@ -34,6 +34,9 @@ services:
     volumes:
       - ./00_Infrastruktura/tests:/workspace/00_Infrastruktura/tests:ro,Z
       - ./00_Infrastruktura/notebooks:/workspace/00_Infrastruktura/notebooks:Z
+      # Odtwarzanie pełnego panelu. Notebooki zapisują tylko własne pliki robocze.
+      - ./01_Dane:/workspace/01_Dane:ro,Z
+      - ./01_Dane/01_GUS_BDL/notebooks:/workspace/01_Dane/01_GUS_BDL/notebooks:Z
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8888/login', timeout=3).close()"]
       interval: 5s

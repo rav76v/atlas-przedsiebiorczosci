@@ -30,7 +30,9 @@ Przy pierwszym logowaniu odczytaj lokalnie wartość `JUPYTER_TOKEN` z `.env` i 
 
 Otwórz [notebook 00](notebooks/00_Sprawdzenie_srodowiska.ipynb). Najpierw obejrzyj zapisane wyniki. Dlaczego kod miasta Bolesławiec zaczyna się zerem? Dlaczego w kolumnie `pracujacy_grudzien` liczba niepustych pomiarów za 2021 r. wynosi zero?
 
-W tej części wydania dostępne są wyniki ćwiczenia. Do ponownego wykonania przez **Run → Run All Cells** potrzebny będzie pełny panel `01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv` z kolejnego etapu. Wymiary 34 690 × 86 dotyczą całego panelu. Widok rozwojowy 2012–2023 ma 29 734 wiersze i służy innym kontrolom. Notebook czyta CSV niezależnie od połączenia SQL.
+Wybierz **Run → Run All Cells**. Compose udostępnia pełny panel [bdl-v1](../01_Dane/01_GUS_BDL/README.md) tylko do odczytu. W katalogu danych zapisywalny jest podkatalog notebooków. [Lekcje 01–06](../01_Dane/01_GUS_BDL/notebooks/README.md) tworzą własne pliki w ignorowanym katalogu `robocze/` i na końcu porównują je ze wzorcem.
+
+Wymiary 34 690 × 86 dotyczą całego panelu. Widok rozwojowy 2012–2023 ma 29 734 wiersze i służy innym kontrolom. Notebook czyta CSV niezależnie od połączenia SQL.
 
 ## Zatrzymanie i powrót
 
