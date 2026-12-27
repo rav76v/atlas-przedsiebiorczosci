@@ -4,7 +4,7 @@
 
 Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
 
-> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL, notebooki 00–08 oraz pięć analiz gospodarki. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
+> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL, notebooki 00–08, sześć analiz gospodarki, wspólne reguły prognozowania i walidacja P002. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
 
 ## Pierwsze uruchomienie
 
@@ -42,9 +42,11 @@ Do tej kontroli wystarcza GNU Make i Python 3.11+. Skrypt wykorzystuje archiwa z
 
 ## Poznaj gospodarkę gmin
 
-W 2024 r. na 1000 mieszkańców Polski przypadało **100,23** przedsiębiorcy w rejestrze. Mediana dla gmin wyniosła **77,34**. [Przewodnik po dziesięciu notebookach](02_Analiza_gospodarki/README.md) wyjaśnia różnicę i prowadzi przez strukturę branżową, zmiany w czasie, specjalizacje oraz zależności społeczno-gospodarcze.
+W 2024 r. na 1000 mieszkańców Polski przypadało **100,23** przedsiębiorcy w rejestrze. Mediana dla gmin wyniosła **77,34**. [Przewodnik po czternastu notebookach](02_Analiza_gospodarki/README.md) wyjaśnia różnicę i prowadzi przez strukturę branżową, zmiany w czasie, specjalizacje oraz zależności społeczno-gospodarcze.
 
 Na początek sprawdź, [jak dodatnie saldo rejestracji może towarzyszyć spadkowi stanu](02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/README.md). Funkcje liczące wskaźniki przetestujesz przez `make test-analizy` bez uruchamiania treningu.
+
+**Która gmina najbardziej przypomina Karpacz?** Gdy porównujemy branże, jest to Zakopane. Gdy porównujemy dynamikę, jest to Radłów. Pod względem otoczenia społeczno-gospodarczego najbliższa jest Wisła. [Segmentacja i podobne gminy](02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) pokazują, dlaczego kryterium podobieństwa trzeba wybrać przed wyszukiwaniem.
 
 ## Trzy pytania o gminę
 
@@ -55,6 +57,17 @@ Na początek sprawdź, [jak dodatnie saldo rejestracji może towarzyszyć spadko
 | P003 | Jakie jest ryzyko spadku liczby przedsiębiorców? | Wybór gmin do pogłębionej analizy |
 
 **Atlas JDG** to aplikacja do przeglądania profili gmin, porównywania ich i sprawdzania prognoz historycznych. Źródłem danych jest Bank Danych Lokalnych GUS. Badana populacja obejmuje osoby fizyczne prowadzące działalność gospodarczą, w tym działalności zawieszone. Liczba wpisów nie mówi, ile firm faktycznie działa każdego dnia.
+
+### Czy biuro rachunkowe może zaplanować obsadę na podstawie prognoz?
+
+W [walidacji P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) las losowy B obniżył średni roczny błąd bezwzględny z 20,97 do 19,19 rejestracji na gminę. Poprawa **8,46%** była mniejsza od wymaganych 10%. W 2020 r. błąd sumy wyniósł +15,53% przy limicie ±5% w każdym roku. Te wyniki nie uzasadniają automatycznego planowania obsady.
+
+[Porównaj trzy zadania](03_Problemy_biznesowe/README.md) · [Prześledź prognozę dla Turawy](03_Problemy_biznesowe/wspolne/README.md#sprawdzam-turawę)
+
+| Polecenie | Kontrola bez ponownego uczenia modeli |
+|---|---|
+| `make test-segmenty` | Przypisania z 2024 r., braki historii i wyszukanie sąsiada Karpacza |
+| `make test-p002` | Jakość danych 2012–2023, przygotowanie cech, walidacja P002 i reguły wspólne |
 
 ## Co pokazał test
 

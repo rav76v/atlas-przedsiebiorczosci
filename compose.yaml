@@ -45,6 +45,12 @@ services:
       - ./02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/notebooks:Z
       - ./02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/notebooks:Z
       - ./02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks:Z
+      # Segmentacja opisowa i podgląd lekcji P002. Wyniki pozostają do odczytu.
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:ro,z
+      - ./03_Problemy_biznesowe/wspolne/czas.py:/workspace/03_Problemy_biznesowe/wspolne/czas.py:ro,z
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8888/login', timeout=3).close()"]
       interval: 5s

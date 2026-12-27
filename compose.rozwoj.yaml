@@ -22,6 +22,32 @@ services:
       - ./01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb:/workspace/01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb:ro,z
       - ./01_Dane/database:/workspace/01_Dane/database:ro,z
       - ./01_Dane/01_GUS_BDL/work/raporty:/workspace/raporty:z
+      # Same funkcje z analiz 01–06. Bez segmentów opisowych 2024.
+      - ./02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/src:/workspace/02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/src:/workspace/02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/src:/workspace/02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/src:/workspace/02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/src:/workspace/02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/src:ro,z
+      # Jawny wykaz chroni przed dołączeniem zamrożenia i oceny 2025.
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests:ro,z
+      - ./03_Problemy_biznesowe/wspolne/czas.py:/workspace/03_Problemy_biznesowe/wspolne/czas.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/finalisci.py:/workspace/03_Problemy_biznesowe/wspolne/finalisci.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/pakiety.py:/workspace/03_Problemy_biznesowe/wspolne/pakiety.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/porownanie.py:/workspace/03_Problemy_biznesowe/wspolne/porownanie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/predykcja.py:/workspace/03_Problemy_biznesowe/wspolne/predykcja.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/rozliczenie.py:/workspace/03_Problemy_biznesowe/wspolne/rozliczenie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/wydanie.py:/workspace/03_Problemy_biznesowe/wspolne/wydanie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/zmiana.py:/workspace/03_Problemy_biznesowe/wspolne/zmiana.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/tests:/workspace/03_Problemy_biznesowe/wspolne/tests:ro,z
+      - ./03_Problemy_biznesowe/wspolne/results:/workspace/03_Problemy_biznesowe/wspolne/results:ro,z
 
   postgres-proba:
     profiles: [rozwoj]

@@ -24,6 +24,8 @@ def test_widocznosc_danych():
     }
     for path in (GUS / "raw", GUS / "work", ROOT / "00_Infrastruktura",
                  ROOT / "03_Problemy_biznesowe/wspolne/ocena_2025",
+                 ROOT / "03_Problemy_biznesowe/wspolne/zamrozenie",
+                 ROOT / "02_Analiza_gospodarki/07_Segmentacja_gospodarcza",
                  ROOT / "modele_lokalne", ROOT / "_KURS_DS", ROOT / ".env"):
         assert not path.exists(), path
     assert "JUPYTER_TOKEN" not in os.environ

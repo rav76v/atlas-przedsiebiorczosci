@@ -16,7 +16,7 @@ Panel zawiera 34 690 par gmina–rok za lata 2012–2025. Do modeli w symulacji 
 
 W projekcie Compose `atlas` JupyterLab i PostgreSQL służą do pracy interaktywnej. Lekcje 01–07 odtwarzają pełny panel. [Lekcja 07](01_GUS_BDL/notebooks/07_Import_do_PostgreSQL.ipynb) wymaga pliku z lekcji 06. Wykonuje import 34 690 wierszy w schemacie tymczasowym i wycofuje transakcję. Domyślne polecenia nie zapisują tabeli na stałe.
 
-Profil `rozwoj` ma oddzielną sieć wewnętrzną. Na hoście [skrypt](01_GUS_BDL/src/rozwoj.py) wycina lata 2012–2023 i weryfikuje sumę. Usługa kontrolna widzi tylko ten wycinek, kod, testy, ćwiczenie 08 i miejsce na raport. Nie ma montowania pełnego panelu, archiwów ani wyników prognoz. Do próby SQL uruchamiana jest usługa `postgres-proba` bez portu hosta, z danymi w pamięci. Zatrzymanie tej usługi kończy próbę. Wolumen `atlas_pgdata` pozostaje niezależny.
+Profil `rozwoj` ma oddzielną sieć wewnętrzną. Na hoście [skrypt](01_GUS_BDL/src/rozwoj.py) wycina lata 2012–2023 i weryfikuje sumę. Usługa kontrolna widzi ten wycinek, kod, testy, ćwiczenie 08, materiały P002, wyniki walidacji 2020–2023 i miejsce na raport. Pełny panel, archiwa, segmentacja opisowa 2024, zamrożenie i ocena 2025 pozostają poza usługą. [Wspólne reguły](../03_Problemy_biznesowe/wspolne/README.md) opisują pracę z prognozami. Do próby SQL uruchamiana jest usługa `postgres-proba` bez portu hosta, z danymi w pamięci. Zatrzymanie tej usługi kończy próbę. Wolumen `atlas_pgdata` pozostaje niezależny.
 
 - `make data` dodatkowo odbudowuje wycinek z archiwów offline.
 - `make validate` porównuje nowy raport z [raportem referencyjnym](01_GUS_BDL/docs/jakosc_rozwoj.csv). Plik roboczy znajduje się w `01_GUS_BDL/work/raporty/jakosc.csv`.

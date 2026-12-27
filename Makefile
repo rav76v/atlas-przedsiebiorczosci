@@ -1,11 +1,14 @@
 # Samo "make" wyświetla pomoc. Każdy cel używa projektu Atlasu.
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy
+.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy test-segmenty test-p002
 DC = docker compose -p atlas -f compose.yaml -f compose.rozwoj.yaml
 DR = $(DC) --profile rozwoj
 ROZWOJ = $(DR) run --rm --no-deps -T rozwoj python
 GUS = 01_Dane/01_GUS_BDL
+SEG = 02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/tests
+P002 = 03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests/test_p002.py
+WSP = 03_Problemy_biznesowe/wspolne/tests
 PY = $(DC) exec -T jupyter python
 
 help:
@@ -20,6 +23,8 @@ help:
 	@echo 'make sql         Zweryfikuj próbny import wycinka do osobnej bazy'
 	@echo 'make test-dane   Sprawdź pełny panel i importer w tabelach tymczasowych'
 	@echo 'make test-analizy Sprawdź wskaźniki gospodarcze bez dopasowania modeli'
+	@echo 'make test-segmenty Sprawdź zapisane segmenty i podobieństwo gmin bez treningu'
+	@echo 'make test-p002   Sprawdź dane, zapis walidacji i reguły prognoz bez treningu'
 	@echo 'make stop        Zatrzymaj usługi z zachowaniem wolumenu'
 
 setup:
@@ -69,6 +74,32 @@ test-analizy: setup
 		02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/tests \
 		02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/tests \
 		02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/tests
+
+# Wybieramy jawnie kontrole, które nie dopasowują modeli.
+test-segmenty: setup
+	$(DC) build jupyter
+	$(DC) run --rm --no-deps --pull never -T jupyter python -m pytest -q -p no:cacheprovider \
+		$(SEG)/test_wydanie_segmentow.py \
+		$(SEG)/test_segmentacja.py::test_udzialy_zachowuja_luke_i_kod \
+		$(SEG)/test_segmentacja.py::test_piec_zmian_wymaga_szesciu_stanow \
+		$(SEG)/test_segmentacja.py::test_c_bez_kolumn_przedsiebiorczosci \
+		$(SEG)/test_segmentacja.py::test_odrzucam_bledny_klucz_i_zamkniety_rok
+
+test-p002: validate
+	$(ROZWOJ) -m pytest -q -p no:cacheprovider \
+		$(GUS)/tests/test_izolacja.py \
+		$(P002)::test_luka_lub_nowy_kod \
+		$(P002)::test_proba_i_etykiety \
+		$(P002)::test_historia_konczy_sie_na_s \
+		$(P002)::test_odstep_miedzy_etykietami \
+		$(P002)::test_znak_i_prog_sukcesu \
+		$(P002)::test_wszystkie_zapisane_prognozy \
+		$(WSP)/test_finalisci.py $(WSP)/test_zgodnosc_p002.py \
+		$(WSP)/test_predykcja.py::test_cechy_przed_i_po_odcieciu \
+		$(WSP)/test_predykcja.py::test_nowy_kod_i_zmiany \
+		$(WSP)/test_predykcja.py::test_budzet_bez_dobierania \
+		$(WSP)/test_predykcja.py::test_blokada_roku \
+		$(WSP)/test_predykcja.py::test_wydane_listy_i_rejestr
 
 stop:
 	$(DR) stop
