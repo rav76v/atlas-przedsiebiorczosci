@@ -2,6 +2,7 @@
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
 .PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy test-segmenty test-p002 test-walidacja notebooki-rozwojowe
+.PHONY: quick sprawdz-zamrozenie sprawdz-wyniki notebooki-wynikowe
 DC = docker compose -p atlas -f compose.yaml -f compose.rozwoj.yaml
 DR = $(DC) --profile rozwoj
 ROZWOJ = $(DR) run --rm --no-deps -T rozwoj python
@@ -10,10 +11,16 @@ SEG = 02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/tests
 P001 = 03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/tests/test_p001.py
 P003 = 03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/tests/test_p003.py
 P002 = 03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests/test_p002.py
-WSP = 03_Problemy_biznesowe/wspolne/tests
+WSPOLNE = 03_Problemy_biznesowe/wspolne
+WSP = $(WSPOLNE)/tests
+PODGLAD = $(DC) run --rm --no-deps --pull never -T jupyter python
 PY = $(DC) exec -T jupyter python
 
 help:
+	@echo 'make quick       Sprawdź dane, próbny import SQL, walidację, prognozy i wyniki bez treningu'
+	@echo 'make sprawdz-zamrozenie  Sprawdź manifest, kod i prognozy 2025-v1'
+	@echo 'make sprawdz-wyniki  Porównaj sumy i sprawdź zapisane wyniki testu bez Dockera'
+	@echo 'make notebooki-wynikowe  Wykonaj cztery lekcje z zapisanych wyników'
 	@echo 'make setup       Utwórz lokalny .env, jeżeli jeszcze nie istnieje'
 	@echo 'make up          Zbuduj obraz i uruchom PostgreSQL oraz JupyterLab'
 	@echo 'make status      Sprawdź stan usług i porty'
@@ -127,6 +134,25 @@ test-walidacja: test-p002
 
 notebooki-rozwojowe: validate
 	$(ROZWOJ) $(GUS)/tests/notebooki_rozwojowe.py
+
+# Sprawdzamy istniejące artefakty. Żaden cel nie uruchamia treningu ani otwarcia.
+sprawdz-zamrozenie:
+	python3 $(WSPOLNE)/zamrozenie/integralnosc.py --kod
+
+sprawdz-wyniki: sprawdz-zamrozenie
+	sha256sum --check --strict --quiet docs/ARCHIWUM.sha256
+	python3 $(WSPOLNE)/ocena_2025/kontrola.py
+
+quick: sprawdz-wyniki sql test-walidacja
+	$(PODGLAD) -m pytest -q -p no:cacheprovider $(WSP)/test_zamrozenie.py
+
+notebooki-wynikowe: sprawdz-wyniki setup
+	$(DC) build jupyter
+	$(PODGLAD) -m jupyter nbconvert --execute --to notebook --stdout \
+		$(WSPOLNE)/notebooks/01_Od_walidacji_do_zamrozenia.ipynb \
+		$(WSPOLNE)/ocena_2025/notebooks/01_P001_zmiana.ipynb \
+		$(WSPOLNE)/ocena_2025/notebooks/02_P002_rejestracje.ipynb \
+		$(WSPOLNE)/ocena_2025/notebooks/03_P003_ryzyko.ipynb >/dev/null
 
 stop:
 	$(DR) stop

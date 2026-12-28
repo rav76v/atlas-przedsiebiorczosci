@@ -52,6 +52,16 @@ services:
       - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:ro,z
       - ./03_Problemy_biznesowe/wspolne/czas.py:/workspace/03_Problemy_biznesowe/wspolne/czas.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/zmiana.py:/workspace/03_Problemy_biznesowe/wspolne/zmiana.py:ro,z
+      # Podgląd prognoz i oceny tylko w JupyterLab. Bez pakietów pickle.
+      - ./03_Problemy_biznesowe/wspolne/finalisci.py:/workspace/03_Problemy_biznesowe/wspolne/finalisci.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/pakiety.py:/workspace/03_Problemy_biznesowe/wspolne/pakiety.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/predykcja.py:/workspace/03_Problemy_biznesowe/wspolne/predykcja.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/wydanie.py:/workspace/03_Problemy_biznesowe/wspolne/wydanie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/tests/test_zamrozenie.py:/workspace/03_Problemy_biznesowe/wspolne/tests/test_zamrozenie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/notebooks:/workspace/03_Problemy_biznesowe/wspolne/notebooks:ro,z
+      - ./03_Problemy_biznesowe/wspolne/zamrozenie:/workspace/03_Problemy_biznesowe/wspolne/zamrozenie:ro,z
+      - ./03_Problemy_biznesowe/wspolne/ocena_2025/notebooks:/workspace/03_Problemy_biznesowe/wspolne/ocena_2025/notebooks:ro,z
+      - ./03_Problemy_biznesowe/wspolne/ocena_2025/wyniki:/workspace/03_Problemy_biznesowe/wspolne/ocena_2025/wyniki:ro,z
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:ro,z
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:ro,z
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/results:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/results:ro,z
