@@ -1,12 +1,14 @@
 # Samo "make" wyświetla pomoc. Każdy cel używa projektu Atlasu.
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy test-segmenty test-p002
+.PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy test-segmenty test-p002 test-walidacja notebooki-rozwojowe
 DC = docker compose -p atlas -f compose.yaml -f compose.rozwoj.yaml
 DR = $(DC) --profile rozwoj
 ROZWOJ = $(DR) run --rm --no-deps -T rozwoj python
 GUS = 01_Dane/01_GUS_BDL
 SEG = 02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/tests
+P001 = 03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/tests/test_p001.py
+P003 = 03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/tests/test_p003.py
 P002 = 03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests/test_p002.py
 WSP = 03_Problemy_biznesowe/wspolne/tests
 PY = $(DC) exec -T jupyter python
@@ -25,6 +27,8 @@ help:
 	@echo 'make test-analizy Sprawdź wskaźniki gospodarcze bez dopasowania modeli'
 	@echo 'make test-segmenty Sprawdź zapisane segmenty i podobieństwo gmin bez treningu'
 	@echo 'make test-p002   Sprawdź dane, zapis walidacji i reguły prognoz bez treningu'
+	@echo 'make test-walidacja  Sprawdź zapisane wyniki P001–P003 i wybór finalistów'
+	@echo 'make notebooki-rozwojowe  Wykonaj 11 lekcji bez dopasowania modeli'
 	@echo 'make stop        Zatrzymaj usługi z zachowaniem wolumenu'
 
 setup:
@@ -100,6 +104,29 @@ test-p002: validate
 		$(WSP)/test_predykcja.py::test_budzet_bez_dobierania \
 		$(WSP)/test_predykcja.py::test_blokada_roku \
 		$(WSP)/test_predykcja.py::test_wydane_listy_i_rejestr
+
+# Wspólne kontrole i P002 wykonuje już cel test-p002.
+test-walidacja: test-p002
+	$(ROZWOJ) -m pytest -q -p no:cacheprovider \
+		$(P001)::test_tylko_kolejne_lata_i_ten_sam_kod \
+		$(P001)::test_przyszlosc_nie_zmienia_historii \
+		$(P001)::test_przerwanie_okna_i_granice \
+		$(P001)::test_cechy_i_proba \
+		$(P001)::test_czas \
+		$(P001)::test_znak_i_remis \
+		$(P001)::test_komplet_walidacji_i_wybor \
+		$(P003)::test_etykiety_i_zera \
+		$(P003)::test_luka_i_przyszlosc \
+		$(P003)::test_czas \
+		$(P003)::test_miary_i_brak_alarmow \
+		$(P003)::test_prog_i_limit \
+		$(P003)::test_remisy_i_budzet \
+		$(P003)::test_wyniki_p003 \
+		$(P003)::test_pierwszenstwo_sukcesu_i_ograniczenie_roczne \
+		$(WSP)/test_zgodnosc_walidacji.py
+
+notebooki-rozwojowe: validate
+	$(ROZWOJ) $(GUS)/tests/notebooki_rozwojowe.py
 
 stop:
 	$(DR) stop
