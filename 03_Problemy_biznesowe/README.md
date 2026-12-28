@@ -1,12 +1,12 @@
 # 03. Problemy biznesowe
 
-Zacznij od [nowych rejestracji JDG](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) i sprawdź, dlaczego mniejszy błąd prognozy nie wystarczył do planowania obsady. [Wspólne reguły](wspolne/README.md) wyjaśniają wybór finalistów, podział w czasie i 74 brakujące pomiary. Kod P001 i P003 jest też potrzebny do przygotowania wejść tej samej procedury.
+Zacznij od [nowych rejestracji JDG](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) i sprawdź, dlaczego mniejszy błąd prognozy nie wystarczył do planowania obsady. [Wspólne reguły](wspolne/README.md) wyjaśniają wybór finalistów, podział w czasie i 74 pary bez porównywalnego pomiaru w każdym zadaniu. [Metodologia](../docs/METODOLOGIA.md) uzasadnia wybór walidacji czasowej i opisuje ograniczenia tej decyzji.
 
 [Analiza wykonalności P001–P003](ANALIZA_WYKONALNOSCI.md) pokazuje rzeczywiste liczebności dla różnych zestawów cech, opóźnienie publikacji, podziały czasowe oraz wyniki prostych reguł.
 
 ## Który wynik przyda się odbiorcy?
 
-| Kryterium | P001 · Zmiana liczby JDG | [P002 · Nowe rejestracje](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | P003 · Ryzyko spadku |
+| Kryterium | [P001 · Zmiana liczby JDG](P001_Prognozowanie_zmiany_liczby_JDG/README.md) | [P002 · Nowe rejestracje](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | [P003 · Ryzyko spadku](P003_Ryzyko_spadku_liczby_JDG/README.md) |
 |---|---|---|---|
 | Wartość biznesowa | Samorząd oceni skalę przyrostu lub ubytku. | Biuro rachunkowe zaplanuje obsadę dla nowych klientów. | Samorząd wybierze gminy do wcześniejszej diagnozy. |
 | Dostępność w GUS | Dwa porównywalne stany rok po roku. | Jeden opublikowany przepływ za rok docelowy. | Te same pary stanów co w P001. Potrzebna kontrola częstości spadków. |

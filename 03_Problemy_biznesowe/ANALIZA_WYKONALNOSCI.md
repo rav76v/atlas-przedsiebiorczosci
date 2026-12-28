@@ -29,9 +29,9 @@ Skąd takie przesunięcie? [GUS ogłosił informację REGON za grudzień 2023 do
 
 | Problem i cel `y` | Co pokazały obliczenia | Konsekwencja dla oceny |
 |---|---|---|
-| P001 · Zmiana · `N(Y) − N(t)` | Q1 = 2, mediana = 12, Q3 = 27 osób. Zakres od −2391 do +16 058. W 572 przypadkach stan się nie zmienił. | Duże miasta i zmiany obszaru mogą zdominować RMSE. Pokażę też MAE według wielkości gmin. MAPE jest problematyczne przy zerowych zmianach. |
+| [P001 · Zmiana](P001_Prognozowanie_zmiany_liczby_JDG/README.md) · `N(Y) − N(t)` | Q1 = 2, mediana = 12, Q3 = 27 osób. Zakres od −2391 do +16 058. W 572 przypadkach stan się nie zmienił. | Duże miasta i zmiany obszaru mogą zdominować RMSE. Pokażę też MAE według wielkości gmin. MAPE jest problematyczne przy zerowych zmianach. |
 | [P002 · Rejestracje](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) · `R(Y)` | Q1 = 27, mediana = 47, Q3 = 94. Zakres 1–29 639. W tej próbie brak zer. | Przewiduję roczny napływ wpisów. Przyszłe zero nadal jest dopuszczalne. Mały błąd sumy krajowej może ukryć duże błędy lokalne. |
-| P003 · Spadek · 1, gdy `N(Y) < N(t)`, w przeciwnym razie 0 | 4913 spadków (18,15%) i 22 155 pozostałych przypadków. Wśród spadków 528 dotyczy jednej osoby. | Remis zaliczam do klasy 0. Brak stanu wyklucza nadanie etykiety. Trzeba ustalić, czy każdy mały spadek uzasadnia interwencję. |
+| [P003 · Spadek](P003_Ryzyko_spadku_liczby_JDG/README.md) · 1, gdy `N(Y) < N(t)`, w przeciwnym razie 0 | 4913 spadków (18,15%) i 22 155 pozostałych przypadków. Wśród spadków 528 dotyczy jednej osoby. | Remis zaliczam do klasy 0. Brak stanu wyklucza nadanie etykiety. Trzeba ustalić, czy każdy mały spadek uzasadnia interwencję. |
 
 W P001 różnica z dwóch stanów była zgodna z `zmiana_stanu` dla wszystkich wybranych par. Znak tej samej różnicy daje P003. W dniu decyzji stan `N(t)` może być jeszcze nieznany. Da się przewidywać bezpośrednio zmianę lub jej znak i później je rozliczyć. Do X nie dopiszę `N(t)`. Zmiana względna `100 × y / N(t)` jest policzalna ex post (najmniejsza podstawa wynosi 32), ale bez znanego `N(t)` nie przeliczę takiej prognozy na osoby w chwili decyzji.
 

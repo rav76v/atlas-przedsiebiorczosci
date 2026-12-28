@@ -10,7 +10,25 @@ W każdym z trzech problemów zapisano **9909 prognoz głównego kandydata** na 
 
 ## Przebieg oryginalnej walidacji
 
-Zapisane obliczenia sprawdzisz przez `make test-p002`. Poniższe kroki opisują pochodzenie plików. Powtórzenie wszystkich dopasowań wymagałoby kompletnych materiałów trzech problemów. Identyfikatory wcześniejszych rewizji odnoszą się do archiwum źródłowego.
+W katalogu głównym uruchom `make test-walidacja`. Po kontroli jakości danych polecenie porównuje pierwotne tabele z [wynikami po korekcie TERYT](results/porownanie.csv). Sprawdza 36 wierszy P001, 40 P002 i 64 P003. Każdy odpowiada jednej metodzie w jednym roku. [Test zgodności](tests/test_zgodnosc_walidacji.py) sprawdza też, czy spadki w P003 odpowiadają ujemnej zmianie w P001. Identyfikatory wcześniejszych rewizji pochodzą z [archiwum źródłowego](../../docs/POCHODZENIE_WYDANIA.md).
+
+### Finaliści po walidacji
+
+| Zadanie | Model | Miara | Średnia roczna | Strata względem najlepszego ML |
+|---|---|---|---:|---:|
+| P001 | **Random Forest B** | MAE | 22,5727 | 0% |
+| P002 | **Random Forest B** | MAE | 19,1916 | 0% |
+| P002 | Random Forest C | MAE | 19,3855 | 1,0108% |
+| P002 | Gradient Boosting B | MAE | 19,4605 | 1,4015% |
+| P003 | **Random Forest B bez wag klas** | Average Precision | 0,1324 | 0% |
+
+Pogrubienie oznacza głównego kandydata. Liczby zaokrąglono w tabeli. Polecenie `python3 03_Problemy_biznesowe/wspolne/finalisci.py` odczytuje wyniki 27 wariantów ML i pokazuje podstawę decyzji. Reguły historyczne pozostają w porównaniach. W P001 najniższy MAE miała ostatnia zmiana. W P003 żaden wariant nie spełnił warunków alarmowania, więc do dalszej oceny wybrano kandydata badawczego według Average Precision.
+
+### Dwa sposoby liczenia miejsc w P003
+
+Pierwotne [TOP 10%](../P003_Ryzyko_spadku_liczby_JDG/results/top10.csv) liczyło 982 miejsca po sprawdzeniu ciągłości kodów. [Po korekcie](results/top10.csv) budżet ustalono przed dołączeniem etykiet. To 247 miejsc rocznie, łącznie 988. Pięć wskazań pozostało bez porównywalnego pomiaru. Nie uzupełniamy ich kolejnymi gminami. W obu wersjach wykryto 153 spadki. Zmieniła się liczba ocenianych miejsc i skład listy.
+
+### Jak powstały pliki
 
 1. W [wydaniu](wydanie.py) odczytuję przez `wczytaj(Y-2)` wyłącznie lata 2012…Y−2. Na znanej historii dopasowuję modele przez oryginalne funkcje. Tylko tutaj potrzebuję etykiet treningowych. Funkcje `przygotuj` i `proba` służą do historycznego treningu i sprawdzenia ocen.
 2. W [predykcji](predykcja.py) wybieram wszystkie kody z Y−2. Wywołuję te same `historia`, `wskazniki` i `okna` co w doświadczeniach. Zachowuję krótkie szeregi i oznaczam je. Przy brakach bazowych zatrzymuję obliczenia. Klient dostaje błąd także dla nieznanego kodu. Każdy Pipeline otrzymuje dokładnie swoje kolumny. Do wyznaczenia miejsc i K biorę całą listę P003.

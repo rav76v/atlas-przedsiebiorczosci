@@ -4,7 +4,7 @@
 
 Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
 
-> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL, notebooki 00–08, sześć analiz gospodarki, wspólne reguły prognozowania i walidacja P002. Badania i jednorazowy test 2025 zostały zakończone. Kolejne etapy udostępnią wyniki i aplikację.
+> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL, notebooki 00–08, sześć analiz gospodarki, wspólne reguły prognozowania i walidacja trzech zadań. Badania i jednorazowy test 2025 zostały zakończone. Do przeniesienia pozostały m.in. zamrożone prognozy, pełny zapis testu i aplikacja.
 
 ## Pierwsze uruchomienie
 
@@ -52,22 +52,30 @@ Na początek sprawdź, [jak dodatnie saldo rejestracji może towarzyszyć spadko
 
 | Problem | Pytanie | Zastosowanie |
 |---|---|---|
-| P001 | O ile zmieni się liczba osób prowadzących działalność? | Ocena kierunku zmian lokalnego rynku |
-| P002 | Ile pojawi się nowych rejestracji? | Planowanie obsługi klientów biura rachunkowego |
-| P003 | Jakie jest ryzyko spadku liczby przedsiębiorców? | Wybór gmin do pogłębionej analizy |
+| [P001](03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/README.md) | O ile zmieni się liczba osób prowadzących działalność? | Ocena kierunku zmian lokalnego rynku |
+| [P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | Ile pojawi się nowych rejestracji? | Planowanie obsługi klientów biura rachunkowego |
+| [P003](03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/README.md) | Jakie jest ryzyko spadku liczby przedsiębiorców? | Wybór gmin do pogłębionej analizy |
 
 **Atlas JDG** to aplikacja do przeglądania profili gmin, porównywania ich i sprawdzania prognoz historycznych. Źródłem danych jest Bank Danych Lokalnych GUS. Badana populacja obejmuje osoby fizyczne prowadzące działalność gospodarczą, w tym działalności zawieszone. Liczba wpisów nie mówi, ile firm faktycznie działa każdego dnia.
 
-### Czy biuro rachunkowe może zaplanować obsadę na podstawie prognoz?
+### Co pokazała walidacja 2020–2023
+
+**Zmiana liczby JDG.** W [P001](03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/README.md) las losowy B uzyskał średni roczny MAE 22,57 osoby. Spełnił oba kryteria względem założenia zerowej zmiany (46,31), ale powtórzenie ostatniej dostępnej zmiany dało mniejszy błąd (20,92).
+
+**Nowe rejestracje.** Czy biuro rachunkowe może zaplanować obsadę na podstawie prognoz?
 
 W [walidacji P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) las losowy B obniżył średni roczny błąd bezwzględny z 20,97 do 19,19 rejestracji na gminę. Poprawa **8,46%** była mniejsza od wymaganych 10%. W 2020 r. błąd sumy wyniósł +15,53% przy limicie ±5% w każdym roku. Te wyniki nie uzasadniają automatycznego planowania obsady.
 
-[Porównaj trzy zadania](03_Problemy_biznesowe/README.md) · [Prześledź prognozę dla Turawy](03_Problemy_biznesowe/wspolne/README.md#sprawdzam-turawę)
+**Ryzyko spadku.** W [P003](03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/README.md) przy progu 0,80 las bez wag klas nie zgłosił żadnego alarmu i przeoczył 668 spadków. W rankingu TOP 10% odnotowano 153 spadki na 983 ocenione wskazania. Lista może pomóc w wyborze gmin do rozmów. Nie spełnia warunków automatycznego alarmowania.
+
+[Jak dzielimy dane w czasie](docs/METODOLOGIA.md) · [Porównaj trzy zadania](03_Problemy_biznesowe/README.md) · [Prześledź prognozę dla Turawy](03_Problemy_biznesowe/wspolne/README.md#sprawdzam-turawę)
 
 | Polecenie | Kontrola bez ponownego uczenia modeli |
 |---|---|
 | `make test-segmenty` | Przypisania z 2024 r., braki historii i wyszukanie sąsiada Karpacza |
 | `make test-p002` | Jakość danych 2012–2023, przygotowanie cech, walidacja P002 i reguły wspólne |
+| `make test-walidacja` | Kontrole P002 i wspólne, P001, P003 oraz porównanie 140 wyników rocznych |
+| `make notebooki-rozwojowe` | 11 lekcji w osobnych jądrach na danych do 2023 r. bez nadpisywania notebooków |
 
 ## Co pokazał test
 
