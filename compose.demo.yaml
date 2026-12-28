@@ -1,0 +1,52 @@
+name: atlas-demo
+x-demo: &demo
+  image: atlas-demo:2025-v1
+  build: ./05_Aplikacja
+  read_only: true
+  tmpfs:
+    - /tmp:rw,mode=1777,size=128m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  restart: unless-stopped
+  networks: [demo]
+  init: true
+
+services:
+  api:
+    <<: *demo
+    volumes:
+      - ./05_Aplikacja/src:/demo:ro,z
+      - ./05_Aplikacja/robocze/api:/dane:ro,z
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 15s
+      start_period: 35s
+      start_interval: 2s
+      timeout: 5s
+      retries: 4
+  widok:
+    <<: *demo
+    command: ["streamlit", "run", "atlas.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.serverAddress=127.0.0.1", "--browser.serverPort=${ATLAS_PORT:-8502}", "--server.fileWatcherType=none", "--browser.gatherUsageStats=false"]
+    environment:
+      API_URL: http://api:8000
+      PYTHONPATH: /demo:/dane/analizy
+    volumes:
+      - ./05_Aplikacja/src:/demo:ro,z
+      - ./05_Aplikacja/robocze/widok:/dane:ro,z
+    ports:
+      - "127.0.0.1:${ATLAS_PORT:-8502}:8501"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3)"]
+      interval: 15s
+      start_period: 20s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+
+networks:
+  demo: {}

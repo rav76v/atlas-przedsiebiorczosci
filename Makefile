@@ -17,6 +17,7 @@ PODGLAD = $(DC) run --rm --no-deps --pull never -T jupyter python
 PY = $(DC) exec -T jupyter python
 
 help:
+	@echo 'make demo / demo-status / demo-test / demo-restart / demo-stop   Lokalny Atlas JDG'
 	@echo 'make quick       Sprawdź dane, próbny import SQL, walidację, prognozy i wyniki bez treningu'
 	@echo 'make sprawdz-zamrozenie  Sprawdź manifest, kod i prognozy 2025-v1'
 	@echo 'make sprawdz-wyniki  Porównaj sumy i sprawdź zapisane wyniki testu bez Dockera'
@@ -156,3 +157,31 @@ notebooki-wynikowe: sprawdz-wyniki setup
 
 stop:
 	$(DR) stop
+
+# Osobne usługi, niezależne od analitycznego .env, bazy i JupyterLab.
+DEMO = docker compose --env-file /dev/null -p atlas-demo -f compose.demo.yaml
+.PHONY: demo demo-dane demo-status demo-test demo-stop demo-restart
+
+demo-dane:
+	python3 03_Problemy_biznesowe/wspolne/zamrozenie/integralnosc.py --lokalne --kod
+	python3 05_Aplikacja/przygotuj.py
+
+demo: demo-dane
+	$(DEMO) build api
+	$(DEMO) up --no-build --pull never --wait -d
+	@echo "Atlas JDG · http://$$($(DEMO) port widok 8501)"
+
+demo-status:
+	$(DEMO) ps
+
+demo-stop:
+	$(DEMO) stop
+
+demo-restart: demo-dane
+	$(DEMO) restart
+	$(DEMO) up --no-build --pull never --wait -d
+
+demo-test: sprawdz-zamrozenie
+	$(DEMO) exec -T widok python -c 'import httpx; httpx.get("http://api:8000/health", timeout=10, trust_env=False).raise_for_status()'
+	$(DEMO) run --rm --no-deps --pull never -T -v "$(CURDIR)/05_Aplikacja/robocze/wzorzec:/wzorzec:ro,z" api python -m pytest -q -p no:cacheprovider test_api.py
+	$(DEMO) run --rm --no-deps --pull never -T widok python -m pytest -q -p no:cacheprovider test_dane.py test_widoku.py
