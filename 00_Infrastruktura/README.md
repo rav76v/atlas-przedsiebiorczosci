@@ -4,7 +4,7 @@ Kod komórek wykonuje jądro Pythona w kontenerze `jupyter`. Przeglądarka wyśw
 
 ## Nazwy środowisk
 
-Nazwa projektu Compose to `atlas`. Domyślnie tworzy sieć `atlas_default`, kontenery `atlas-jupyter-1` i `atlas-postgres-1` oraz wolumen `atlas_pgdata`. Baza i użytkownik nazywają się `atlas`. Nazwa **Atlas JDG** opisuje pilotaż. Dla niezależnego środowiska demonstracyjnego zarezerwowano nazwę `atlas-demo`.
+Nazwa projektu Compose to `atlas`. Domyślnie tworzy sieć `atlas_default`, kontenery `atlas-jupyter-1` i `atlas-postgres-1` oraz wolumen `atlas_pgdata`. Baza i użytkownik nazywają się `atlas`. Nazwa **Atlas JDG** opisuje pilotaż. [Aplikacja demonstracyjna](../05_Aplikacja/README.md) działa jako `atlas-demo` we własnej sieci. Polecenia `make up` i `make stop` dotyczą środowiska analitycznego, a `make demo` i `make demo-stop` dotyczą aplikacji.
 
 Przed pracą na istniejącej bazie sprawdź nazwę wolumenu i zweryfikuj kopię zapasową. Zmiana zmiennych w `.env` nie zmienia ról ani nazw baz w istniejącym klastrze. Nie podłączaj dwóch instalacji do tych samych plików PostgreSQL.
 

@@ -54,6 +54,12 @@ W symulacji decyzji z 31 grudnia 2024 r. wykorzystano dane dostępne do 2023 r. 
 
 To jeden rok dla gmin ze znaną historią. [Pełny raport](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) pokazuje też koszty, największe błędy i ograniczenie zaślepienia. [Prognozy i ranking](03_Problemy_biznesowe/wspolne/zamrozenie/README.md) zapisano przed oceną zgodnie z [protokołem](docs/PROTOKOL_TESTU_KONCOWEGO_2025.md).
 
+## Atlas JDG
+
+W [aplikacji Streamlit](05_Aplikacja/README.md) można porównać gminy, wywołać pięć modeli przez FastAPI i odsłonić rzeczywisty wynik po obejrzeniu prognozy. Sprawdź, co łączy Karpacz z Zakopanem, ile rejestracji przewidywały modele dla Turawy i dlaczego Jastarnia trafiła do TOP 10% bez alarmu.
+
+Jeśli masz [lokalne pakiety modeli](03_Problemy_biznesowe/wspolne/zamrozenie/README.md), uruchom `make demo` i otwórz [Atlas JDG](http://127.0.0.1:8502). Aplikacja działa niezależnie od JupyterLab i PostgreSQL. Pakiety są dostępne osobno od autora. Bez nich zacznij od [wyników i wykresów](03_Problemy_biznesowe/wspolne/ocena_2025/README.md).
+
 ## Pierwsze uruchomienie
 
 Zapisane wykresy i tabele możesz przeglądać bez instalacji. Zacznij od [przewodnika po danych](01_Dane/README.md) lub [trzech lekcji o prognozach](03_Problemy_biznesowe/wspolne/ocena_2025/README.md).

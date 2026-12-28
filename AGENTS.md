@@ -22,7 +22,7 @@ Pracuj w katalogu głównym. Zobacz [README](README.md) i [instrukcję środowis
 
 - `make help` pokazuje dostępne polecenia. `make quick` sprawdza dane rozwojowe, próbny import SQL, walidację, zamrożenie i zapisane wyniki bez treningu.
 - `make sprawdz-zamrozenie` weryfikuje zapis prognoz i kodu. `make sprawdz-wyniki` dodatkowo kontroluje sumy i spójność zapisanego rozliczenia.
-- Predykcja wymaga zaufanych lokalnych pakietów modeli zgodnych z manifestem.
+- [Atlas JDG](05_Aplikacja/README.md) korzysta z zaufanych lokalnych pakietów modeli zgodnych z manifestem. Używaj `make demo`, `make demo-status`, `make demo-test` i `make demo-stop`. Utrzymuj osobny projekt Compose `atlas-demo`. Publikuj tylko port lokalny widoku, domyślnie 8502.
 - Środowisko analityczne zatrzymuj przez `make stop`. Nie usuwaj wolumenów. Przed startem sprawdź nazwy projektów Compose i dostępność portów.
 
 ## Kod, dane i testy
