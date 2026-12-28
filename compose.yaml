@@ -1,25 +1,48 @@
+# Podstawowa konfiguracja projektu Atlas. Polecenie make up uruchamia
+# PostgreSQL i JupyterLab do pracy z danymi GUS oraz notebookami.
+# Polecenie make stop zatrzymuje obie usługi i zachowuje dane bazy.
+
 name: atlas
+
 services:
+  # PostgreSQL przechowuje dane w osobnym wolumenie.
   postgres:
+    # Skrót SHA-256 wskazuje dokładne wydanie obrazu PostgreSQL.
     image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    # Przy pierwszym uruchomieniu z pustym wolumenem PostgreSQL tworzy bazę i użytkownika.
+    # Zapis ${ZMIENNA:?komunikat} zatrzymuje Compose, jeśli brakuje wartości.
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?Uruchom 00_Infrastruktura/config/init_env.py}
       POSTGRES_USER: ${POSTGRES_USER:?Uruchom 00_Infrastruktura/config/init_env.py}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Uruchom 00_Infrastruktura/config/init_env.py}
+
+    # Z komputera łączymy się domyślnie przez 127.0.0.1:55433. Inny port można ustawić w .env.
     ports:
       - "127.0.0.1:${PG_PORT:-55433}:5432"
+    # Dane pozostają w wolumenie pgdata także po usunięciu samego kontenera.
     volumes:
       - pgdata:/var/lib/postgresql
+
+    # pg_isready sprawdza, czy PostgreSQL przyjmuje połączenia.
+    # Podwójny znak dolara pozwala powłoce w kontenerze odczytać zmienne użytkownika i bazy.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 4s
       retries: 20
+
+  # JupyterLab służy do uruchamiania notebooków i wykonywania zapytań SQL.
   jupyter:
-    image: atlas-jupyter:latest
-    build: .
+    image: ${COMPOSE_PROJECT_NAME}-jupyter:latest
+    # Obraz budujemy z pliku Dockerfile w katalogu głównym projektu.
+    build:
+      context: .
+      dockerfile: 00_Infrastruktura/Dockerfile
+    # UID i GID dopasowujemy do użytkownika komputera, aby mógł edytować zapisane pliki.
     user: "${DS_UID:-1000}:${DS_GID:-1000}"
     init: true
+
+    # Notebooki łączą się z bazą przez nazwę usługi postgres i jej wewnętrzny port 5432.
     environment:
       PGHOST: postgres
       PGPORT: "5432"
@@ -27,32 +50,47 @@ services:
       PGUSER: ${POSTGRES_USER:?Uruchom 00_Infrastruktura/config/init_env.py}
       PGPASSWORD: ${POSTGRES_PASSWORD:?Uruchom 00_Infrastruktura/config/init_env.py}
       JUPYTER_TOKEN: ${JUPYTER_TOKEN:?Uruchom 00_Infrastruktura/config/init_env.py}
+
+    # W przeglądarce otwieramy domyślnie http://127.0.0.1:8890/lab. W kontenerze JupyterLab używa portu 8888.
     ports:
       - "127.0.0.1:${JUPYTER_PORT:-8890}:8888"
+    # JupyterLab wystartuje, gdy PostgreSQL zgłosi gotowość.
     depends_on:
       postgres:
         condition: service_healthy
+
+    # Każdy wpis określa ścieżkę na komputerze, ścieżkę w kontenerze i opcje dostępu.
+    # ro oznacza tylko odczyt. Bez ro zapis zależy od uprawnień użytkownika.
+    # Na Fedorze opcje SELinux oznaczają dostęp współdzielony (z) lub prywatny (Z).
     volumes:
+      # Testy można odczytać, a zmiany w notebookach zapisać na komputerze.
       - ./00_Infrastruktura/tests:/workspace/00_Infrastruktura/tests:ro,Z
       - ./00_Infrastruktura/notebooks:/workspace/00_Infrastruktura/notebooks:Z
-      # Odtwarzanie pełnego panelu. Notebooki zapisują tylko własne pliki robocze.
+
+      # Chronimy cały katalog danych, w tym panel.csv. Osobno udostępniamy
+      # do zapisu podkatalog z notebookami GUS, aby można było wykonywać ćwiczenia.
       - ./01_Dane:/workspace/01_Dane:ro,Z
       - ./01_Dane/01_GUS_BDL/notebooks:/workspace/01_Dane/01_GUS_BDL/notebooks:Z
-      # W analizach zapisujemy tylko notebooki. Moduły wskaźników są chronione.
+
+      # Edytować można notebooki z analiz 01, 02, 03, 05 i 06.
+      # Segmentacja 07 pozostaje dostępna tylko do odczytu.
       - ./02_Analiza_gospodarki:/workspace/02_Analiza_gospodarki:ro,z
       - ./02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/notebooks:Z
       - ./02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/notebooks:Z
       - ./02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/notebooks:Z
       - ./02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/notebooks:Z
       - ./02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks:/workspace/02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks:Z
-      # Segmentacja opisowa i podgląd lekcji P001–P003. Wyniki pozostają do odczytu.
+
+      # W P001–P003 udostępniamy wybrane pliki tylko do odczytu.
+      # Dzięki temu podczas przeglądania notebooków nie nadpiszemy wyników badań.
       - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:ro,z
       - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:ro,z
       - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:ro,z
       - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:ro,z
+
+      # Wspólny kod, zamrożone prognozy i ocena za 2025 r. bez binarnych pakietów modeli.
       - ./03_Problemy_biznesowe/wspolne/czas.py:/workspace/03_Problemy_biznesowe/wspolne/czas.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/zmiana.py:/workspace/03_Problemy_biznesowe/wspolne/zmiana.py:ro,z
-      # Podgląd prognoz i oceny tylko w JupyterLab. Bez pakietów pickle.
       - ./03_Problemy_biznesowe/wspolne/finalisci.py:/workspace/03_Problemy_biznesowe/wspolne/finalisci.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/pakiety.py:/workspace/03_Problemy_biznesowe/wspolne/pakiety.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/predykcja.py:/workspace/03_Problemy_biznesowe/wspolne/predykcja.py:ro,z
@@ -62,18 +100,24 @@ services:
       - ./03_Problemy_biznesowe/wspolne/zamrozenie:/workspace/03_Problemy_biznesowe/wspolne/zamrozenie:ro,z
       - ./03_Problemy_biznesowe/wspolne/ocena_2025/notebooks:/workspace/03_Problemy_biznesowe/wspolne/ocena_2025/notebooks:ro,z
       - ./03_Problemy_biznesowe/wspolne/ocena_2025/wyniki:/workspace/03_Problemy_biznesowe/wspolne/ocena_2025/wyniki:ro,z
+
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:ro,z
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:ro,z
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/results:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/results:ro,z
       - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/notebooks:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/notebooks:ro,z
+
       - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/config.yaml:ro,z
       - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/src:ro,z
       - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/results:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/results:ro,z
       - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/notebooks:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/notebooks:ro,z
+
+    # Sprawdzamy, czy strona logowania JupyterLab odpowiada.
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8888/login', timeout=3).close()"]
       interval: 5s
       timeout: 4s
       retries: 25
+
+# Deklaracja trwałego wolumenu PostgreSQL. W projekcie atlas otrzymuje nazwę atlas_pgdata.
 volumes:
   pgdata: {}

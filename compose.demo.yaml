@@ -1,23 +1,37 @@
+# Lokalne demo Atlasu JDG działa w dwóch kontenerach, niezależnie od JupyterLab i PostgreSQL.
+# Streamlit wyświetla analizy, a FastAPI oblicza prognozy za pomocą gotowych modeli.
+# Polecenie „make demo” przygotowuje dane, buduje obraz i uruchamia obie usługi.
 name: atlas-demo
+
+# Obie usługi korzystają z jednego obrazu i wspólnych ustawień.
+# &demo nadaje nazwę temu blokowi, a <<: *demo włącza go do konfiguracji usługi.
 x-demo: &demo
-  image: atlas-demo:2025-v1
+  image: ${COMPOSE_PROJECT_NAME}:2025-v1
   build: ./05_Aplikacja
+
+  # System plików kontenera jest tylko do odczytu. Pliki tymczasowe można zapisać w /tmp.
   read_only: true
   tmpfs:
     - /tmp:rw,mode=1777,size=128m
+  # Ograniczamy uprawnienia procesów w kontenerze.
   security_opt:
     - no-new-privileges:true
   cap_drop: [ALL]
+  # Po awarii Docker wznawia usługę. Ręczne zatrzymanie pozostaje w mocy.
   restart: unless-stopped
   networks: [demo]
   init: true
 
 services:
+  # Domyślne polecenie z 05_Aplikacja/Dockerfile uruchamia API na porcie 8000.
   api:
     <<: *demo
+    # Kod i dane montujemy tylko do odczytu (ro). Opcja z pozwala współdzielić
+    # katalogi między kontenerami w systemach z SELinux, np. na Fedorze.
     volumes:
       - ./05_Aplikacja/src:/demo:ro,z
       - ./05_Aplikacja/robocze/api:/dane:ro,z
+    # Docker sprawdza odpowiedź /health wewnątrz kontenera API.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
       interval: 15s
@@ -25,21 +39,30 @@ services:
       start_interval: 2s
       timeout: 5s
       retries: 4
+
+  # W drugim kontenerze zastępujemy domyślne polecenie obrazu startem Streamlit.
   widok:
     <<: *demo
     command: ["streamlit", "run", "atlas.py", "--server.address=0.0.0.0", "--server.port=8501",
               "--server.headless=true", "--browser.serverAddress=127.0.0.1", "--browser.serverPort=${ATLAS_PORT:-8502}", "--server.fileWatcherType=none", "--browser.gatherUsageStats=false"]
     environment:
+      # W sieci demo Streamlit odnajduje serwer po nazwie usługi „api”.
       API_URL: http://api:8000
+      # Python szuka tu modułów aplikacji i funkcji używanych w analizach.
       PYTHONPATH: /demo:/dane/analizy
+    # W obu kontenerach ścieżka /dane wskazuje na inny zestaw plików.
     volumes:
       - ./05_Aplikacja/src:/demo:ro,z
       - ./05_Aplikacja/robocze/widok:/dane:ro,z
+    # Przeglądarka łączy się lokalnie z portem ATLAS_PORT (domyślnie 8502).
+    # Docker przekazuje ruch na port 8501 w kontenerze Streamlit.
     ports:
       - "127.0.0.1:${ATLAS_PORT:-8502}:8501"
+    # Widok czeka na start kontenera API. API może jeszcze ładować modele.
     depends_on:
       api:
         condition: service_started
+    # Ten test sprawdza sam interfejs Streamlit, bez wykonywania prognozy.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3)"]
       interval: 15s
@@ -48,5 +71,6 @@ services:
       timeout: 5s
       retries: 3
 
+# Wspólna sieć obu usług. Tylko widok ma port opublikowany na komputerze.
 networks:
   demo: {}
