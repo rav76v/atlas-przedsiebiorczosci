@@ -1,10 +1,22 @@
-# Skąd pochodzą wyniki Atlasu
+# Jak sprawdzić, co było wiadomo przed oceną?
 
-Atlas jest odrębnym wydaniem zakończonego projektu badawczego. Punktem odniesienia jest stan archiwum `Projekt_DS` z commitu `3ca5a17873996d82ac3e866fc7ab595475aa31b4`. Lokalne zmiany poza tą rewizją wymagają jawnego wskazania przy włączaniu do wydania.
+W prognozie na 2025 r. model mógł korzystać z historii do 2023 r. Liczba przedsiębiorców w 2024 r. była potrzebna później, aby zmierzyć zmianę między 2024 a 2025 r. [Lekcja o zamrożeniu](../03_Problemy_biznesowe/wspolne/notebooks/01_Od_walidacji_do_zamrozenia.ipynb) pokazuje, jak oddzielono te dwa momenty.
 
-Historia Git Atlasu dokumentuje dobór materiałów, ich przeniesienie, dostosowanie środowiska i odbiór techniczny. Identyfikatory podane poniżej należą do archiwum. Można je odczytać z dokumentacji i manifestów, ale pobranie Atlasu nie pobiera obiektów Git z tamtego repozytorium.
+| Pytanie | Gdzie szukać odpowiedzi |
+|---|---|
+| Co wolno było wykorzystać i jak zdefiniowano sukces? | [Protokół przed oceną](PROTOKOL_TESTU_KONCOWEGO_2025.md) oraz [źródła GUS i licencja](../01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md) |
+| Które gminy wybrano i co przewidywały modele? | [Populacja, cechy, prognozy i ranking](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) oraz [manifest pięciu modeli](../03_Problemy_biznesowe/wspolne/zamrozenie/2025-v1/manifest.json) |
+| Co porównano po poznaniu wyników? | [Zapis otwarcia](../03_Problemy_biznesowe/wspolne/ocena_2025/wyniki/otwarcie.json), [manifest wyników](../03_Problemy_biznesowe/wspolne/ocena_2025/wyniki/manifest.json) i [interpretacja](WYNIKI_TESTU_KONCOWEGO_2025.md) |
 
-## Kolejność zdarzeń w archiwum
+## Zakres kontroli
+
+W katalogu głównym uruchom `make sprawdz-wyniki` z Pythonem 3.11+, GNU Make i GNU `sha256sum`. Polecenie kontroluje manifest prognoz i jego źródła, sprawdza [129 sum SHA-256](ARCHIWUM.sha256) oraz weryfikuje spójność zapisanych miar i rankingu. Działa bez Dockera, prywatnych pakietów i ponownego otwierania testu. [Kontrola lokalnych pakietów](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) wymaga dodatkowo pięciu plików modeli i danych wejściowych.
+
+Suma kontrolna wykrywa zmianę zawartości względem wzorca. Sama nie poświadcza autorstwa ani daty prognozy. [Raport](WYNIKI_TESTU_KONCOWEGO_2025.md) wyjaśnia też ograniczenie zaślepienia związane z pojedynczym przykładem Supraśla.
+
+## Chronologia badań
+
+Atlas przedstawia wyniki wcześniejszego projektu badawczego autora (`Projekt_DS`, stan `3ca5a17873996d82ac3e866fc7ab595475aa31b4`). Poniższe identyfikatory należą do jego prywatnej historii Git. Sprawdzenie kolejności commitów lub odtworzenie historycznego drzewa za pomocą [migawka.py](../03_Problemy_biznesowe/wspolne/zamrozenie/migawka.py) wymaga dostępu do tej historii. Do sprawdzenia plików i czytania wyników wystarcza Atlas.
 
 | Commit | Znaczenie |
 |---|---|
@@ -19,33 +31,4 @@ Historia Git Atlasu dokumentuje dobór materiałów, ich przeniesienie, dostosow
 | `584e3c0` | Wyniki jednorazowego testu i manifest |
 | `3ca5a17` | Stan materiałów po przygotowaniu lokalnej aplikacji |
 
-Zapis „test pozostaje zamknięty” w protokole opisuje stan z chwili jego zatwierdzenia. Późniejsze otwarcie zostało udokumentowane osobno. Zachowanie obu zapisów pozwala ustalić, jakie kryteria obowiązywały przed oceną.
-
-## Co można sprawdzić
-
-| Pytanie | Potrzebne materiały |
-|---|---|
-| Czy zawartość przeniesionych plików odpowiada archiwalnym sumom? | Pliki Atlasu oraz lista SHA-256 wydania |
-| Czy kod, konfiguracja, metadane i prognozy są spójne z manifestem zamrożenia? | Komplet źródeł i plików wydania oraz `make sprawdz-zamrozenie` |
-| Czy pakiety na dysku odpowiadają zamrożonym modelom? | Dodatkowo lokalne pakiety i wycinek rozwojowy, kontrola `integralnosc.py --lokalne --kod` |
-| Czy podane commity były przodkami wersji wynikowej i co dokładnie zmieniono? | Historia Git archiwum źródłowego |
-
-Suma kontrolna wykrywa zmianę bajtów względem zapisanej wartości. Sama nie poświadcza daty powstania prognozy ani tożsamości autora. Sprawdzenie kolejności zdarzeń wymaga niezależnego dostępu do archiwalnej historii.
-
-## Granice odtwarzania
-
-Skrypt `migawka.py` odwołuje się do oryginalnego drzewa Git i sprawdza relację przodka. Historyczne polecenia `git diff` z identyfikatorami archiwum mają sens tylko w tamtym repozytorium. Nie podstawiamy w ich miejsce identyfikatorów Atlasu. Do prezentacji służą istniejące prognozy i zapisane wyniki. Testu nie uruchamia się ponownie.
-
-Nowa dokumentacja i zmiany w konfiguracji uruchomienia należą do wydania. Nie zmieniają historycznych decyzji badawczych. Zakres udziału właściciela, ChatGPT i Codex przedstawia [opis projektu](../README.md).
-
-## Kontrola plików źródłowych
-
-[Lista sum SHA-256](ARCHIWUM.sha256) wskazuje 129 plików do zachowania w oryginalnej postaci. Obejmuje m.in. materiały BDL, wyniki walidacji, prognozy i ranking, zapis oceny oraz wszystkie ścieżki z pól `zrodla` i `sha256` w manifestach treningu i otwarcia. Lista powstała ze spisu rewizji źródłowej przed kopiowaniem tych plików.
-
-Po przeniesieniu kompletu uruchom w katalogu głównym wydania na Linuksie
-
-```bash
-sha256sum --check --strict --quiet docs/ARCHIWUM.sha256
-```
-
-Kod wyjścia 0 potwierdza zgodność wszystkich pozycji. Do czasu włączenia plików do gałęzi kontrola zgłosi braki. Nie pomijaj brakujących plików przy odbiorze. Ta dodatkowa kontrola uzupełnia oryginalne manifesty. Nie obejmuje prywatnych pakietów modeli ani całej dokumentacji wydania.
+Zdanie „Test pozostaje zamknięty” w protokole opisuje stan z chwili zatwierdzenia zasad. Odrębna decyzja umożliwiła jednorazową ocenę 21 grudnia 2026 r. Wynik nie zmienił wyboru modeli, progów ani kryteriów sukcesu.

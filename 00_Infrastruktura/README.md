@@ -6,11 +6,7 @@ Kod komórek wykonuje jądro Pythona w kontenerze `jupyter`. Przeglądarka wyśw
 
 Nazwa projektu Compose to `atlas`. Domyślnie tworzy sieć `atlas_default`, kontenery `atlas-jupyter-1` i `atlas-postgres-1` oraz wolumen `atlas_pgdata`. Baza i użytkownik nazywają się `atlas`. Nazwa **Atlas JDG** opisuje pilotaż. Dla niezależnego środowiska demonstracyjnego zarezerwowano nazwę `atlas-demo`.
 
-### Przejście z wcześniejszej wersji
-
-Przy nowym klonie ten punkt można pominąć. Przy aktualizacji istniejącej kopii zatrzymaj poprzednie usługi, aby zwolnić porty, i zachowaj dotychczasowe ustawienia w bezpiecznym miejscu. Przed pierwszym startem sprawdź w lokalnym `.env` wartości `POSTGRES_DB=atlas` i `POSTGRES_USER=atlas`. Inicjalizator nigdy nie nadpisuje istniejącego pliku.
-
-Zmiana nazwy projektu Compose tworzy odrębny wolumen. Dawny wolumen pozostaje na dysku. Jeżeli zawiera własne dane, wykonaj i zweryfikuj ich kopię przed przeniesieniem. Zmiana zmiennych w pliku konfiguracyjnym nie zmienia ról ani nazw baz we wcześniej utworzonym klastrze. Nie podłączaj obu instalacji do tych samych plików PostgreSQL.
+Przed pracą na istniejącej bazie sprawdź nazwę wolumenu i zweryfikuj kopię zapasową. Zmiana zmiennych w `.env` nie zmienia ról ani nazw baz w istniejącym klastrze. Nie podłączaj dwóch instalacji do tych samych plików PostgreSQL.
 
 ## Pierwsze uruchomienie
 
@@ -43,6 +39,26 @@ Otwórz [notebook 00](notebooks/00_Sprawdzenie_srodowiska.ipynb). Najpierw obejr
 Wybierz **Run → Run All Cells**. Compose udostępnia pełny panel [bdl-v1](../01_Dane/01_GUS_BDL/README.md) tylko do odczytu. W katalogu danych zapisywalny jest podkatalog notebooków. [Lekcje 01–06](../01_Dane/01_GUS_BDL/notebooks/README.md) tworzą własne pliki w ignorowanym katalogu `robocze/` i na końcu porównują je ze wzorcem.
 
 Wymiary 34 690 × 86 dotyczą całego panelu. Widok rozwojowy 2012–2023 ma 29 734 wiersze i służy innym kontrolom. Notebook czyta CSV niezależnie od połączenia SQL.
+
+## Jak sprawdzić dane i wyniki
+
+Po pobraniu projektu można wykonać `make quick` bez startowania stałych usług. Polecenie sprawdza zapisane wyniki, przygotowuje wycinek 2012–2023 i porównuje raport 22 kontroli jakości ze wzorcem. Następnie próbuje zaimportować 29 734 wiersze do osobnego PostgreSQL w pamięci, wycofuje transakcję i sprawdza walidację modeli oraz zabezpieczenia prognoz. Potrzebne są także GNU `sha256sum` i `cmp`.
+
+| Co chcesz sprawdzić? | Polecenie |
+|---|---|
+| Czy panel daje się odtworzyć z 15 archiwów GUS bez sieci? | `make sprawdz-bdl` |
+| Czy raport jakości wycinka jest zgodny? | `make validate` |
+| Jak reaguje walidacja na błędne dane i czy działa izolacja? | `make test-jakosc` |
+| Czy próbny import jest zgodny z CSV? | `make sql` |
+| Czy pełny panel i operacje w tymczasowych tabelach działają? | `make test-dane` |
+| Czy wskaźniki i wyszukiwanie podobnych gmin działają? | `make test-analizy`, `make test-segmenty` |
+| Czy wyniki roczne i wybór finalistów są spójne? | `make test-walidacja` |
+| Czy prognozy i ich źródła zgadzają się z manifestem? | `make sprawdz-zamrozenie` |
+| Czy zapisane wyniki są spójne z prognozami? | `make sprawdz-wyniki` |
+| Czy działają lekcje o walidacji na danych do 2023 r.? | `make notebooki-rozwojowe` |
+| Czy działają cztery lekcje o zamrożeniu i wynikach? | `make notebooki-wynikowe` |
+
+Dwa ostatnie polecenia wykonują notebooki bez zapisywania ich na dysku. W [środowisku rozwojowym](../01_Dane/README.md) proces walidacji nie widzi prognoz końcowych ani późniejszych pomiarów. JupyterLab ma dostęp tylko do odczytu do [prognoz](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) i [wyników](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md). Pakiety modeli pozostają poza kontenerem.
 
 ## Zatrzymanie i powrót
 

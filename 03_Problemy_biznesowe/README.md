@@ -4,6 +4,12 @@ Zacznij od [nowych rejestracji JDG](P002_Prognozowanie_nowych_rejestracji_JDG/RE
 
 [Analiza wykonalności P001–P003](ANALIZA_WYKONALNOSCI.md) pokazuje rzeczywiste liczebności dla różnych zestawów cech, opóźnienie publikacji, podziały czasowe oraz wyniki prostych reguł.
 
+## Co zmienił test 2025?
+
+Porównaj [reguły ustalone przed testem](../docs/PROTOKOL_TESTU_KONCOWEGO_2025.md), [prognozy dla 2477 gmin](wspolne/zamrozenie/README.md) i [trzy lekcje z wynikami](wspolne/ocena_2025/README.md). W teście 41 kodów utraciło ciągłość, więc wszystkie metody porównujemy dla tych samych 2436 gmin. Brak pomiaru nie oznacza zerowej zmiany.
+
+Czy warto planować pracę całego biura na podstawie trafnej prognozy krajowej? W P002 błąd sumy lasu B zmieścił się w limicie 5%, ale symulowany koszt obsady wzrósł o 41 200 zł względem prostej reguły. Dodatkowa analiza gmin do 20 tys. mieszkańców wykazała oszczędność 34 900 zł w tej grupie. To wyniki scenariusza kosztowego dla jednego roku.
+
 ## Który wynik przyda się odbiorcy?
 
 | Kryterium | [P001 · Zmiana liczby JDG](P001_Prognozowanie_zmiany_liczby_JDG/README.md) | [P002 · Nowe rejestracje](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | [P003 · Ryzyko spadku](P003_Ryzyko_spadku_liczby_JDG/README.md) |
@@ -37,4 +43,4 @@ Punkty 1–5 zachowują perspektywę z planowania badania. Rezultaty walidacji m
 3. **Przygotowanie.** Sprawdzę minimum 5000 obserwacji i 8 rzeczywistych cech po filtrach. Dane wejściowe dobiorę ze [słownika](../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv). Zera zachowam. Braków etykiety nie uzupełniam. Imputację wejść, kodowanie, skalowanie i selekcję dopasuję w `Pipeline` na treningu danego podziału. Uwzględnię m.in. przerwę metodologiczną ludności 2019/2020, luki migracji 2015 i zmianę PKD w 2025 r.
 4. **Ocena.** Porównam punkt odniesienia i co najmniej trzy algorytmy na tych samych obserwacjach. Strojenie ograniczę do wcześniejszych podziałów czasowych. Pokażę wszystkie próby, rozrzut wyników między rocznikami oraz błędy według wielkości i rodzaju gmin. [Segmentacja z obszaru 02](../02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) może pomóc zrozumieć błędy. Grupowanie dopasuję tylko na historii dostępnej w danej próbie. Nie przeniosę archiwalnych etykiet z 2024 r. do wcześniejszych lat.
 5. **Green IT.** W P002, P001 i P003 zestawiłem czas dopasowania, rozmiar, liczbę prób i jakość. Wersję danych, konfigurację i ziarno przechowuję obok wyników. Czas obsługi zapytania pozostaje do sprawdzenia przy wdrożeniu.
-6. **Test końcowy.** Po zamrożeniu pięciu modeli, reguł i prognoz przeprowadzono [wspólną ocenę 2025](../README.md#co-pokazał-test). Wynik tego roku nie zmienia zwycięzców walidacji.
+6. **Test końcowy.** Po zamrożeniu pięciu modeli, reguł i prognoz przeprowadzono [wspólną ocenę 2025](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md). Wynik tego roku nie zmienia zwycięzców walidacji.

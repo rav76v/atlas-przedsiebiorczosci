@@ -18,19 +18,18 @@ Projekt pokazuje strukturę gospodarki gmin oraz wyniki trzech zadań prognostyc
 
 ## Praca lokalna
 
-W trakcie migracji katalogi i polecenia pojawiają się etapami. Sprawdź zakres w [README](README.md) i pracuj w katalogu głównym. Po włączeniu Makefile do wydania użyj GNU Make, Pythona 3 i Docker Compose v2.
+Pracuj w katalogu głównym. Zobacz [README](README.md) i [instrukcję środowiska](00_Infrastruktura/README.md). Używaj GNU Make, Pythona 3.11+ i Docker Compose v2.
 
-- `make help` pokazuje dostępne polecenia. `make quick` sprawdza dane rozwojowe, PostgreSQL i wybrane testy bez treningu.
-- `make sprawdz-zamrozenie` weryfikuje zapis prognoz i kodu. Nie pobiera modeli z sieci.
-- Do demo potrzebne są zaufane lokalne pakiety modeli zgodne z manifestem. Użyj kolejno `make demo`, `make demo-status`, `make demo-test` i `make demo-stop`.
+- `make help` pokazuje dostępne polecenia. `make quick` sprawdza dane rozwojowe, próbny import SQL, walidację, zamrożenie i zapisane wyniki bez treningu.
+- `make sprawdz-zamrozenie` weryfikuje zapis prognoz i kodu. `make sprawdz-wyniki` dodatkowo kontroluje sumy i spójność zapisanego rozliczenia.
+- Predykcja wymaga zaufanych lokalnych pakietów modeli zgodnych z manifestem.
 - Środowisko analityczne zatrzymuj przez `make stop`. Nie usuwaj wolumenów. Przed startem sprawdź nazwy projektów Compose i dostępność portów.
-- Do kontroli wydania nie używaj `make all`. Pełny przebieg obejmuje kosztowne dopasowanie modeli walidacyjnych.
 
 ## Kod, dane i testy
 
 - Zachowuj dotychczasowe nazewnictwo w modułach Python, oryginalne nazwy kolumn i identyfikatory źródeł. TERYT przechowuj jako tekst. Ścieżki wyznaczaj względem projektu. Zmiany w logice sprawdzaj testami pytest dla danego obszaru.
 - W notebookach przedstaw pytanie, zakres danych, wynik i ograniczenia. Po zmianie kodu sprawdź zależne komórki w czystym środowisku, o ile nie uruchamiają zamkniętego eksperymentu. Nie przeliczaj poprawnych wyników na potrzeby formatowania.
-- Zachowaj dokładną treść plików wydania `bdl-v1`, protokołu, źródeł objętych manifestem, prognoz `2025-v1` i wyników testu. Nie dopasowuj modeli ponownie, nie otwieraj testu ani nie zmieniaj kryteriów. Rozbieżność sum zatrzymuje migrację danego materiału. Ustal przyczynę przed dalszą pracą.
+- Zachowaj dokładną treść plików wydania `bdl-v1`, protokołu, źródeł objętych manifestem, prognoz `2025-v1` i wyników testu. Nie dopasowuj modeli ponownie, nie otwieraj testu ani nie zmieniaj kryteriów. Jeśli suma kontrolna się różni, przerwij przetwarzanie i ustal przyczynę. Zachowaj pierwotny wzorzec.
 - Nie zapisuj sekretów, binarnych modeli, prywatnych notatek, materiałów szkoleniowych ani zrzutów baz w Git lub obrazach. Sprawdź również wyniki i metadane notebooków, ilustracje i adresy URL. Nie wczytuj niezaufanych plików pickle.
 
 ## Git i dokumentacja

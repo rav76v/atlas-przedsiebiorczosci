@@ -20,9 +20,9 @@ W [katalogu surowych danych](../raw/bdl-v1/) jest 15 oryginalnych eksportów CSV
 
 Identyfikatory podgrup i filtry są zapisane w [sources.json](../src/sources.json). W pierwotnym procesie [skrypt eksportu](../src/download.cjs) obsługiwał kreator, a [skrypt metadanych](../src/metadata.py) odczytywał API. Archiwa umożliwiają pracę bez kolejnego połączenia z GUS. Ponowne pobranie byłoby osobną edycją, ponieważ wartości historyczne podlegają rewizjom.
 
-## Droga do wydania Atlasu
+## Pochodzenie danych i kodu
 
-Dane i kod przygotowania pochodzą z wcześniejszego prywatnego projektu autora. Zostały wcześniej wyodrębnione do projektu badawczego, a następnie przeniesione do Atlasu. Pierwotne identyfikatory pozwalają rozróżnić te etapy.
+Eksporty i kod przygotowania panelu pochodzą z wcześniejszych prac autora. Identyfikatory poniżej wskazują wersje źródeł wykorzystane w badaniu.
 
 | Materiał | Identyfikator pierwotnej rewizji |
 |---|---|
@@ -30,4 +30,4 @@ Dane i kod przygotowania pochodzą z wcześniejszego prywatnego projektu autora.
 | Wydanie tabel i kod przygotowania | `88301f9df3a1816ede969c64d8fe5a2feaa8ffc3` |
 | Punkt pobrania materiałów do projektu badawczego | `a5f3ec1e8f103286b97c296810e9217fcfded1fc` |
 
-Powyższe identyfikatory pochodzą z opisu źródłowego. [Pochodzenie wydania Atlasu](../../../docs/POCHODZENIE_WYDANIA.md) wyjaśnia, które kontrole są możliwe bez dostępu do wcześniejszych repozytoriów.
+Powyższe identyfikatory pochodzą z opisu źródłowego. [Dokumentacja badania](../../../docs/POCHODZENIE_WYDANIA.md) wyjaśnia, które kontrole są możliwe bez dostępu do wcześniejszych repozytoriów.

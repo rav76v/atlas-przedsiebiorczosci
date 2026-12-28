@@ -4,41 +4,13 @@
 
 Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
 
-> **Wydanie w przygotowaniu.** Dostępne są środowisko analityczne, panel GUS, import do PostgreSQL, notebooki 00–08, sześć analiz gospodarki, wspólne reguły prognozowania i walidacja trzech zadań. Badania i jednorazowy test 2025 zostały zakończone. Do przeniesienia pozostały m.in. zamrożone prognozy, pełny zapis testu i aplikacja.
+## Od lokalnego rynku do decyzji
 
-## Pierwsze uruchomienie
+Dwa pytania porządkują Atlas. **Co wyróżnia gospodarkę gminy?** Porównujemy strukturę branż, specjalizacje i tempo zmian. **Które decyzje można oprzeć na prognozie?** Sprawdzamy między innymi, czy przewidywana liczba rejestracji pozwoli zaplanować pracę biura rachunkowego.
 
-Zacznij od [notebooka 00](00_Infrastruktura/notebooks/00_Sprawdzenie_srodowiska.ipynb) lub [przewodnika po danych](01_Dane/README.md). Zapisane wyniki można czytać bez Dockera.
+Wersja 1.0 obejmuje **34 690 obserwacji gmina–rok z lat 2012–2025**. Bank Danych Lokalnych GUS pozwala połączyć statystyki REGON z informacjami o ludności, powierzchni, rynku pracy i finansach gmin. Badamy osoby fizyczne prowadzące działalność gospodarczą, w tym działalności zawieszone. Liczba wpisów nie mówi, ile firm faktycznie działa każdego dnia.
 
-Do samodzielnego wykonania ćwiczeń przygotuj Docker z Compose, GNU Make i Python 3.11+. Z katalogu głównego projektu uruchom
-
-```sh
-make test-infra
-make status
-```
-
-[Instrukcja środowiska](00_Infrastruktura/README.md) wyjaśnia logowanie do JupyterLab i połączenie z PostgreSQL. Otwórz [lekcje 01–08](01_Dane/01_GUS_BDL/notebooks/README.md), aby prześledzić drogę od 15 eksportów GUS do jednego panelu. Usługi zatrzymasz przez `make stop`.
-
-## Kontrola danych przed modelowaniem
-
-| Polecenie | Co sprawdza |
-|---|---|
-| `make validate` | 22 reguły dla lat 2012–2023 i porównanie raportu z oryginałem |
-| `make test-jakosc` | Błędne kopie danych, izolację i ćwiczenie 08 w osobnym jądrze |
-| `make sql` | Po walidacji próbny import 29 734 wierszy w osobnej bazie w pamięci |
-| `make test-dane` | Pełny panel i próbne operacje SQL w tymczasowych tabelach |
-
-[Opis rozdzielenia środowisk](01_Dane/README.md) · [Próba importu i zasady trwałego zapisu](01_Dane/database/README.md)
-
-## Odtworzenie i sprawdzenie
-
-```sh
-make sprawdz-bdl
-```
-
-Do tej kontroli wystarcza GNU Make i Python 3.11+. Skrypt wykorzystuje archiwa z Git i w katalogu tymczasowym buduje siedem plików. Sprawdza 45 sum kontrolnych w próbie gmin, a następnie porównuje każdy odtworzony plik z wydaniem. Działa bez pobierania danych i bez uruchamiania modeli.
-
-[GUS BDL, dane z 2 grudnia 2026 r.](01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md) · [Jakość i porównywalność](01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md) · [Co zmieniają zawieszenia działalności](01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md)
+[Co mierzą dane GUS](01_Dane/README.md) · [Źródło i licencja CC BY 4.0](01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md) · [Aktywność a zawieszenia](01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md)
 
 ## Poznaj gospodarkę gmin
 
@@ -56,8 +28,6 @@ Na początek sprawdź, [jak dodatnie saldo rejestracji może towarzyszyć spadko
 | [P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | Ile pojawi się nowych rejestracji? | Planowanie obsługi klientów biura rachunkowego |
 | [P003](03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/README.md) | Jakie jest ryzyko spadku liczby przedsiębiorców? | Wybór gmin do pogłębionej analizy |
 
-**Atlas JDG** to aplikacja do przeglądania profili gmin, porównywania ich i sprawdzania prognoz historycznych. Źródłem danych jest Bank Danych Lokalnych GUS. Badana populacja obejmuje osoby fizyczne prowadzące działalność gospodarczą, w tym działalności zawieszone. Liczba wpisów nie mówi, ile firm faktycznie działa każdego dnia.
-
 ### Co pokazała walidacja 2020–2023
 
 **Zmiana liczby JDG.** W [P001](03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/README.md) las losowy B uzyskał średni roczny MAE 22,57 osoby. Spełnił oba kryteria względem założenia zerowej zmiany (46,31), ale powtórzenie ostatniej dostępnej zmiany dało mniejszy błąd (20,92).
@@ -70,23 +40,34 @@ W [walidacji P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_J
 
 [Jak dzielimy dane w czasie](docs/METODOLOGIA.md) · [Porównaj trzy zadania](03_Problemy_biznesowe/README.md) · [Prześledź prognozę dla Turawy](03_Problemy_biznesowe/wspolne/README.md#sprawdzam-turawę)
 
-| Polecenie | Kontrola bez ponownego uczenia modeli |
-|---|---|
-| `make test-segmenty` | Przypisania z 2024 r., braki historii i wyszukanie sąsiada Karpacza |
-| `make test-p002` | Jakość danych 2012–2023, przygotowanie cech, walidacja P002 i reguły wspólne |
-| `make test-walidacja` | Kontrole P002 i wspólne, P001, P003 oraz porównanie 140 wyników rocznych |
-| `make notebooki-rozwojowe` | 11 lekcji w osobnych jądrach na danych do 2023 r. bez nadpisywania notebooków |
-
 ## Co pokazał test
 
 W symulacji decyzji z 31 grudnia 2024 r. wykorzystano dane dostępne do 2023 r. Dla każdej metody wydano prognozy na 2025 r. dla 2477 gmin. Porównywalny pomiar udało się uzyskać dla 2436 z nich.
 
-Żaden z pięciu finalistów ML nie spełnił wszystkich kryteriów swojego zadania. W P003 przy progu 0,80 model nie zgłosił żadnego alarmu. Wśród 243 ocenionych gmin z pierwszej dziesiątej części rankingu 67 odnotowało spadek. To przykład, dlaczego warto oddzielnie oceniać decyzję alarmową i kolejność wskazań do analizy.
+**Żaden z pięciu finalistów nie spełnił wszystkich kryteriów biznesowych.** Warto przyjrzeć się trzem różnym powodom.
 
-## Pochodzenie i udział AI
+| Zadanie | Wynik w 2025 r. | Znaczenie dla odbiorcy |
+|---|---|---|
+| [Zmiana stanu](03_Problemy_biznesowe/wspolne/ocena_2025/notebooks/01_P001_zmiana.ipynb) | Średnia trzech ostatnich zmian dała mniejszy średni błąd bezwzględny niż las B (15,95 wobec 17,70 osoby). | Prosta reguła wystarczyła do uzyskania najmniejszego błędu. Las B przegrał z prognozą zera w najmniejszych gminach. |
+| [Nowe rejestracje](03_Problemy_biznesowe/wspolne/ocena_2025/notebooks/02_P002_rejestracje.ipynb) | Błąd sumy krajowej lasu B wyniósł +3,92%, ale średni błąd dla gminy był o 4,14% większy niż przy powtórzeniu liczby rejestracji z 2023 r. | Przy planowaniu obsady liczy się miejsce wystąpienia błędu. Korzyść w gminach do 20 tys. mieszkańców dotyczy dodatkowej analizy. |
+| [Ryzyko spadku](03_Problemy_biznesowe/wspolne/ocena_2025/notebooks/03_P003_ryzyko.ipynb) | Przy progu 0,80 model nie zgłosił żadnego alarmu. W pierwszych 247 miejscach rankingu potwierdzono 67 spadków na 243 porównywalne wyniki. | W losowaniu o tej samej strukturze wielkości gmin oczekiwano około 43 trafień. Ranking może wskazać, od których gmin zacząć przegląd. |
 
-Wydanie powstało na podstawie wcześniejszego projektu badawczego. Właściciel określił zakres projektu i zatwierdzał decyzje metodologiczne, wybór finalistów, zamrożenie prognoz oraz otwarcie testu. W dyskusji nad problemami, hipotezami i interpretacją korzystał z ChatGPT. Codex uczestniczył w projektowaniu rozwiązań, tworzył kod, notebooki, testy i dokumentację, wykonywał obliczenia oraz przygotowywał commity.
+To jeden rok dla gmin ze znaną historią. [Pełny raport](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) pokazuje też koszty, największe błędy i ograniczenie zaślepienia. [Prognozy i ranking](03_Problemy_biznesowe/wspolne/zamrozenie/README.md) zapisano przed oceną zgodnie z [protokołem](docs/PROTOKOL_TESTU_KONCOWEGO_2025.md).
 
-Historia tego repozytorium pokazuje prace nad wydaniem zaliczeniowym i portfolio. Oryginalna historia badań pozostaje w prywatnym archiwum.
+## Pierwsze uruchomienie
 
-[Historia badań i zakres kontroli wydania](docs/POCHODZENIE_WYDANIA.md)
+Zapisane wykresy i tabele możesz przeglądać bez instalacji. Zacznij od [przewodnika po danych](01_Dane/README.md) lub [trzech lekcji o prognozach](03_Problemy_biznesowe/wspolne/ocena_2025/README.md).
+
+Aby uruchomić JupyterLab i PostgreSQL, przygotuj Docker z Compose, GNU Make i Python 3.11+. W katalogu głównym wykonaj
+
+```sh
+make test-infra
+```
+
+[Instrukcja środowiska](00_Infrastruktura/README.md) opisuje logowanie, kontrole i zatrzymanie usług. `make quick` osobno sprawdza dane, próbny import SQL, walidację i zapisane wyniki bez uczenia modeli.
+
+## Autor i wykorzystane narzędzia
+
+**Rafał Sawicki** · projekt zaliczeniowy z Data Science. Określiłem zakres badań i zatwierdzałem decyzje metodologiczne, wybór modeli i zasady testu. Z ChatGPT omawiałem pytania badawcze, hipotezy i interpretację wyników. Codex współprojektował rozwiązania, tworzył kod, notebooki, testy i dokumentację oraz wykonywał obliczenia.
+
+[Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md)
