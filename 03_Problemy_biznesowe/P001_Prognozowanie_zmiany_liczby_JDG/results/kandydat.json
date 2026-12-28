@@ -1,0 +1,89 @@
+{
+  "kandydat_ml": "B_las",
+  "sukces": true,
+  "n": 24640,
+  "etykiety_do": 2023,
+  "test_wykonany": false,
+  "lisc": 2,
+  "kolumny": [
+    "przedsiebiorcy",
+    "rejestracje",
+    "ludnosc",
+    "wiek_prod",
+    "bezrobotni",
+    "powierzchnia_ha",
+    "przyrost_naturalny",
+    "saldo",
+    "ostatnia",
+    "srednia_3",
+    "tempo_pct",
+    "rejestracje_na_100",
+    "wyrejestrowania_na_100",
+    "na_1000",
+    "bezrobotni_na_100_prod"
+  ],
+  "parametry": {
+    "bootstrap": true,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 10,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 32,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "konfiguracja": {
+    "ziarno": 42,
+    "strojenie": [
+      2017,
+      2018
+    ],
+    "walidacja": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "granice_ludnosci": [
+      5000,
+      20000,
+      100000
+    ],
+    "minimum_poprawy_pct": 10,
+    "prog_powierzchni_pct": 1,
+    "liscie": [
+      2,
+      12
+    ],
+    "las": {
+      "n_estimators": 32,
+      "max_depth": 10,
+      "max_features": 1.0,
+      "n_jobs": 1
+    },
+    "boosting": {
+      "n_estimators": 40,
+      "max_depth": 2,
+      "learning_rate": 0.08,
+      "loss": "squared_error"
+    }
+  },
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0",
+  "panel_sha256": "54cd4850bfcbba28fbd57c1aa08f05619721089eb1cde8ead252ed1676d1fb94",
+  "sekundy": 5.200963156999933,
+  "bajty": 507455
+}

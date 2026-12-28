@@ -1,0 +1,24 @@
+# P001 · protokół przed pierwszym treningiem
+
+## Po co samorządowi prognoza
+
+Na koniec 31 grudnia Y−1 samorząd lub ośrodek wspierania biznesu chce ocenić skalę zmiany przedsiębiorczości rejestrowej w roku Y. Wynik pomaga ustalić kolejność konsultacji i wielkość rezerwy na dyżury. Gdy oczekuję wzrostu zamiast spadku, mogę przeoczyć gminę potrzebującą wsparcia. Przeszacowanie popytu na obsługę wzrostu zajmuje czas doradców, a niedoszacowanie grozi kolejkami. Prognozowany ubytek np. 30 osób to sygnał do sprawdzenia sytuacji, bez automatycznej zmiany budżetu.
+
+Dla tej samej gminy wyznaczam y = N(Y) − N(Y−1), gdzie N jest stanem osób fizycznych prowadzących działalność według REGON (P3007, 271512). Uczę bezpośrednio różnicę w osobach. Znam historyczne pary, więc w dniu decyzji nie potrzebuję ostatecznego N(Y−1) do wyznaczenia prognozy zmiany. Bez niego nie przeliczę prognozy na końcowy stan ani dokładny procent. Zmiana względna z dodatnim N(Y−1) służy wyłącznie do opisu po fakcie.
+
+## Co i kiedy porównuję
+
+- [Migawka bdl-v1 i kontrola publikacji](../P002_Prognozowanie_nowych_rejestracji_JDG/DANE.md). Symuluję dostępność rocznika s = Y−2, bez gwarancji historycznych wersji i dat dla każdej komórki. Cechy wykorzystują tylko pomiary do s. Ostatnie etykiety treningowe dotyczą roku s, czyli pochodzą z wierszy o wejściach do Y−4. Odkładam 2024 poza rozwój i 2025 do jednego przyszłego testu.
+- Wymagam tego samego TERYT w s, Y−1 i Y. To warunek porównywalności sprawdzony po fakcie. Brak kodu nie oznacza zera. Każdą metodę oceniam na tych samych kluczach. Zmiany powierzchni oznaczę pomocniczo. Pokażę wrażliwość wyniku bez par ze zmianą powierzchni o co najmniej 1% między Y−1 i Y. Próg ma odróżniać większe skoki od drobnych korekt geodezyjnych. Nie dowodzi zmiany granic. Nie użyję tego pola w modelu ani w wyborze.
+- Grupy według ludności w s jak w P002. Do 5000 włącznie, następnie (5000, 20 000], (20 000, 100 000] i powyżej 100 000. **Najmniejsze gminy to pierwsza grupa**. Rodzaj gminy w s wykorzystam do diagnozy.
+- Główne odniesienie to **zero**. Dwa dodatkowe to ostatnia dostępna zmiana roczna z s i średnia trzech kolejnych zmian do s. Przy braku pełnego okna wracam do ostatniej zmiany, przy jej braku do zera. Zachowuję oznaczenie niepełnej historii i sprawdzę też wyniki na pełnych oknach.
+- A to osiem wejść P002. B zawiera ich informację, przy czym wyrejestrowania zastępuję saldem przy zachowaniu rejestracji. Dodaję dostępną zmianę, średnią zmian, tempo, intensywności obu przepływów, nasycenie przedsiębiorczością i miarę bezrobocia. Nie używam przyszłej zmiany, przyszłego salda ani segmentów z 2024. Zestawy i zasady wynikają z wcześniejszych analiz opisowych. Walidacja jest rozwojowa.
+- LinearRegression, RandomForestRegressor i GradientBoostingRegressor. Bez obcinania ujemnych wartości. W każdym podziale od początku uczę Pipeline z medianami treningowymi, dla regresji także ze skalowaniem. Warianty drzew porównuję dla minimalnego liścia 2 i 12, osobno dla każdego algorytmu i zestawu. Wybieram mniejszą średnią dwóch MAE za 2017 i 2018 (trening do 2015 i 2016), przy remisie większy liść. Ograniczam siatkę i liczbę drzew. [Parametry](config.yaml) pozostają stałe w walidacji.
+- Trening rośnie od Y = 2014. Walidacja obejmuje pełne roczniki 2020, 2021, 2022, 2023. W każdym z nich wszystkie gminy oceniam poza treningiem. Badam przyszłość znanych gmin. Ocena dla nieznanych terytoriów wymagałaby innego podziału.
+
+## Jak wybieram i co uznam za sukces
+
+1. M to średnia czterech rocznych MAE z równą wagą lat. Poprawa = 100 × (1 − M / M_zera), przy dodatnim M_zera. Zgodnie z pierwotnym README wymagam **co najmniej 10% poprawy ogółem** i **M nie większego od M_zera w najmniejszych gminach**, liczonego również jako średnia rocznych MAE w tej grupie. Pokazuję osobno lata z pogorszeniem. To kryteria projektu.
+2. Wśród modeli ML spełniających oba warunki wybieram najmniejsze M. Jeśli żaden ich nie spełnia, wybieram najmniejsze M jako wynik badawczy. Remisy rozstrzygam kolejno na rzecz A przed B, a w zestawie regresji przed lasem i boostingiem. Porównuję też z obiema regułami historycznymi. Jeśli prostsza reguła jest lepsza, nie rekomenduję zastępowania jej droższym modelem.
+3. Raportuję RMSE, R², medianę modułu błędu, średni błąd prognoza minus obserwacja, zgodność znaku (spadek, zero, wzrost bez zaokrąglania), osobno wykrywanie spadków. Sprawdzam rozrzut po latach i wrażliwość po pominięciu roku, przykłady, grupy, ważność permutacyjną w ostatniej walidacji, czas i rozmiar. Nie używam MAPE przy zerach. Z P002 porównuję poprawę względem własnej reguły oraz siłę konkurencyjnych reguł historycznych.
+4. Po wyborze dopasuję kandydata ponownie do y z lat 2014–2023. Zachowam parametry, metadane i predykcje walidacyjne. Nie użyję końcowego dopasowania do oceny lat, które już widziało. Nie otwieram testu.
