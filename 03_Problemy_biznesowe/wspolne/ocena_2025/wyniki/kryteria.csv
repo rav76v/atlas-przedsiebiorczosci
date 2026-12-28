@@ -1,0 +1,6 @@
+problem,metoda,poprawa_pct,mae_male,baza_male,warunek_1,warunek_2,blad_sumy_pct,koszt_bazy,recall,alarmy,warunek_3,sukces
+P001,B_las,57.03303742052165,8.80388932911823,6.391618497109826,True,False,,,,,,False
+P002,B_las,-4.1413315803389805,,,False,True,3.918678828191982,,,,,False
+P002,C_las,-4.13112427004112,,,False,True,4.750721611589843,,,,,False
+P002,B_boosting,-14.04075171693897,,,False,False,6.5255151892568435,,,,,False
+P003,B_las_bez,0.0,,,False,False,,0.46921182266009853,0.0,0.0,True,False

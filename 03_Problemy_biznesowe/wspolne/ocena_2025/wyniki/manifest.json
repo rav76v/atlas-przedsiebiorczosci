@@ -1,0 +1,19 @@
+{
+  "koniec_utc": "2026-12-21T12:39:44.097106+00:00",
+  "pliki": {
+    "braki.csv": "c988ddc03bf66978d11c375f93307d3ec736537da23fa2f23e06c23ee0d200e7",
+    "hipoteza.csv": "8637d3006cb49c6ac9eca817d6fdb3dd4ff1ef5e72783f50ae19db4f681f134f",
+    "kalibracja.csv": "723d3dde3459e4b71050767d9c0ca56228beb59ebfd5797c3188d07d6af5ce7e",
+    "kryteria.csv": "fb061ea70a6b4a016eec35674743ed67d5f535988d285597f3d8f25940e6dedd",
+    "miary.csv": "6dcf1206d6ea841f5c31b9880d97140007fe006de84c82edd87eaa5a8ee8d07e",
+    "najwieksze.csv": "2a85d45a50e0ebe2dd1220b7329940992c8149c0e3ca0bb172e8d1c980ab425b",
+    "otwarcie.json": "8382318f6f6498e57dac93e9e632d93e4d9944308d6ea8214934b8e3dce7aedf",
+    "pomiary.csv": "eba276cf413585dc84eb521233496d881140cb1832aca51f93ba4db298eb58b1",
+    "porownanie.csv": "c1e87d59fa80e63fa08af2c5f880f21642e54541817f113973dfc35a20d39b21",
+    "rozliczone.csv": "3f7b7691aa5d8b52da828837d4dc8546cbcac496ebac9331b6113ddee6a100df",
+    "skoki.csv": "469a21f73326303d219751036059783c9d76d0207f80abb9b443eb2759af0574",
+    "top10.csv": "1463e74ce92f7d3d02c1a4cdd59c6eab282e505d18b993a958ffa8b7c663817c",
+    "warstwy.csv": "d30830c9b1a6905b1ff94918ce4c82288aba351f1bf1f97302237e20845342b0",
+    "zmiany_kodow.csv": "848038ce49e1a98a088339fe97b9fc8a7d6e42be05223fd77efdcee5c3b1fcd8"
+  }
+}
