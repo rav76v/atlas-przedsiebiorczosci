@@ -1,0 +1,23 @@
+kontrola,warunek,wynik,liczba,przyklady,interpretacja,decyzja
+Schemat,"8 pól klucza i opisu, 75 pomiarów, 3 miary",OK,0,,"Brakujące, nadmiarowe lub powtórzone kolumny zmieniają kontrakt.",dalej
+Typy,"Rok całkowity, identyfikatory i opisy tekstowe, miary liczbowe",OK,0,,Kod numeryczny może utracić zero początkowe.,dalej
+TERYT,"7 cyfr, poprawne prefiksy i rodzaj całej gminy",OK,0,,Nie dopisuję zer ani nie zgaduję tożsamości gminy.,dalej
+Klucz,Jedna obserwacja na gminę i rok,OK,0,,Powtórne włączenie wiersza zmienia wagę obserwacji.,dalej
+Czas,Wyłącznie 2012–2023,OK,0,,Późniejsze roczniki nie są dopuszczone na tym etapie.,dalej
+Pokrycie,Liczba gmin zgodna z bdl-v1 w każdym roku,OK,0,,Zatrzymuję niepełne wydanie. Liczę niespójne roczniki.,dalej
+Identyfikacja,Kompletne opisy i klucz,OK,0,,Potrzebuję dat i kodów do bezpiecznego łączenia.,dalej
+Mianowniki,"Ludność, wiek produkcyjny, powierzchnia i N > 0",OK,0,,Potrzebuję zdefiniowanych ilorazów w bdl-v1.,dalej
+Zakres,"Skończone liczby, całkowite liczebności i prawidłowy znak",OK,0,,"Salda, przyrost naturalny i różnice mogą być ujemne.",dalej
+Wiek,Grupy wieku sumują się do ludności,OK,0,,Niespójna struktura demograficzna zniekształca wskaźniki.,dalej
+Luki źródła,Wyjątki według okresu i jednostki,WARNING,24782,"0201011/2012, 0201022/2012, 0201032/2012","Przepływy PKD przed 2019, pracujący przed 2022, migracje 2015, finanse i płace.",dalej
+Kompletność,Wymagane wartości źródłowe poza udokumentowanymi lukami,OK,0,,Nie uzupełniam celu ani wymaganych pomiarów zerami.,dalej
+Migracje,Saldo równe różnicy dostępnych strumieni,OK,0,,Samodzielnie opublikowane saldo bez strumieni jest dopuszczalne.,dalej
+Struktura,Suma sekcji dodatnia,OK,0,,Potrzebuję mianownika HHI i CR3.,dalej
+Sekcje,Porównanie sumy stanów z ogółem,WARNING,84,"0403012/2015, 2210023/2017, 2261011/2017",Zachowuję oficjalny stan i osobno sumę sekcji.,dalej
+zmiana_stanu,Zgodność ze wzorem i maską braków,OK,0,,Wyliczam ponownie z pomiarów w tej samej gminie.,dalej
+saldo_rejestracji,Zgodność ze wzorem i maską braków,OK,0,,Wyliczam ponownie z pomiarów w tej samej gminie.,dalej
+roznica_stan_saldo,Zgodność ze wzorem i maską braków,OK,0,,Wyliczam ponownie z pomiarów w tej samej gminie.,dalej
+Stan a przepływy,Zmiana różna od salda,INFO,25143,"0201011/2013, 0201011/2014, 0201011/2015",Rozbieżność jest możliwa. Nie narzucam zerowej różnicy.,dalej
+Historia,Cztery kolejne stany dla trzech zmian,WARNING,7617,"0201011/2012, 0201011/2013, 0201011/2014",P001 i P003 stosują reguły krótkiej historii. Nowy kod rozpoczyna serię.,dalej
+Historia R,Trzy kolejne lata rejestracji,INFO,5094,"0201011/2012, 0201011/2013, 0201022/2012",W P002 bez pełnej średniej używam ostatniego R.,dalej
+Lata,Pomiary od 2012 do 2023,INFO,29734,"0201011/2012, 0201011/2013, 0201011/2014","Liczba dostępnych par. Zakładam opóźnienie publikacji, możliwe są rewizje.",dalej

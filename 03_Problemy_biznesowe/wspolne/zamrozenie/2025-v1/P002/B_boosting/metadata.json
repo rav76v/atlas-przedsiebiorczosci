@@ -1,0 +1,199 @@
+{
+  "decyzja": "2024-12-31",
+  "etykiety_do": 2023,
+  "final": {
+    "algorytm": "GradientBoostingRegressor",
+    "bajty": 128170,
+    "commit": "805d4ea9d62d95bd37fe6e175eecbdc52fc4610a",
+    "glowny": false,
+    "id": "P002/B_boosting",
+    "imputacja": {
+      "add_indicator": false,
+      "copy": true,
+      "fill_value": null,
+      "keep_empty_features": false,
+      "missing_values": NaN,
+      "strategy": "median"
+    },
+    "konfiguracja": {
+      "boosting": {
+        "learning_rate": 0.08,
+        "loss": "squared_error",
+        "max_depth": 3,
+        "n_estimators": 60
+      },
+      "las": {
+        "max_depth": 12,
+        "max_features": 1.0,
+        "n_estimators": 48,
+        "n_jobs": 1
+      },
+      "limit_sumy_pct": 5,
+      "liscie": [
+        2,
+        12
+      ],
+      "minimum_poprawy_pct": 10,
+      "segmentacja": {
+        "algorithm": "lloyd",
+        "init": "k-means++",
+        "max_iter": 300,
+        "n_clusters": 3,
+        "n_init": 20,
+        "tol": 0.0001
+      },
+      "strojenie": [
+        2017,
+        2018
+      ],
+      "walidacja": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "ziarno": 42
+    },
+    "lata_X_trening": [
+      2012,
+      2021
+    ],
+    "lata_panelu": [
+      2012,
+      2023
+    ],
+    "lata_y_trening": [
+      2014,
+      2023
+    ],
+    "mediany": [
+      437.5,
+      47.0,
+      33.0,
+      7506.0,
+      4673.0,
+      298.0,
+      11182.0,
+      -9.0,
+      0.0,
+      46.666666666666664,
+      6.230529595015576,
+      63.55911263370285,
+      62.046544771968854,
+      6.157183504306872,
+      19.140625,
+      26.90836071558963,
+      2.459016393442623,
+      0.15975874634593606,
+      60.424246319984576
+    ],
+    "sekundy": 6.697100893999959,
+    "trening_sha256": "4fbb5c6e6cda1770f0399e56355a290f12861163ec8722c31ebc7ee290e19ee2",
+    "typy_trening": [
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64"
+    ],
+    "wersja": "2025-v1",
+    "ziarno": 42
+  },
+  "historia_sha256": "cfd6092a3753a9a804d7444c1c01f2b5e2b5078fe3e0c1996a8b09021c1d36c4",
+  "kandydat": "B_boosting",
+  "kod_sha256": "f11485e9f12a3fb37467c8716db028aad3bdcf706090290b320c6993f3bd62d1",
+  "kolumny": [
+    "przedsiebiorcy",
+    "rejestracje",
+    "wyrejestrowania",
+    "ludnosc",
+    "wiek_prod",
+    "bezrobotni",
+    "powierzchnia_ha",
+    "przyrost_naturalny",
+    "zmiana_rej",
+    "typowe_rej",
+    "rej_na_1000",
+    "gestosc_zaludnienia",
+    "wiek_prod_pct",
+    "bezrobotni_na_100_prod",
+    "udzial_stan_F",
+    "udzial_stan_G",
+    "udzial_stan_I",
+    "hhi",
+    "cr3_pct"
+  ],
+  "konfiguracja_sha256": {
+    "P001": "cb4eaa496ff148823611955f20a26c9bd06908aecb6d2a9aadeb9f6e74edc7f2",
+    "P002": "f7447c9e45bd3082742d31dbda4a896678d4350aa81aab6a1064c4fa63907740",
+    "P003": "d214173d24932625fc4246ddbc89e633afc6486a0be77afc10770bd93ef997a9"
+  },
+  "model_sha256": "7797817d502f820f828363eb824d2e7c79664110166ae7a3b57d08d7912dc1bb",
+  "n_trening": 24640,
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "parametry": {
+    "alpha": 0.9,
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.08,
+    "loss": "squared_error",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 60,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "problem": "P002",
+  "python": "3.13.18",
+  "reguly": {},
+  "rok_y": 2025,
+  "sklearn": "1.10.0",
+  "typy": [
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64"
+  ],
+  "wydanie": "bdl-v1"
+}
