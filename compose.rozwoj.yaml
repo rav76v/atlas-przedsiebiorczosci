@@ -69,6 +69,7 @@ services:
       - ./03_Problemy_biznesowe/wspolne/rozliczenie.py:/workspace/03_Problemy_biznesowe/wspolne/rozliczenie.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/wydanie.py:/workspace/03_Problemy_biznesowe/wspolne/wydanie.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/odtworz.py:/workspace/03_Problemy_biznesowe/wspolne/odtworz.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/test_odtworz.py:/workspace/03_Problemy_biznesowe/wspolne/test_odtworz.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/zmiana.py:/workspace/03_Problemy_biznesowe/wspolne/zmiana.py:ro,z
       - ./03_Problemy_biznesowe/wspolne/tests:/workspace/03_Problemy_biznesowe/wspolne/tests:ro,z
       - ./03_Problemy_biznesowe/wspolne/results:/workspace/03_Problemy_biznesowe/wspolne/results:ro,z

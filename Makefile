@@ -8,7 +8,7 @@
 .NOTPARALLEL:
 # .PHONY oznacza zadania wykonywane także wtedy, gdy istnieje plik o tej samej nazwie.
 .PHONY: help setup up status test-infra sprawdz-bdl stop data wycinek validate test-jakosc sql test-dane test-analizy test-segmenty test-p002 test-walidacja notebooki-rozwojowe
-.PHONY: all train evaluate clean
+.PHONY: all train evaluate clean requirements
 .PHONY: quick sprawdz-zamrozenie sprawdz-wyniki notebooki-wynikowe
 
 # DC obsługuje środowisko podstawowe. DR włącza dodatkowo profil rozwoj.
@@ -38,6 +38,7 @@ help:
 	@echo ''
 	@echo 'Środowisko do analiz'
 	@echo '  make help                  Wyświetl tę listę poleceń. Wystarczy też wpisać make.'
+	@echo '  make requirements          Wygeneruj propozycję wersji i sum w osobnym katalogu (wymaga sieci).'
 	@echo '  make setup                 Utwórz plik .env, jeśli go brakuje.'
 	@echo '  make up                    Zbuduj obraz i uruchom JupyterLab oraz PostgreSQL.'
 	@echo '  make status                Pokaż stan usług i porty projektu atlas.'
@@ -79,6 +80,10 @@ help:
 	@echo '  make demo-test             Sprawdź działanie API, dane i widok po uruchomieniu demo.'
 	@echo '  make demo-restart          Odśwież dane i uruchom ponownie usługi z gotowego obrazu.'
 	@echo '  make demo-stop             Zatrzymaj FastAPI i Streamlit.'
+
+# Propozycja zależności powstaje w osobnym katalogu.
+requirements:
+	bash 00_Infrastruktura/config/requirements.sh
 
 # Plik .env zawiera m.in. porty i dane logowania. Istniejący plik pozostaje bez zmian.
 setup:
@@ -189,7 +194,7 @@ test-walidacja: test-p002
 		$(P003)::test_remisy_i_budzet \
 		$(P003)::test_wyniki_p003 \
 		$(P003)::test_pierwszenstwo_sukcesu_i_ograniczenie_roczne \
-		$(WSP)/test_zgodnosc_walidacji.py
+		$(WSP)/test_zgodnosc_walidacji.py $(WSPOLNE)/test_odtworz.py
 
 # Skrypt wykonuje w pamięci notebook 08 z GUS i wybrane notebooki P001–P003.
 # Pomija ćwiczenia wymagające ponownego dopasowania modeli.
@@ -278,12 +283,3 @@ demo-test: sprawdz-zamrozenie
 	$(DEMO) exec -T widok python -c 'import httpx; httpx.get("http://api:8000/health", timeout=10, trust_env=False).raise_for_status()'
 	$(DEMO) run --rm --no-deps --pull never -T -v "$(CURDIR)/05_Aplikacja/robocze/wzorzec:/wzorzec:ro,z" api python -m pytest -q -p no:cacheprovider test_api.py
 	$(DEMO) run --rm --no-deps --pull never -T widok python -m pytest -q -p no:cacheprovider test_dane.py test_widoku.py
-
-# TODO przed oddaniem projektu (wymagania kursu, s. 16–17).
-# Poniższe zadania są planowane. Nie można ich jeszcze uruchomić.
-# train     — wytrenuj modele na danych rozwojowych i zapisz je w osobnym katalogu roboczym.
-# evaluate  — oblicz metryki walidacji czasowej i porównaj je z wynikami referencyjnymi.
-# clean     — usuń tylko wygenerowane pliki robocze. Zachowaj dane źródłowe, wolumeny i modele.
-# all       — połącz przygotowanie danych, trening, walidację i testy. Sprawdź na czystym klonie.
-# Zachowaj oddzielnie zamrożone wydanie 2025-v1 i wyniki jednorazowego testu końcowego.
-# Po wdrożeniu dopisz nowe zadania do .PHONY oraz help i usuń ten komentarz.
