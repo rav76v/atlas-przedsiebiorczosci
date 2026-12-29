@@ -1,22 +1,33 @@
--- Jedna obserwacja opisuje całą gminę w konkretnym roku.
--- Zachowuję kolejność i nazwy pól z nagłówka panel.csv. Wielkie litery
--- w kodach sekcji PKD wymagają w PostgreSQL podwójnego cudzysłowu.
+-- Definicja tabeli dla wydania bdl-v1. Jeden wiersz opisuje gminę w jednym roku.
+-- Zachowujemy nazwy i kolejność 86 kolumn z panel.csv, bo przy imporcie
+-- PostgreSQL porównuje nagłówek pliku z definicją tabeli (HEADER MATCH).
+--
+-- Ten plik tworzy pustą tabelę. Skrypt import_gus.py wczytuje do niej dane
+-- i porównuje wynik z CSV. O tym, czy tabela pozostanie w bazie po zakończeniu
+-- operacji, decyduje sposób uruchomienia importu.
 CREATE TABLE gus_bdl_v1 (
+    -- Kody zapisujemy jako tekst, aby np. 0201011 zachował początkowe zero.
+    -- Ostatnia cyfra oznacza gminę miejską (1), wiejską (2) lub miejsko-wiejską (3).
     teryt text NOT NULL CHECK (teryt ~ '^[0-9]{6}[123]$'),
     rok smallint NOT NULL CHECK (rok BETWEEN 2012 AND 2025),
     gmina text NOT NULL,
+    -- CHECK odrzuci wiersz, jeśli kod województwa lub powiatu
+    -- będzie się różnić od odpowiedniego początku kodu gminy.
     woj_kod text NOT NULL CHECK (woj_kod = left(teryt, 2)),
     wojewodztwo text NOT NULL,
     powiat_kod text NOT NULL CHECK (powiat_kod = left(teryt, 4)),
     powiat text NOT NULL,
     rodzaj text NOT NULL CHECK (rodzaj IN ('miejska', 'wiejska', 'miejsko-wiejska')),
 
+    -- Stan rejestrowy na koniec roku obejmuje również działalności zawieszone.
+    -- Rejestracje i wyrejestrowania liczymy w ciągu całego roku.
     przedsiebiorcy integer NOT NULL,
     rejestracje integer NOT NULL,
     wyrejestrowania integer NOT NULL,
 
-    -- Dla każdej branży rozróżniam stan na koniec roku oraz dwa przepływy.
-    -- Braki w danych branżowych pozostają jako NULL.
+    -- Stan w 19 grupach PKD. W zapytaniach zachowujemy cudzysłowy,
+    -- bo PostgreSQL zamienia niecytowane nazwy kolumn na małe litery.
+    -- STU to wspólna grupa dla sekcji S, T i U.
     "stan_A" integer,
     "stan_B" integer,
     "stan_C" integer,
@@ -37,6 +48,8 @@ CREATE TABLE gus_bdl_v1 (
     "stan_R" integer,
     "stan_STU" integer,
 
+    -- Rejestracje według branż są dostępne od 2019 r.
+    -- NULL oznacza brak pomiaru, a 0 oznacza, że nie było rejestracji.
     "rej_A" integer,
     "rej_B" integer,
     "rej_C" integer,
@@ -57,6 +70,7 @@ CREATE TABLE gus_bdl_v1 (
     "rej_R" integer,
     "rej_STU" integer,
 
+    -- Wyrejestrowania w tym samym podziale branżowym, również od 2019 r.
     "wyr_A" integer,
     "wyr_B" integer,
     "wyr_C" integer,
@@ -77,6 +91,7 @@ CREATE TABLE gus_bdl_v1 (
     "wyr_R" integer,
     "wyr_STU" integer,
 
+    -- Ludność, trzy grupy wieku, bezrobocie, powierzchnia i zmiany demograficzne.
     ludnosc integer,
     wiek_przed integer,
     wiek_prod integer,
@@ -88,16 +103,23 @@ CREATE TABLE gus_bdl_v1 (
     saldo_migracji integer,
     przyrost_naturalny integer,
 
-    -- Dwa miejsca po przecinku zachowują kwoty w złotych i groszach.
+    -- Kwoty przechowujemy z dokładnością do grosza. Wynagrodzenie dotyczy
+    -- całego powiatu, a trzy pozycje budżetowe odnoszą się do gminy.
     placa_powiat_zl numeric(18, 2),
     dochody_zl numeric(18, 2),
     dochody_wlasne_zl numeric(18, 2),
     wydatki_inwest_zl numeric(18, 2),
+
+    -- Pracujący według gminy zamieszkania w grudniu. Seria zaczyna się w 2022 r.
     pracujacy_grudzien integer,
 
-    -- Przy braku poprzedniego roku dla danego kodu zmiana pozostaje pusta.
+    -- Te trzy miary obliczamy przed importem. Zmiana stanu wymaga dwóch
+    -- kolejnych lat pod tym samym kodem. Saldo rejestracji można obliczyć
+    -- już dla pierwszego roku, bo oba przepływy dotyczą tego samego roku.
     zmiana_stanu integer,
     saldo_rejestracji integer NOT NULL,
     roznica_stan_saldo integer,
+
+    -- Ten sam kod może wystąpić w wielu latach, ale tylko raz w danym roku.
     PRIMARY KEY (teryt, rok)
 );

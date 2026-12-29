@@ -1,56 +1,94 @@
-# Pierwszy import panelu gmina–rok do PostgreSQL
+# Panel gmina–rok w PostgreSQL
 
-W [lekcji 07](../01_GUS_BDL/notebooks/07_Import_do_PostgreSQL.ipynb) korzystam z CSV zbudowanego samodzielnie w [lekcjach 01–06](../01_GUS_BDL/notebooks/README.md). Wykonuję `COPY` do tabeli w `pg_temp`, sprawdzam Bolesławiec, porównuję cały eksport i wycofuję transakcję. Ta próba jest oddzielona od schematu `public`. Opisany poniżej importer w terminalu działa niezależnie od notebooków i czyta [referencyjny panel.csv](../01_GUS_BDL/processed/bdl-v1/panel.csv).
+W [notebooku 06](../01_GUS_BDL/notebooks/06_Budowa_panelu.ipynb) powstał plik CSV. Możemy go od razu wczytać do Pandas. Po co więc w Atlasie baza danych?
 
-## Jak uruchomić próbę
+Dziś porównujemy gminy na podstawie jednego wydania danych GUS. W kolejnych wersjach Atlasu chciałbym śledzić również zmiany w rejestrach przedsiębiorców, nowe ogłoszenia o pracy i zamówienia publiczne. Te informacje pojawiają się w różnym czasie. Baza pozwoli przechowywać historię zmian i wybierać do analizy konkretny obszar, okres lub grupę podmiotów.
 
-W głównym katalogu projektu uruchamiam obie usługi zgodnie z [instrukcją startu](../../README.md#pierwsze-uruchomienie). Do wykonania próby wystarczy jedno polecenie.
+W wersji 1.0 zaczynamy od jednej tabeli `gus_bdl_v1`. Ma taki sam układ jak [panel.csv](../01_GUS_BDL/processed/bdl-v1/panel.csv). Dzięki temu możemy sprawdzić, czy po przejściu przez PostgreSQL zachowaliśmy wszystkie wartości, kody gmin i braki danych.
 
-```sh
-docker compose -p atlas exec -T jupyter python 01_Dane/database/import_gus.py
-```
+## Trzy sposoby sprawdzenia importu
 
-[Skrypt](import_gus.py) korzysta z połączenia skonfigurowanego w kontenerze Jupyter. Tabela i wiersze powstają w jednej transakcji. Przy pierwszej próbie mogę odczytać wszystkie 34 690 wierszy, po czym PostgreSQL wycofuje utworzenie tabeli i zapis danych. W ten sposób sprawdzam cały proces przed podjęciem decyzji o utrwaleniu wyniku.
-
-## Jak zatwierdzić zapis
-
-Dodanie opcji `--zapisz` zatwierdza poprawny import w bazie projektu. Polecenie wykonuję w terminalu, niezależnie od uruchamiania notebooka.
-
-```sh
-docker compose -p atlas exec -T jupyter python 01_Dane/database/import_gus.py --zapisz
-```
-
-Po pierwszym zapisie tabela `public.gus_bdl_v1` pozostaje w wolumenie PostgreSQL. Ponowne uruchomienie sprawdza istniejącą tabelę. Przy identycznej zawartości wyświetla potwierdzenie i pomija zapis. Przy różnicy przerywa operację i zachowuje dotychczasowe wiersze. Gdy dwie osoby uruchomią importer jednocześnie, druga transakcja czeka na zakończenie pierwszej. [Konfiguracja serwera i wolumenu](../../00_Infrastruktura/database/README.md)
-
-## Dlaczego jedna tabela
-
-W pierwszej wersji chcę móc porównać każdy wiersz i każdą kolumnę z CSV. Zachowuję kolejność oraz nazwy wszystkich 86 pól. W [definicji tabeli](gus_bdl_v1.sql) można prześledzić ich typy. Skrypt tworzy tabelę automatycznie w czasie pierwszego importu.
-
-| Przykład | Typ w PostgreSQL | Uzasadnienie |
+| Co chcemy zrobić | Skąd pochodzą dane | Co zostaje po próbie |
 |---|---|---|
-| `teryt`, `woj_kod`, `powiat_kod` | `text` | Dla Bolesławca potrzebuję kodów `0201011`, `02` i `0201`. Zera z lewej strony są częścią identyfikatora. |
-| `rok` | `smallint` | To liczba całkowita. W tym wydaniu dopuszczam roczniki 2012–2025. |
-| `przedsiebiorcy`, `"stan_B"`, `"rej_F"` | `integer` | Liczę osoby lub zdarzenia. W polach z brakami dopuszczam `NULL` i zachowuję zaobserwowane zera. |
-| `placa_powiat_zl` i trzy kolumny budżetowe | `numeric(18, 2)` | Dwa miejsca po przecinku pozwalają przechować kwotę co do grosza. |
-| `zmiana_stanu`, `saldo_rejestracji`, `roznica_stan_saldo` | `integer` | Różnica może być ujemna. Obliczenie zmiany stanu wymaga poprzedniej obserwacji. |
+| Prześledzić import krok po kroku w [notebooku 07](../01_GUS_BDL/notebooks/07_Import_do_PostgreSQL.ipynb) | Własny CSV z notebooka 06, 34 690 wierszy z lat 2012–2025 | Plik `panel_z_postgresql.csv` w katalogu roboczym. Tabela tymczasowa znika. |
+| Sprawdzić dane przed modelowaniem poleceniem `make sql` | Wycinek rozwojowy, 29 734 wiersze z lat 2012–2023 | Po kontroli tabela znika, a osobna usługa `postgres-proba` zostaje zatrzymana. |
+| Sprawdzić pełne wydanie za pomocą [import_gus.py](import_gus.py) | Gotowy panel z katalogu `processed/bdl-v1/`, 34 690 wierszy | Domyślnie skrypt wycofuje utworzenie tabeli. Opcja `--zapisz` pozwala ją zachować. |
 
-Klucz główny to para `(teryt, rok)`. Gmina może pojawić się w wielu latach, ale w jednym roczniku chcę ją mieć w tabeli tylko raz. Przy analizie zmian granic potrzebna będzie jeszcze osobna ocena porównywalności obszaru.
+Jeżeli po udanej próbie otworzysz bazę i nie znajdziesz w niej nowej tabeli, wszystko przebiegło zgodnie z planem. W trakcie transakcji można wczytać dane, wykonać zapytania i sprawdzić wynik, a na końcu wycofać wszystkie zmiany w bazie.
 
-## Jak sprawdzam wynik
+## Próba z terminala
 
-1. Obliczam sumę SHA-256 wejściowego CSV i porównuję ją z [manifestem](../01_GUS_BDL/processed/bdl-v1/manifest.json).
-2. Przy pierwszym imporcie używam polecenia `COPY` z opcją `HEADER MATCH`. PostgreSQL sprawdza, czy nagłówek CSV odpowiada nazwom i kolejności kolumn w tabeli. Dane trafiają do bazy przez połączenie z Pythona.
-3. Eksportuję wszystkie kolumny w kolejności rosnącej według roku i kodu gminy. Bez `ORDER BY` kolejność zwracanych wierszy może być inna niż w pliku.
-4. Porównuję sumy SHA-256 obu wersji CSV. Dzięki temu wykryję także różnicę w pojedynczej komórce, przy której liczba wierszy pozostałaby taka sama. Dla bdl-v1 oczekuję `54cd4850bfcbba28fbd57c1aa08f05619721089eb1cde8ead252ed1676d1fb94`.
+Po [przygotowaniu środowiska](../../INSTALL.md) wykonaj polecenia w głównym katalogu projektu. Poniższe przykłady zakładają, że baza i jej użytkownik noszą domyślną nazwę `atlas`.
 
-Po zatwierdzeniu zapisu mogę też otworzyć konsolę poleceniem `docker compose -p atlas exec postgres psql -U atlas -d atlas` i powtórzyć przykład z notebooka.
+W powłoce Bash zapis `${ATLAS_PROJECT:-atlas}` wybiera nazwę projektu z ustawień terminala. Jeśli jej nie ustawisz, polecenie użyje domyślnej nazwy `atlas`.
+
+```sh
+make up
+docker compose -p "${ATLAS_PROJECT:-atlas}" exec -T jupyter python 01_Dane/database/import_gus.py
+```
+
+Skrypt działa w kontenerze JupyterLab i korzysta z jego ustawień połączenia. Nie trzeba otwierać notebooka ani wpisywać hasła do kodu.
+
+Do sprawdzenia danych rozwojowych wystarczy osobne polecenie.
+
+```sh
+make sql
+```
+
+Najpierw wykonywana jest walidacja jakości danych. Następnie [proba_rozwojowa.py](proba_rozwojowa.py) sprawdza zakres lat w manifeście, uruchamia importer w osobnej bazie i kontroluje liczbę wierszy oraz ostatni rocznik. Po wycofaniu transakcji skrypt sprawdza jeszcze w tym samym połączeniu, czy tabela zniknęła.
+
+## Trwały zapis pełnego panelu
+
+Jeśli chcesz później samodzielnie wykonywać zapytania SQL na pełnym panelu, dodaj opcję `--zapisz`.
+
+```sh
+docker compose -p "${ATLAS_PROJECT:-atlas}" exec -T jupyter python 01_Dane/database/import_gus.py --zapisz
+```
+
+Po udanym pierwszym imporcie tabela `public.gus_bdl_v1` pozostanie w [wolumenie PostgreSQL](../../00_Infrastruktura/database/README.md). Jeżeli tabela już istnieje, importer sprawdzi jej zawartość w obu trybach.
+
+- Przy zgodności z CSV pominie ponowny zapis.
+- Przy różnicy zgłosi błąd i pozostawi dotychczasowe dane bez zmian.
+
+Dwie równoczesne próby importu wykonają się kolejno. Druga poczeka, aż pierwsza zakończy transakcję.
+
+## Bolesławiec w dwóch kolejnych latach
+
+Po trwałym zapisie otwórz konsolę PostgreSQL. Przy domyślnej nazwie bazy i użytkownika służy do tego polecenie poniżej.
+
+```sh
+docker compose -p "${ATLAS_PROJECT:-atlas}" exec postgres psql -U atlas -d atlas
+```
+
+W konsoli wykonaj zapytanie dla miasta Bolesławiec. Kod gminy zapisujemy w pojedynczych cudzysłowach jako tekst. Podwójne cudzysłowy w nazwach kolumn branżowych zachowują wielkie litery.
 
 ```sql
-SELECT teryt, rok, gmina, przedsiebiorcy, "stan_B", "rej_F" IS NULL AS brak_rejestracji_f
+SELECT rok, przedsiebiorcy, "stan_B", "rej_F" IS NULL AS brak_rej_f, zmiana_stanu, saldo_rejestracji
 FROM public.gus_bdl_v1
-WHERE teryt = '0201011' AND rok = 2012;
+WHERE teryt = '0201011' AND rok IN (2012, 2013)
+ORDER BY rok;
 ```
 
-Oczekuję jednego wiersza z liczbą 2773, zerem w polu `"stan_B"` i wynikiem prawda dla braku pomiaru rejestracji w branży F. W nazwach kolumn branżowych używam cudzysłowów, żeby PostgreSQL zachował wielkie litery.
+| Rok | Przedsiębiorcy | Stan w sekcji B | Brak danych o rejestracjach w F | Zmiana stanu | Saldo rejestracji |
+|---|---:|---:|---|---:|---:|
+| 2012 | 2773 | 0 | tak | brak | 56 |
+| 2013 | 2832 | 0 | tak | +59 | +66 |
 
-[Testy importera](test_import_gus.py) używają tabel tymczasowych. Mogę sprawdzić w nich powtórny zapis, zmianę jednej wartości, zduplikowany klucz i błąd nagłówka bez ingerowania w tabelę roboczą.
+W konsoli `psql` wartość prawdziwa w kolumnie `brak_rej_f` pojawi się jako `t`. W polu zmiany stanu za 2012 r. domyślnie zobaczymy puste miejsce.
+
+- **Zero** w sekcji B oznacza, że na koniec roku w tej branży nie było zarejestrowanych przedsiębiorców z badanej grupy.
+- **Brak pomiaru** w `"rej_F"` wynika z tego, że liczba rejestracji według branż jest dostępna w panelu dopiero od 2019 r.
+- **Brak danych o zmianie stanu** za 2012 r. ma inną przyczynę. Do obliczenia tej zmiany potrzebowalibyśmy także stanu na koniec 2011 r.
+
+W 2013 r. stan wzrósł o 59 osób, a saldo rejestracji wyniosło +66. To te same wyniki, które otrzymaliśmy w Pandas. Z konsoli `psql` wyjdziesz poleceniem `\q`.
+
+## Jak importer sprawdza cały zbiór
+
+Przykład jednej gminy pomaga zrozumieć dane. Do kontroli wszystkich 86 kolumn służą cztery kroki.
+
+1. **Plik wejściowy.** Skrypt porównuje sumę SHA-256 pliku CSV z wartością w [manifeście wydania](../01_GUS_BDL/processed/bdl-v1/manifest.json).
+2. **Pierwszy zapis.** [Definicja tabeli](gus_bdl_v1.sql) określa typy kolumn i klucz główny `(teryt, rok)`. Polecenie `COPY` z opcją `HEADER MATCH` sprawdza nazwy i kolejność kolumn przed wczytaniem danych.
+3. **Odczyt.** PostgreSQL eksportuje zawartość tabeli w kolejności rosnącej według roku i kodu gminy. Bez `ORDER BY` kolejność wierszy mogłaby się różnić od kolejności w CSV.
+4. **Porównanie.** Python oblicza sumę SHA-256 eksportu i porównuje ją z sumą pliku wejściowego. Taka kontrola wykryje także zmianę jednej liczby przy zachowaniu wszystkich 34 690 wierszy.
+
+Polecenie `make test-dane` obejmuje również [testy importera](test_import_gus.py). Na tabelach tymczasowych sprawdzamy m.in. powtórny import, zmianę jednej wartości, zduplikowany klucz i nieprawidłowy nagłówek CSV.
