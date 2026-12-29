@@ -44,3 +44,7 @@ Punkty 1–5 zachowują perspektywę z planowania badania. Rezultaty walidacji m
 4. **Ocena.** Porównam punkt odniesienia i co najmniej trzy algorytmy na tych samych obserwacjach. Strojenie ograniczę do wcześniejszych podziałów czasowych. Pokażę wszystkie próby, rozrzut wyników między rocznikami oraz błędy według wielkości i rodzaju gmin. [Segmentacja z obszaru 02](../02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) może pomóc zrozumieć błędy. Grupowanie dopasuję tylko na historii dostępnej w danej próbie. Nie przeniosę archiwalnych etykiet z 2024 r. do wcześniejszych lat.
 5. **Green IT.** W P002, P001 i P003 zestawiłem czas dopasowania, rozmiar, liczbę prób i jakość. Wersję danych, konfigurację i ziarno przechowuję obok wyników. Czas obsługi zapytania pozostaje do sprawdzenia przy wdrożeniu.
 6. **Test końcowy.** Po zamrożeniu pięciu modeli, reguł i prognoz przeprowadzono [wspólną ocenę 2025](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md). Wynik tego roku nie zmienia zwycięzców walidacji.
+
+## Jakie kolejne decyzje może wspierać Atlas?
+
+[Bank 14 koncepcji](P000_Koncepcje/README.md) oddziela pomysły możliwe do sprawdzenia na panelu GUS od tych, które wymagają danych uzupełniających albo całkiem nowych źródeł. Na przykład spadek udziału branży w gminie można już zmierzyć. Aby doradzić otwarcie punktu usługowego, trzeba jeszcze sprawdzić, czy mieszkańcy faktycznie szukają danej usługi.
