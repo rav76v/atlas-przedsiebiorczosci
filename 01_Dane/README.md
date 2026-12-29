@@ -26,3 +26,7 @@ Profil `rozwoj` ma oddzielną sieć wewnętrzną. Na hoście [skrypt](01_GUS_BDL
 `make notebooki-rozwojowe` po walidacji wykonuje [listę 11 lekcji](01_GUS_BDL/tests/notebooki_rozwojowe.py). Są to ćwiczenie 08, lekcje 01–03 każdego problemu i lekcja 06 P002. Każda ma osobne jądro, a wynik pozostaje w pamięci. Lekcje 04–05 zawierają trening i pomijamy je w tej kontroli.
 
 **Wynik walidacji.** Spośród 22 kontroli 16 zakończyło się wynikiem OK, trzy WARNING i trzy INFO. Nie było ERROR. Ostrzeżenia dotyczą historycznych luk źródłowych, rozbieżności sum branż i krótkiej historii kodu. Liczby problemów mogą się pokrywać. ERROR zatrzymuje obliczenia. Niezależnie od poziomu komunikatu niezgodność pliku z utrwalonym raportem zatrzymuje kontrolę odtwarzalności wydania.
+
+## Jak rozszerzyć obraz lokalnego rynku
+
+Dziś porównujemy gminy z [BDL](01_GUS_BDL/README.md). Czy tam, gdzie przybywa działalności budowlanych, rośnie też liczba zamówień na roboty i ofert pracy? Takie pytanie wymagałoby [dodatkowych źródeł](00_Przeglad_zrodel/README.md). Najpierw trzeba dobrać [reguły łączenia zdarzeń](integracja/README.md), a potem określić, co ma przedstawiać [zbiór przekazany odbiorcy](exports/README.md).
