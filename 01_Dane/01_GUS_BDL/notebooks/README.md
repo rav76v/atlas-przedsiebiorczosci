@@ -1,32 +1,50 @@
-# Od oryginalnego eksportu GUS do panelu gmin
+# Od danych GUS do panelu gmin
 
-Zaczynam od pytania, skąd wzięła się liczba **2773** dla miasta Bolesławiec na koniec 2012 r. Odszukam ją w oryginalnym ZIP, a potem sprawdzę, czy zachowała się po połączeniu danych w panelu. Na koniec porównam również cały zbiór, łącznie z pustymi komórkami.
+W 2013 r. w Bolesławcu zarejestrowano 362 osoby prowadzące działalność gospodarczą, a wyrejestrowano 296. Saldo wyniosło **+66**, choć liczba przedsiębiorców w rejestrze wzrosła tylko o **59**. Skąd ta różnica?
 
-## Jak wykonuję ćwiczenie
+W kolejnych notebookach odszukamy oryginalne pomiary, połączymy dane o przedsiębiorcach z informacjami o gminach i sprawdzimy, co możemy wywnioskować z tych liczb. Przykład Bolesławca prześledzimy od eksportu GUS aż do odczytu w PostgreSQL.
 
-1. Korzystam z [instrukcji uruchomienia projektu](../../../README.md#pierwsze-uruchomienie). Jeśli środowisko jest już przygotowane, z głównego katalogu uruchamiam `make up`.
-2. W [JupyterLab](http://127.0.0.1:8890/lab) otwieram `01_Dane/01_GUS_BDL/notebooks/`. Zaczynam od **01**. Czytam opis i wykonuję każdą komórkę za pomocą **Shift+Enter**. Całość jednej lekcji mogę powtórzyć przez **Kernel → Restart Kernel and Run All Cells**.
-3. Wykonuję lekcje kolejno w osobnych jądrach. Po skończonej lekcji mogę zamknąć jądro, żeby zwolnić pamięć. Następna odczyta pliki z dysku. Po zmianie reguły w lekcji 04 powtarzam również 05, 06 i 07. Przy błędzie zatrzymuję się i sprawdzam pierwszy nieudany krok, ponieważ na dysku mogą jeszcze leżeć wyniki poprzedniej próby.
+## Jak zacząć
 
-| Kolejność | Co robię | Co powinienem zobaczyć lub otrzymać |
+Po [przygotowaniu środowiska](../../../INSTALL.md) uruchom `make up` w katalogu głównym projektu. W [JupyterLab](http://127.0.0.1:8890/lab) otwórz `01_Dane/01_GUS_BDL/notebooks/`. Jeśli zmieniłeś port JupyterLab, użyj wartości `JUPYTER_PORT` z lokalnej konfiguracji.
+
+- **Do czytania** wystarczą wyniki zapisane pod komórkami. Najkrótsza ścieżka prowadzi przez notebooki 03, 05 i 06.
+- **Do odtworzenia panelu** wykonaj notebooki 01–07 po kolei, każdy od pierwszej komórki. Użyj **Shift+Enter** lub **Kernel → Restart Kernel and Run All Cells**. Kolejne etapy przekazują sobie pliki zapisane na dysku.
+- **Do kontroli danych przed modelowaniem** możesz od razu otworzyć notebook 08. W JupyterLab notebook wybiera z pełnego panelu lata 2012–2023. W profilu `rozwoj` ma dostęp wyłącznie do tego wycinka.
+
+## Kolejne etapy
+
+| Notebook | Co sprawdzamy | Wynik |
 |---|---|---|
-| [01. Poznanie źródła danych](01_Poznanie_zrodla_danych.ipynb) | Rozróżniam REGON, CEIDG i KRS. Odczytuję TERC i PKD, sprawdzam P3007 oraz zmienną 271512. | Tabela 15 źródeł i `katalog_bdl.csv` z 75 wskaźnikami, ich identyfikatorami, adresami i latami. |
-| [02. Pobieranie danych](02_Pobieranie_danych.ipynb) | Odtwarzam wybór w kreatorze, porównuję sumy ZIP i czytam rzeczywistą odpowiedź API. | 16 zgodnych archiwów i katalog `metadane/` potrzebny do 04. |
-| [03. Poznanie danych surowych](03_Poznanie_danych_surowych.ipynb) | Badam strukturę CSV, powtórzenia i oznaczenia braków. | Dla pary `0201011` i 2012 znajduję 20 wierszy w P3007 i jeden pomiar „ogółem”. |
-| [04. Czyszczenie i standaryzacja](04_Czyszczenie_i_standaryzacja.ipynb) | Filtruję jednostki i lata, zamieniam tekst na liczby, sprawdzam duplikaty, tworzę kolumny oraz STU. | W `tabele/` mam 15 tabel i słownik nazw. Do odczytu definicji używam `contract` z [build.py](../src/build.py). |
-| [05. Integracja danych](05_Integracja_danych.ipynb) | Sprawdzam połączenia gmina–rok i powiat–rok, obie strony niedopasowań i sumy kontrolne wskaźników. | `polaczone.csv` z 83 kolumnami, `kontrola_polaczen.csv` i `niedopasowane_klucze.csv`. |
-| [06. Budowa panelu](06_Budowa_panelu.ipynb) | Liczę trzy miary, zapisuję wynik, porównuję wartości, braki i wszystkie bajty ze wzorcem. | `panel.csv` o wymiarach 34 690 × 86, lata 2012–2025. |
-| [07. Import do PostgreSQL](07_Import_do_PostgreSQL.ipynb) | Wczytuję własny CSV do tabeli tymczasowej, wykonuję SQL i wracam do Pandas. | `panel_z_postgresql.csv` zgodny ze wzorcem. Transakcja zostaje wycofana. |
-| [08. Walidacja](08_Walidacja_jakosci_danych.ipynb) | Rozpoznaję błędy na kopiach i interpretuję ostrzeżenia. | 29 734 wiersze z lat 2012–2023 i sześć celowo błędnych przykładów. |
+| [01. Źródło danych](01_Poznanie_zrodla_danych.ipynb) | Kogo obejmują statystyki i jak odróżnić miasto od gminy wiejskiej o tej samej nazwie? | `katalog_bdl.csv` z opisem 75 wskaźników z 15 podgrup |
+| [02. Pobieranie](02_Pobieranie_danych.ipynb) | Jaką rolę pełnią kreator BDL, Playwright i API GUS? | 16 sprawdzonych archiwów i katalog `metadane/` potrzebny w 04 |
+| [03. Surowe dane](03_Poznanie_danych_surowych.ipynb) | Dlaczego dla jednej gminy i roku mamy 20 wierszy w P3007? | 2773 osoby ogółem w mieście Bolesławiec na koniec 2012 r. |
+| [04. Czyszczenie i standaryzacja](04_Czyszczenie_i_standaryzacja.ipynb) | Które jednostki zostawić, jak odróżnić brak od zera i jak zamienić branże w kolumny? | 15 tabel i słownik nazw w `tabele/` |
+| [05. Integracja](05_Integracja_danych.ipynb) | Jak dołączyć dane gminne i powiatowe bez powielania wierszy? | `polaczone.csv` z 83 kolumnami oraz dwa raporty połączeń |
+| [06. Budowa panelu](06_Budowa_panelu.ipynb) | Czym różni się zmiana stanu od salda rejestracji? | `panel.csv` z lat 2012–2025, 34 690 wierszy i 86 kolumn |
+| [07. PostgreSQL](07_Import_do_PostgreSQL.ipynb) | Czy po imporcie i eksporcie zachowamy kody, wartości oraz braki? | `panel_z_postgresql.csv` identyczny z plikiem wejściowym. Transakcja zostaje wycofana. |
+| [08. Walidacja jakości](08_Walidacja_jakosci_danych.ipynb) | Kiedy zatrzymać obliczenia, a kiedy wystarczy wyjaśnić ostrzeżenie? | 22 kontrole dla 29 734 wierszy oraz sześć prób na celowo zmienionych kopiach |
 
-## Gdzie są wyniki
+## Pliki robocze i wzorzec
 
-Wszystkie wymienione produkty zapisuję względem tego katalogu w `robocze/bdl-v1/` (około 44 MiB). To miejsce jest zapisywalne w kontenerze i pomijane przez Git. Ponowne wykonanie zastępuje moje produkty robocze. Jeżeli chcę zachować własny wariant wyniku, najpierw nadaję mu inną nazwę. [Archiwa](../raw/bdl-v1/) i [wydanie referencyjne](../processed/bdl-v1/) są zamontowane tylko do odczytu. Do budowy nie kopiuję wartości z gotowego panelu.
+Notebooki 01–07 korzystają z [archiwów GUS](../raw/bdl-v1/) zapisanych w projekcie. Przy gotowym środowisku można pracować bez internetu. W notebooku 02 pozostaw `pobierz_online = False`. [Instrukcja pozyskania nowej edycji](../README.md) przyda się przy aktualizacji źródeł.
 
-Przy gotowych obrazach Dockera i kopii repozytorium mogę wykonać całość bez internetu. W 02 przełącznik `pobierz_online` pozostawiam ustawiony na `False`. [Pobranie nowej edycji](../README.md#jak-pobrać-nową-edycję) wymaga osobnego katalogu i dostępu do serwisu GUS. Rok 2025 wykorzystuję jedynie do technicznej kontroli odtworzenia. [Ograniczenia wydania](../docs/JAKOSC_BDL_V1.md)
+Pliki robocze trafiają do `robocze/bdl-v1/` w katalogu notebooków i zajmują około 44 MiB. Git pomija ten katalog. Ponowne wykonanie komórek zastępuje wcześniejsze pliki robocze. Jeżeli zmienisz regułę w 04, powtórz też 05–07. Po błędzie zacznij od komórki, która go zgłosiła, ponieważ na dysku mogą jeszcze znajdować się wyniki poprzedniej próby.
 
-## Jak wykonać kontrole
+W notebooku 06 porównujemy własny panel z [wydaniem wzorcowym](../processed/bdl-v1/). W 07 sprawdzamy dodatkowo zapis i odczyt przez bazę. [Dokumentacja PostgreSQL](../../database/README.md) opisuje różnicę między próbą i trwałym importem.
 
-Lekcje 01–07 korzystają z pełnego wydania. Po `make up` można wykonać je kolejno w nowych jądrach poleceniem `docker compose exec -T jupyter python 01_Dane/01_GUS_BDL/tests/wykonaj_notebooki.py`. [Skrypt](../tests/wykonaj_notebooki.py) porównuje oba pliki CSV ze wzorcem i nie zapisuje zmian w notebookach. [Instrukcja PostgreSQL](../../database/README.md) omawia transakcję.
+Pełny zakres lat służy tu do technicznej kontroli odtworzenia. Do prognozowania obowiązuje osobny [podział danych w czasie](../../../docs/METODOLOGIA.md). [Raport jakości](../docs/JAKOSC_BDL_V1.md) wyjaśnia ograniczenia poszczególnych wskaźników.
 
-Lekcja 08 jest samodzielna. Polecenie `make test-jakosc` sprawdza ją na odseparowanym wycinku danych.
+## Automatyczne wykonanie
+
+Po `make up` można wykonać notebooki 01–07 z katalogu głównego projektu jednym poleceniem.
+
+W powłoce Bash zapis `${ATLAS_PROJECT:-atlas}` wybiera nazwę projektu z ustawień terminala. Jeśli jej nie ustawisz, polecenie użyje domyślnej nazwy `atlas`.
+
+```sh
+docker compose -p "${ATLAS_PROJECT:-atlas}" exec -T jupyter python 01_Dane/01_GUS_BDL/tests/wykonaj_notebooki.py
+```
+
+[Skrypt](../tests/wykonaj_notebooki.py) uruchamia każdy notebook w osobnym jądrze i porównuje oba pliki CSV ze wzorcem. Nie zapisuje zmian w plikach `.ipynb`.
+
+Osobne polecenie `make test-jakosc` sprawdza jakość i izolację danych rozwojowych oraz wykonuje notebook 08.
