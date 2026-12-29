@@ -1,97 +1,156 @@
 # Atlas Przedsiębiorczości w Polsce
 
-**Analiza i prognozowanie przedsiębiorczości w polskich gminach z wykorzystaniem Data Science i Machine Learning.**
+**Jak zmienia się przedsiębiorczość w polskich gminach i które zmiany potrafimy przewidzieć?**
 
-Czy model uczenia maszynowego potrafi lepiej przewidzieć zmianę liczby przedsiębiorców niż prosta średnia z trzech lat? Jak rozpoznać gminy, które warto przeanalizować dokładniej? Projekt łączy analizę lokalnych gospodarek z oceną prognoz w warunkach zbliżonych do rzeczywistej decyzji.
+W 2017 r. w Poznaniu do rejestru REGON wpisano 5 670 osób prowadzących działalność gospodarczą, a wykreślono 5 382. Saldo wyniosło **+288**. Tymczasem na koniec roku w rejestrze było **o 88 przedsiębiorców mniej** niż rok wcześniej. Jak to możliwe?
 
-## Od lokalnego rynku do decyzji
+W Atlasie sprawdzisz, jak często zdarzają się takie sytuacje, znajdziesz gminy podobne do swojej i porównasz prognozy z rzeczywistymi zmianami.
 
-Dwa pytania porządkują Atlas. **Co wyróżnia gospodarkę gminy?** Porównujemy strukturę branż, specjalizacje i tempo zmian. **Które decyzje można oprzeć na prognozie?** Sprawdzamy między innymi, czy przewidywana liczba rejestracji pozwoli zaplanować pracę biura rachunkowego.
+[Co dzieje się w gminach?](#co-dzieje-się-w-gminach) · [Trzy problemy biznesowe](#trzy-pytania-o-gminę) · [Wyniki 2025](#co-pokazał-test) · [Demo](#atlas-jdg) · [Uruchomienie](#pierwsze-uruchomienie)
 
-Wersja 1.0 obejmuje **34 690 obserwacji gmina–rok z lat 2012–2025**. Bank Danych Lokalnych GUS pozwala połączyć statystyki REGON z informacjami o ludności, powierzchni, rynku pracy i finansach gmin. Badamy osoby fizyczne prowadzące działalność gospodarczą, w tym działalności zawieszone. Liczba wpisów nie mówi, ile firm faktycznie działa każdego dnia.
+## Od gminy do gospodarki kraju
 
-[Co mierzą dane GUS](01_Dane/README.md) · [Źródło i licencja CC BY 4.0](01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md) · [Aktywność a zawieszenia](01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md)
+Docelowo Atlas ma pokazywać, **gdzie powstają firmy, z kim współpracują i jak zmienia się ich otoczenie**. Punktem wyjścia jest gmina. Porównania między gminami, powiatami i województwami pozwolą sprawdzić, które zjawiska mają zasięg lokalny, a które widać w całym kraju.
 
-[![Atlas JDG z porównaniem województw i wskaźnikami dla Polski](04_Prezentacja_projektu/zrzuty/glowna.png)](04_Prezentacja_projektu/README.md)
+Projekt ma dwie części. W [analizie gospodarki](02_Analiza_gospodarki/README.md) badamy strukturę branżową, porównujemy gminy i formułujemy hipotezy. W [problemach biznesowych](03_Problemy_biznesowe/README.md) sprawdzamy, czy ta wiedza pozwala podjąć lepszą decyzję i ile może kosztować pomyłka.
 
-## Kierunki rozwoju
+| Wersja | Zakres | Przykładowe pytanie |
+|---|---|---|
+| **1.0 · Pilotaż** | Osoby fizyczne prowadzące działalność, dane GUS, porównania gmin i prognozy roczne | Ile nowych działalności może pojawić się w gminie w przyszłym roku? |
+| **2.0 · Plan rozwoju** | Spółki i inne organizacje, powiązania z samorządami, sezonowość. Rozważane źródła to CEIDG, KRS, BZP, TED i ePraca. | Jaka część wartości zamówień publicznych trafia do wykonawców z regionu? |
+| **3.0 · Kierunek badań** | Lokalna gospodarka na tle inflacji, stóp procentowych, kosztów energii i krajowej koniunktury | Które branże i gminy reagują najwcześniej na spowolnienie w kraju? |
 
-W wersji 1.0 badamy gminy. Wersja 2.0 mogłaby pokazać także uczestników rynku i ich relacje. Czy tam, gdzie przybywa wykonawców, pojawiają się nowe zamówienia i oferty pracy? Wersja 3.0 to pomysł na zestawienie zmian lokalnych z inflacją, stopami procentowymi i koniunkturą. Oba rozszerzenia wymagają dodatkowych danych.
+## Atlas 1.0 i jego dane
 
-[Od gmin do relacji gospodarczych](docs/KONCEPCJA_PROJEKTU.md) · [14 koncepcji biznesowych](03_Problemy_biznesowe/P000_Koncepcje/README.md)
+**Dlaczego GUS?** Początkowo planowałem skorzystać z raportów CEIDG. Trudno było jednak ocenić, czy w czasie przewidzianym na pilotaż uda się z nich odtworzyć pełną historię rejestracji dla wszystkich gmin. Wybrałem Bank Danych Lokalnych GUS, ponieważ udostępnia gotowe zestawienia gminne. Dzięki nim mogłem połączyć statystyki rejestru REGON z informacjami o mieszkańcach, rynku pracy i finansach samorządów.
 
-## Poznaj gospodarkę gmin
+W pilotażu skrót **JDG** oznacza osoby fizyczne prowadzące działalność gospodarczą ujęte w statystykach REGON. Stan na koniec roku obejmuje także działalności zawieszone. GUS wyłącza z tej miary osoby prowadzące wyłącznie indywidualne gospodarstwa rolne. Z danych zbiorczych nie da się ustalić, czy konkretna firma miała klientów albo osiągała przychody.
 
-W 2024 r. na 1000 mieszkańców Polski przypadało **100,23** przedsiębiorcy w rejestrze. Mediana dla gmin wyniosła **77,34**. [Przewodnik po czternastu notebookach](02_Analiza_gospodarki/README.md) wyjaśnia różnicę i prowadzi przez strukturę branżową, zmiany w czasie, specjalizacje oraz zależności społeczno-gospodarcze.
+### Karta danych
 
-Na początek sprawdź, [jak dodatnie saldo rejestracji może towarzyszyć spadkowi stanu](02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/README.md). Funkcje liczące wskaźniki przetestujesz przez `make test-analizy` bez uruchamiania treningu.
+**2012–2025 · 34 690 obserwacji · 86 kolumn · 19 grup branżowych**
 
-**Która gmina najbardziej przypomina Karpacz?** Gdy porównujemy branże, jest to Zakopane. Gdy porównujemy dynamikę, jest to Radłów. Pod względem otoczenia społeczno-gospodarczego najbliższa jest Wisła. [Segmentacja i podobne gminy](02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) pokazują, dlaczego kryterium podobieństwa trzeba wybrać przed wyszukiwaniem.
+Jeden wiersz opisuje **jedną gminę w jednym roku**. Kluczem jest para `teryt` i `rok`. Panel zawiera 8 pól identyfikacyjnych, 75 wskaźników źródłowych i 3 miary wyliczone w projekcie.
+
+| Co opisujemy | Jakie informacje mamy | Co możemy zbadać |
+|---|---|---|
+| Przedsiębiorczość | Stan na koniec roku, rejestracje i wyrejestrowania w ciągu roku | Czy przyrostowi liczby wpisów towarzyszy duża rotacja przedsiębiorców? |
+| Branże | Liczebność 19 grup PKD, od 2019 r. również rejestracje i wyrejestrowania w grupach | Czy gmina specjalizuje się w jednej branży? |
+| Ludność i przestrzeń | Powierzchnia, liczba mieszkańców, trzy grupy wieku, migracje, przyrost naturalny | Jak porównać małą gminę wiejską z dużym miastem? |
+| Rynek pracy | Bezrobotni zarejestrowani, od 2022 r. pracujący według miejsca zamieszkania w grudniu, przeciętne wynagrodzenie brutto w **powiecie** | Czy w gminach z wyższym udziałem bezrobotnych jest mniej JDG na mieszkańca? |
+| Finanse gminy | Dochody ogółem i własne, wydatki inwestycyjne | Czy gminy o podobnej liczbie mieszkańców różnią się pod względem dochodów własnych i liczby JDG? |
+
+Dane pochodzą z [Banku Danych Lokalnych GUS](https://bdl.stat.gov.pl/bdl/start). Eksporty i metadane pozyskano 2 grudnia 2026 r. na licencji [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl).
+
+[Skrypt pobierający](01_Dane/01_GUS_BDL/src/download.cjs) obsługuje kreator eksportów BDL, a [skrypt metadanych](01_Dane/01_GUS_BDL/src/metadata.py) korzysta z API. [Kod budowy panelu](01_Dane/01_GUS_BDL/src/build.py) łączy 15 eksportów, ujednolica kody gmin i grupy PKD oraz oblicza zmianę stanu, saldo rejestracji i różnicę między nimi.
+
+Dane o migracjach za 2015 r. są niepełne. Zmiany granic mogą zaburzyć porównanie lat nawet przy zachowaniu tego samego kodu gminy. Przed modelowaniem **22 automatyczne kontrole** sprawdzają m.in. kompletność, zakresy i spójność danych. Błędy krytyczne zatrzymują obliczenia.
+
+[Panel CSV](01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv) · [Słownik wskaźników](01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) · [Jakość i ograniczenia](01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md) · [Źródło i licencja](01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md)
+
+## Co dzieje się w gminach?
+
+**Skąd różnica w Poznaniu?** Saldo uwzględnia rejestracje i wyrejestrowania. Na stan mogą wpływać również przeniesienia działalności, zmiany granic i korekty rejestru. W latach 2012–2024 w polskich gminach odnotowano **1 406 przypadków**, w których mimo dodatniego salda liczba przedsiębiorców spadła. Z samych sum nie da się ustalić, co dokładnie wydarzyło się w Poznaniu. To ważne przy [wyborze celu prognozy](02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/README.md).
+
+**Czy typowa gmina wygląda jak Polska w miniaturze?** W 2024 r. w kraju przypadało **100,23 JDG na 1 000 mieszkańców**. W połowie gmin wskaźnik nie przekraczał **77,34**. Duże miasta mają większy wpływ na wskaźnik krajowy. Podobną różnicę widać w [strukturze branżowej](02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/README.md). W kraju najwięcej osób zajmowało się handlem i naprawami, a w największej liczbie gmin dominowało budownictwo.
+
+**Która gmina najbardziej przypomina Karpacz?** Jeśli porównamy udziały branż, najbliżej Karpacza jest **Zakopane**. Gdy weźmiemy pod uwagę dynamikę rozwoju, na pierwszym miejscu znajdzie się **Radłów**, a gdy porównamy otoczenie społeczno-gospodarcze, będzie to **Wisła**. [Trzy segmentacje i wyszukiwarka podobieństw](02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) pomagają dobrać punkt odniesienia do pytania.
+
+**Dlaczego warto przyjrzeć się Jastarni?** W 2024 r. model regresji zaniżył liczbę JDG na 1 000 mieszkańców we wszystkich 41 gminach z grupy wyróżniającej się zakwaterowaniem i gastronomią. Według [miesięcznych tablic REGON](01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md) w Jastarni w lipcu było 838 niezawieszonych działalności, a w grudniu 277. To przykład sezonowości. Jej wpływ na błędy modelu pozostaje otwartym pytaniem.
+
+[Przejdź do sześciu analiz i 14 notebooków](02_Analiza_gospodarki/README.md), w tym badań [koncentracji i specjalizacji](02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/README.md) oraz [zależności społeczno-gospodarczych](02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/README.md).
 
 ## Trzy pytania o gminę
 
-| Problem | Pytanie | Zastosowanie |
+| Zadanie | Co przewidujemy na 2025 r.? | Kto może wykorzystać wynik? |
 |---|---|---|
-| [P001](03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/README.md) | O ile zmieni się liczba osób prowadzących działalność? | Ocena kierunku zmian lokalnego rynku |
-| [P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | Ile pojawi się nowych rejestracji? | Planowanie obsługi klientów biura rachunkowego |
-| [P003](03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/README.md) | Jakie jest ryzyko spadku liczby przedsiębiorców? | Wybór gmin do pogłębionej analizy |
+| [P001 · Zmiana stanu](03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/README.md) | O ile zmieni się stan JDG między końcem 2024 a końcem 2025 r.? | Samorząd oceniający skalę zmian na lokalnym rynku |
+| [P002 · Nowe rejestracje](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | Ile działalności zostanie zarejestrowanych w ciągu roku? | Biuro rachunkowe planujące obsługę nowych klientów |
+| [P003 · Ryzyko spadku](03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/README.md) | W których gminach stan JDG będzie niższy niż rok wcześniej? | Regionalny zespół wybierający gminy do pogłębionej analizy |
 
-### Co pokazała walidacja 2020–2023
+### Czy lepsza znajomość gminy pomaga prognozować?
 
-**Zmiana liczby JDG.** W [P001](03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/README.md) las losowy B uzyskał średni roczny MAE 22,57 osoby. Spełnił oba kryteria względem założenia zerowej zmiany (46,31), ale powtórzenie ostatniej dostępnej zmiany dało mniejszy błąd (20,92).
+Porównajmy wyniki lasu losowego dla trzech zestawów cech w zadaniu P002. Średni błąd bezwzględny (**MAE**) mówi, o ile rejestracji przeciętnie myliła się prognoza, niezależnie od kierunku. Tabela pokazuje średnią z czterech rocznych MAE za lata 2020–2023.
 
-**Nowe rejestracje.** Czy biuro rachunkowe może zaplanować obsadę na podstawie prognoz?
+| Co wiedział model o gminie? | MAE w rejestracjach na gminę |
+|---|---:|
+| Prosta reguła · powtórzenie ostatniej dostępnej liczby rejestracji | 20,97 |
+| Las losowy A · 8 wskaźników GUS | 20,62 |
+| Las losowy B · dodatkowo 11 cech, w tym historyczna średnia rejestracji | **19,19** |
+| Las losowy C · dodatkowo odległości od trzech typowych profili branżowych | 19,39 |
 
-W [walidacji P002](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) las losowy B obniżył średni roczny błąd bezwzględny z 20,97 do 19,19 rejestracji na gminę. Poprawa **8,46%** była mniejsza od wymaganych 10%. W 2020 r. błąd sumy wyniósł +15,53% przy limicie ±5% w każdym roku. Te wyniki nie uzasadniają automatycznego planowania obsady.
+Historia rejestracji okazała się szczególnie przydatna. Segmentacja pomogła znaleźć gminy podobne do Karpacza, ale dodanie informacji o profilach branżowych do wariantu B nie poprawiło prognoz w walidacji.
 
-**Ryzyko spadku.** W [P003](03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/README.md) przy progu 0,80 las bez wag klas nie zgłosił żadnego alarmu i przeoczył 668 spadków. W rankingu TOP 10% odnotowano 153 spadki na 983 ocenione wskazania. Lista może pomóc w wyborze gmin do rozmów. Nie spełnia warunków automatycznego alarmowania.
+### Jak oceniłem skuteczność modeli?
 
-[Jak dzielimy dane w czasie](docs/METODOLOGIA.md) · [Porównaj trzy zadania](03_Problemy_biznesowe/README.md) · [Prześledź prognozę dla Turawy](03_Problemy_biznesowe/wspolne/README.md#sprawdzam-turawę)
+Chciałem sprawdzić, jak trafnie modele przewidują zmiany w gminach, których historię już znają. Dlatego wybrałem walidację czasową. Pierwsza prognoza dotyczyła 2020 r., a każda kolejna, aż do 2023 r., uwzględniała o rok dłuższą historię. Taki sposób oceny nie pozwala określić skuteczności modeli w gminach, których dane nigdy nie trafiły do treningu.
+
+Na podstawie wyników walidacji zatwierdziłem wybór pięciu finalistów spośród **27 wariantów** modeli regresyjnych i klasyfikacyjnych. Każdy z pięciu modeli wytrenowano ponownie na 24 640 obserwacjach. Prognozy i zasady ich oceny zapisano przed porównaniem z rzeczywistymi wynikami za 2025 r.
+
+W symulacji jako dzień sporządzenia prognozy przyjąłem **31 grudnia 2024 r.** Ponieważ GUS publikuje dane z opóźnieniem, za ostatni dostępny rocznik uznałem **2023**. Dane za 2024 r. posłużyły do opisu gmin i późniejszego ustalenia rzeczywistej zmiany w P001 i P003. Nie weszły do prognoz. GUS może korygować wcześniejsze dane, dlatego symulacja tylko przybliża ówczesne warunki.
+
+[Metodologia](docs/METODOLOGIA.md) · [Wybór modeli i reguły porównania](03_Problemy_biznesowe/wspolne/README.md)
 
 ## Co pokazał test
 
-W symulacji decyzji z 31 grudnia 2024 r. wykorzystano dane dostępne do 2023 r. Dla każdej metody wydano prognozy na 2025 r. dla 2477 gmin. Porównywalny pomiar udało się uzyskać dla 2436 z nich.
+W jednorazowym teście za **2025 r.** każda metoda dała prognozy dla 2 477 gmin. Wyniki można było porównać z rzeczywistymi danymi dla 2 436 gmin. W pozostałych 41 przypadkach zabrakło wymaganej ciągłości kodu TERYT.
 
-**Żaden z pięciu finalistów nie spełnił wszystkich kryteriów biznesowych.** Warto przyjrzeć się trzem różnym powodom.
+**Żaden z pięciu modeli nie spełnił wszystkich kryteriów biznesowych swojego zadania.** Sprawdźmy, kiedy wystarcza prosta reguła, a kiedy model może pomóc w podjęciu decyzji.
 
-| Zadanie | Wynik w 2025 r. | Znaczenie dla odbiorcy |
+### Karta modeli i ograniczenia zastosowań
+
+| Zadanie i finaliści | Wynik testu | Wniosek dla użytkownika |
 |---|---|---|
-| [Zmiana stanu](03_Problemy_biznesowe/wspolne/ocena_2025/notebooks/01_P001_zmiana.ipynb) | Średnia trzech ostatnich zmian dała mniejszy średni błąd bezwzględny niż las B (15,95 wobec 17,70 osoby). | Prosta reguła wystarczyła do uzyskania najmniejszego błędu. Las B przegrał z prognozą zera w najmniejszych gminach. |
-| [Nowe rejestracje](03_Problemy_biznesowe/wspolne/ocena_2025/notebooks/02_P002_rejestracje.ipynb) | Błąd sumy krajowej lasu B wyniósł +3,92%, ale średni błąd dla gminy był o 4,14% większy niż przy powtórzeniu liczby rejestracji z 2023 r. | Przy planowaniu obsady liczy się miejsce wystąpienia błędu. Korzyść w gminach do 20 tys. mieszkańców dotyczy dodatkowej analizy. |
-| [Ryzyko spadku](03_Problemy_biznesowe/wspolne/ocena_2025/notebooks/03_P003_ryzyko.ipynb) | Przy progu 0,80 model nie zgłosił żadnego alarmu. W pierwszych 247 miejscach rankingu potwierdzono 67 spadków na 243 porównywalne wyniki. | W losowaniu o tej samej strukturze wielkości gmin oczekiwano około 43 trafień. Ranking może wskazać, od których gmin zacząć przegląd. |
+| **P001** · las losowy B | MAE wyniósł 17,70 osoby. Średnia z trzech historycznych zmian osiągnęła 15,95. | Przy ocenie skali zmian warto zacząć od prostej średniej. |
+| **P002** · lasy losowe B i C oraz Gradient Boosting B | MAE wyniósł odpowiednio 14,17, 14,17 i 15,52 rejestracji. Powtórzenie wyniku z 2023 r. dało 13,61. | W całej próbie prosta reguła była dokładniejsza. Wielkość gminy zmienia ocenę przydatności modelu. |
+| **P003** · las losowy B bez wag klas | Przy progu 0,80 model nie zgłosił żadnego alarmu. W rzeczywistości odnotowano 381 spadków. | Automatyczne alarmowanie zawiodło. Przy ograniczonym czasie analityka warto sprawdzić ranking. |
 
-To jeden rok dla gmin ze znaną historią. [Pełny raport](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) pokazuje też koszty, największe błędy i ograniczenie zaślepienia. [Prognozy i ranking](03_Problemy_biznesowe/wspolne/zamrozenie/README.md) zapisano przed oceną zgodnie z [protokołem](docs/PROTOKOL_TESTU_KONCOWEGO_2025.md).
+**P002 · Dla kogo prognoza była dokładniejsza?** W 2 090 gminach do 20 tys. mieszkańców las B zmniejszył MAE o **9,46%** względem prostej reguły. W 346 większych gminach zwiększył go o **22,90%**. Przewaga modelu w mniejszych gminach była widoczna już podczas walidacji i powtórzyła się w teście. To dodatkowa hipoteza sformułowana podczas walidacji. Kryteria sukcesu dotyczą całej badanej populacji.
 
-## Karta danych i modeli w skrócie
-
-- **Dane.** [Bank Danych Lokalnych GUS](https://bdl.stat.gov.pl/bdl/start) udostępnia zestawienia gminne. W panelu jest 86 kolumn, w tym 75 wskaźników źródłowych. [Słownik](01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) obejmuje m.in. 19 grup branżowych, strukturę wieku i migracje. Wynagrodzenie dotyczy powiatu. Wskaźniki mają różne okresy dostępności.
-- **Modele.** Dla znanych gmin porównano m.in. regresję, lasy losowe i boosting w czterech oknach czasowych. Głównymi kandydatami są lasy B. W P002 do testu trafiły też las C i Gradient Boosting B. W P003 las bez wag klas ma próg 0,80. [Metadane pięciu modeli](03_Problemy_biznesowe/wspolne/zamrozenie/2025-v1/manifest.json) dokumentują wydanie.
-- **Zastosowanie.** Prognozy służą do historycznego porównania decyzji. Nie potwierdzono trafności dla niewidzianych gmin ani kolejnych lat. Ranking pomaga ustalić kolejność przeglądu, a decyzje o zatrudnieniu wymagają danych o lokalnych klientach.
+**P003 · Co daje ranking?** Z pierwszych 247 gmin na liście można było ocenić 243. Wśród nich odnotowano **67 spadków**. Gdyby gminy wybrać losowo, zachowując te same proporcje w poszczególnych grupach wielkości, można by oczekiwać około **43 trafień**. Ranking pomaga ustalić, od których gmin zacząć analizę. Poza listą pozostało jednak 314 gmin ze spadkiem.
 
 ## Atlas JDG
 
-W [aplikacji Streamlit](05_Aplikacja/README.md) można porównać gminy, wywołać pięć modeli przez FastAPI i odsłonić rzeczywisty wynik po obejrzeniu prognozy. Sprawdź, co łączy Karpacz z Zakopanem, ile rejestracji przewidywały modele dla Turawy i dlaczego Jastarnia trafiła do TOP 10% bez alarmu.
+[![Atlas JDG z porównaniem województw i wskaźnikami dla Polski](04_Prezentacja_projektu/zrzuty/glowna.png)](05_Aplikacja/README.md)
 
-Jeśli masz [lokalne pakiety modeli](03_Problemy_biznesowe/wspolne/zamrozenie/README.md), uruchom `make demo` i otwórz [Atlas JDG](http://127.0.0.1:8502). Aplikacja działa niezależnie od JupyterLab i PostgreSQL. Pakiety są dostępne osobno od autora. Bez nich zacznij od [wyników i wykresów](03_Problemy_biznesowe/wspolne/ocena_2025/README.md).
+W aplikacji demonstracyjnej możesz obejrzeć profil gminy, znaleźć podobne gminy i porównać prognozy z rzeczywistymi wynikami.
+
+Wybierz gminę i zadanie, a następnie kliknij „Prognozuj”. Interfejs **Streamlit** prześle zapytanie do **FastAPI**. **Pydantic** sprawdzi poprawność danych wejściowych, a wytrenowany model obliczy prognozę. Gdy zechcesz ją zweryfikować, kliknij „Pokaż rzeczywisty wynik”.
+
+### Przykład z Turawy
+
+Biuro rachunkowe zakłada, że obsłuży 5% nowo zarejestrowanych przedsiębiorców. Rezerwuje jedno miejsce na każde rozpoczęte 20 rejestracji. Ile miejsc powinno przygotować?
+
+| Podstawa decyzji | Rejestracje | Miejsca |
+|---|---:|---:|
+| Ostatni dostępny rocznik | 66 | 4 |
+| Prognoza lasu losowego B | 75,31 | 4 |
+| Pomiar za 2025 r. | 56 | 3 |
+
+Prosta reguła dała dokładniejszą prognozę, ale w obu przypadkach biuro zarezerwowałoby cztery miejsca. Wystarczyłyby trzy. Przy założonym koszcie 100 zł za niewykorzystane miejsce biuro straciłoby **100 zł** niezależnie od wybranej metody. Udział w rynku i koszt miejsca to założenia symulacji.
 
 ## Pierwsze uruchomienie
 
-Zapisane wykresy i tabele możesz przeglądać bez instalacji. Zacznij od [przewodnika po danych](01_Dane/README.md) lub [trzech lekcji o prognozach](03_Problemy_biznesowe/wspolne/ocena_2025/README.md).
+Zapisane wyniki można czytać bez instalacji. Zacznij od [analizy gmin](02_Analiza_gospodarki/README.md) albo [prognozy nowych rejestracji](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md).
 
-Aby uruchomić JupyterLab i PostgreSQL, przygotuj Docker z Compose, GNU Make i Python 3.11+. W katalogu głównym wykonaj
+Do pracy w notebookach potrzebujesz Dockera z Compose v2, GNU Make i Pythona 3.11+. W katalogu głównym pobranego repozytorium uruchom poniższe polecenie.
 
 ```sh
 make test-infra
 ```
 
-[Instrukcja środowiska](00_Infrastruktura/README.md) opisuje logowanie, kontrole i zatrzymanie usług. `make quick` osobno sprawdza dane, próbny import SQL, walidację i zapisane wyniki bez uczenia modeli.
+Polecenie uruchamia JupyterLab i PostgreSQL w oddzielnych kontenerach oraz sprawdza połączenie z bazą. Otwórz [JupyterLab](http://127.0.0.1:8890/lab), użyj wartości `JUPYTER_TOKEN` z lokalnego pliku `.env` i wybierz [notebook 00](00_Infrastruktura/notebooks/00_Sprawdzenie_srodowiska.ipynb). Usługi zatrzymasz przez `make stop`.
 
-[Instrukcja instalacji](INSTALL.md) opisuje także **`make all`** od lokalnych archiwów GUS do walidacji. [Architektura](docs/ARCHITEKTURA.md) rozdziela środowisko badawcze i aplikację. Dwa rozszerzenia end-to-end to [automatyczna walidacja jakości danych](01_Dane/01_GUS_BDL/src/jakosc.py) przed modelowaniem oraz [interfejs Streamlit](05_Aplikacja/README.md) wykonujący predykcję przez API.
+**Jak sprawdzić wyniki?** Otwórz [raport z testu 2025](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) lub wykonaj `make quick`, żeby sprawdzić zapisane wyniki i dane bez treningu. Polecenie `make all` odtwarza pracę od archiwów GUS do walidacji za lata 2020–2023. [Instrukcja uruchomienia](INSTALL.md) opisuje oba warianty.
 
-[Scenariusz pokazu](04_Prezentacja_projektu/README.md) · [Przewodnik po projekcie zaliczeniowym](docs/WYMAGANIA_ZALICZENIOWE.md)
+**Jak uruchomić demo?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli, które udostępniam oddzielnie. Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [przykładów i zrzutów ekranu](04_Prezentacja_projektu/README.md).
 
-## Autor i wykorzystane narzędzia
+Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) przed modelowaniem i [interfejs Streamlit połączony z API](docs/ARCHITEKTURA.md).
+
+[Konfiguracja środowiska](00_Infrastruktura/README.md) · [Od eksportów GUS do panelu](01_Dane/01_GUS_BDL/notebooks/README.md) · [Praca z PostgreSQL](01_Dane/database/README.md) · [Porównanie zadań](03_Problemy_biznesowe/README.md) · [Kierunki rozwoju](docs/KONCEPCJA_PROJEKTU.md) · [Przewodnik po projekcie](docs/WYMAGANIA_ZALICZENIOWE.md)
+
+## Autor i pochodzenie projektu
 
 **Rafał Sawicki** · projekt zaliczeniowy z Data Science. Określiłem zakres badań i zatwierdzałem decyzje metodologiczne, wybór modeli i zasady testu. Z ChatGPT omawiałem pytania badawcze, hipotezy i interpretację wyników. Codex współprojektował rozwiązania, tworzył kod, notebooki, testy i dokumentację oraz wykonywał obliczenia.
 
-[Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md)
+Repozytorium zawiera uporządkowane wydanie wcześniejszego projektu badawczego. [Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md).
