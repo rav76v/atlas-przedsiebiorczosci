@@ -46,3 +46,10 @@ Rejestracje i wyrejestrowania ogółem pochodzą z P2823 i P2824. Obejmują osob
 - **Granice wniosków.** Wynagrodzenia opisują powiat. Korelacje między jednostkami terytorialnymi nie dowodzą związku przyczynowego ani zależności na poziomie pojedynczej firmy. [Tabela cech](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/CECHY.md) podaje wzory i dostępne roczniki.
 
 Notebooki zachowują perspektywę z czasu badania. Wzmianki o odłożeniu roku 2025 opisują ówczesny plan. [Jednorazowy test](../README.md#co-pokazał-test) został już przeprowadzony i pozostaje poza tymi ćwiczeniami.
+
+## Dwa pytania na kolejny etap
+
+- [04. Analiza przestrzenna](04_Analiza_przestrzenna/README.md) — czy różnice między powiatami pozostają widoczne po uwzględnieniu powierzchni i rodzaju gmin?
+- [08. Anomalie i stabilność](08_Anomalie_i_stabilnosc/README.md) — kiedy nietypowa zmiana uzasadnia sprawdzenie danych i rozmowę z samorządem?
+
+To plany badań. Dla każdej kolejnej populacji, np. spółek, trzeba na nowo ustalić definicję podmiotu, datę i lokalizację obserwacji.
