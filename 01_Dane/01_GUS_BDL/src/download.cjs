@@ -1,5 +1,17 @@
-// Pobieram z kreatora BDL tablice CSV dla jednostek podziału administracyjnego.
-// Playwright steruje przeglądarką. Filtry dla każdej podgrupy zapisuję w sources.json.
+// Skrypt automatyzuje pobieranie danych z Banku Danych Lokalnych GUS.
+//
+// Wykorzystuje bibliotekę Playwright do sterowania przeglądarką
+// Chromium i wykonywania czynności, które podczas ręcznego
+// pobierania danych musielibyśmy wykonać samodzielnie.
+//
+// Na podstawie konfiguracji zapisanej w sources.json otwiera
+// odpowiednie strony BDL, zaznacza dostępne lata, stosuje filtry,
+// wybiera jednostki terytorialne i pobiera dane w formacie CSV
+// spakowane do archiwów ZIP.
+//
+// Skrypt został napisany w JavaScript i jest uruchamiany
+// w środowisku Node.js.
+
 const { chromium } = require('playwright');
 const fs = require('node:fs/promises');
 const path = require('node:path');

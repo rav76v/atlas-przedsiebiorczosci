@@ -1,33 +1,60 @@
-# GUS BDL · źródło i warunki wykorzystania
+# Dane GUS w Atlasie przedsiębiorczości
 
-## Jak podpisać dane
+Dane do [panelu gmin](../processed/bdl-v1/panel.csv) pochodzą z [Banku Danych Lokalnych (BDL)](https://bdl.stat.gov.pl/bdl/start) Głównego Urzędu Statystycznego. Wydanie `bdl-v1` obejmuje lata **2012–2025**. Pliki źródłowe wygenerowano i pobrano **2 grudnia 2026 r.**
 
-> Źródło danych – Główny Urząd Statystyczny, [Bank Danych Lokalnych](https://bdl.stat.gov.pl/bdl/start), eksporty i metadane pozyskane 2 grudnia 2026 r., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl). Opracowanie Atlasu obejmuje dobór wskaźników i roczników, ujednolicenie kodów i sekcji, integrację tablic oraz wyliczenie miar zmiany.
+GUS publikuje poszczególne wskaźniki w osobnych tablicach. W Atlasie połączyłem je według gminy i roku, ujednoliciłem kody terytorialne oraz podział na branże. Na tej podstawie obliczyłem trzy dodatkowe miary – zmianę liczby przedsiębiorców, saldo rejestracji i różnicę między nimi.
 
-Dane panelu dotyczą lat 2012–2025. W tej edycji trzeba odróżnić trzy daty.
+## Podpis pod tabelą lub wykresem
 
-| Co opisuje data | Gdzie jej szukać |
+> Opracowanie własne na podstawie danych GUS z [Banku Danych Lokalnych](https://bdl.stat.gov.pl/bdl/start). Eksporty wygenerowano i pobrano 2 grudnia 2026 r. Dane źródłowe na licencji [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl).
+
+W tytule tabeli lub wykresu podaj okres, którego dotyczą wyniki. Jeśli pokazujesz własne obliczenia, dopisz krótko, co zostało przeliczone. Na przykład pod wykresem porównującym gminy można dodać zdanie „Liczbę zarejestrowanych przedsiębiorców przeliczono na 1000 mieszkańców każdej gminy”.
+
+## Zasady korzystania z danych
+
+Licencja **Creative Commons Uznanie autorstwa 4.0** pozwala kopiować, udostępniać i przetwarzać dane, również w celach komercyjnych. Przy ich dalszym wykorzystaniu podaj źródło, datę wytworzenia i pobrania plików, dołącz odnośnik do licencji i opisz wprowadzone zmiany.
+
+Za obliczenia, prognozy i wnioski przedstawione w Atlasie odpowiadam jako autor projektu. Licencja danych GUS nie obejmuje automatycznie kodu Atlasu ani materiałów z innych źródeł.
+
+[Warunki korzystania z danych BDL](https://api.stat.gov.pl/home/bdlapi) · [Zasady ponownego wykorzystywania informacji GUS](https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/) · [Warunki licencji CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl)
+
+## Daty pomiaru, aktualizacji i pobrania
+
+Liczba przedsiębiorców w Bolesławcu na koniec 2012 r. pochodzi z pliku pobranego w 2026 r. Przy odtwarzaniu analizy warto odróżnić te dwie daty i sprawdzić jeszcze, kiedy GUS zaktualizował tablicę.
+
+| Data | Znaczenie w Atlasie |
 |---|---|
-| Okres pomiaru | Pole roku, a przy stanie także definicja momentu pomiaru |
-| Aktualizacja zbioru w źródle | Metadane poszczególnych podgrup w [archiwum metadanych](../raw/bdl-v1/metadane_i_proba.zip). GUS aktualizuje podgrupy w różnych terminach. |
-| Wytworzenie i pozyskanie eksportu | 2 grudnia 2026 r. Nazwa każdego eksportu zawiera znacznik czasu w formacie `RRRRMMDDggmmss`. |
+| Okres pomiaru | Kolumna `rok` wskazuje rok obserwacji. Stan rejestru dotyczy końca roku, a liczba nowych rejestracji obejmuje cały rok. |
+| Aktualizacja w BDL | GUS aktualizuje poszczególne tablice w różnych terminach. Daty aktualizacji znajdziesz w [archiwum metadanych](../raw/bdl-v1/metadane_i_proba.zip). |
+| Wygenerowanie i pobranie pliku | W tym wydaniu oba zdarzenia miały miejsce 2 grudnia 2026 r. Końcówka nazwy pliku ZIP wskazuje dokładny czas wygenerowania eksportu. |
 
-Przy dalszym wykorzystaniu zachowaj oznaczenie źródła, czasu wytworzenia i pozyskania, wskaż wprowadzone zmiany oraz dołącz odnośnik do licencji. [Zasady ponownego wykorzystywania informacji GUS](https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/). Odpowiedzialność za obliczenia i wnioski ponoszą autorzy opracowania. Licencja wskazana przez BDL dotyczy danych źródłowych. Kod projektu i inne publikacje przywołane w analizie mają odrębne pochodzenie.
+GUS może korygować także dane historyczne. Dlatego do odtworzenia wyników używam zapisanych plików. Sama data ostatniej aktualizacji nie wystarcza do ustalenia, kiedy dana wartość po raz pierwszy była dostępna. To ważne ograniczenie przy ocenie prognoz na podstawie danych z wcześniejszych lat.
 
-## Co zachowano
+<details>
+<summary>Pliki źródłowe i sposób pobrania</summary>
 
-W [katalogu surowych danych](../raw/bdl-v1/) jest 15 oryginalnych eksportów CSV w ZIP z kreatora BDL oraz przygotowany w projekcie pakiet 45 plików JSON. Pakiet zawiera odpowiedzi API z opisami podgrup i zmiennych oraz dane do sprawdzenia sum gmin w powiecie bocheńskim. Katalog ma łącznie 34 088 652 bajty.
+W [katalogu danych źródłowych](../raw/bdl-v1/) znajduje się 16 archiwów ZIP.
 
-Identyfikatory podgrup i filtry są zapisane w [sources.json](../src/sources.json). W pierwotnym procesie [skrypt eksportu](../src/download.cjs) obsługiwał kreator, a [skrypt metadanych](../src/metadata.py) odczytywał API. Archiwa umożliwiają pracę bez kolejnego połączenia z GUS. Ponowne pobranie byłoby osobną edycją, ponieważ wartości historyczne podlegają rewizjom.
+- **15 oryginalnych eksportów CSV** pobrano przez kreator BDL. [Skrypt pobierający](../src/download.cjs) korzysta z [listy podgrup i filtrów](../src/sources.json).
+- **Jedno dodatkowe archiwum** zawiera 45 plików JSON z odpowiedziami API BDL pobranymi przez [skrypt w Pythonie](../src/metadata.py). Są wśród nich opisy wskaźników oraz dane dla miejscowości wykorzystane do [sprawdzenia wyników dla dziewięciu gmin w powiecie bocheńskim](../processed/bdl-v1/proba_bochenska.csv).
 
-## Pochodzenie danych i kodu
+Przykładowo w nazwie `PODM_3007_CREL_20261202152103.zip` liczba `3007` wskazuje podgrupę BDL, a `20261202152103` oznacza 2 grudnia 2026 r., godz. 15:21:03. [Wykaz eksportów](../processed/bdl-v1/manifest.json) łączy nazwy plików z adresami tablic GUS. [Sumy kontrolne](../SHA256SUMS) pozwalają sprawdzić, czy zawartość plików się zmieniła.
 
-Eksporty i kod przygotowania panelu pochodzą z wcześniejszych prac autora. Identyfikatory poniżej wskazują wersje źródeł wykorzystane w badaniu.
+</details>
 
-| Materiał | Identyfikator pierwotnej rewizji |
+<details>
+<summary>Pochodzenie danych i kodu</summary>
+
+Eksporty i kod przygotowania panelu pochodzą z wcześniejszego etapu projektu. Poniższe identyfikatory wskazują wersje zapisane w pierwotnym repozytorium.
+
+| Materiał | Identyfikator zmiany w Git |
 |---|---|
 | Eksporty i metadane GUS | `b701de02a837942d7e1208b49005c2d4c400b589` |
-| Wydanie tabel i kod przygotowania | `88301f9df3a1816ede969c64d8fe5a2feaa8ffc3` |
-| Punkt pobrania materiałów do projektu badawczego | `a5f3ec1e8f103286b97c296810e9217fcfded1fc` |
+| Tabele wynikowe i kod przygotowania panelu | `88301f9df3a1816ede969c64d8fe5a2feaa8ffc3` |
+| Wersja wykorzystana w projekcie badawczym | `a5f3ec1e8f103286b97c296810e9217fcfded1fc` |
 
-Powyższe identyfikatory pochodzą z opisu źródłowego. [Dokumentacja badania](../../../docs/POCHODZENIE_WYDANIA.md) wyjaśnia, które kontrole są możliwe bez dostępu do wcześniejszych repozytoriów.
+[Historia wydania](../../../docs/POCHODZENIE_WYDANIA.md) opisuje, które elementy można zweryfikować bez dostępu do wcześniejszych repozytoriów.
+
+</details>
+
+[Wróć do opisu panelu](../README.md) · [Przejdź do raportu jakości](JAKOSC_BDL_V1.md)

@@ -1,14 +1,36 @@
-# Przegląd źródeł
+# Przegląd źródeł danych
 
-**Jak rozumiem liczbę JDG?** W [rozeznaniu aktywności i sezonowości](AKTYWNOSC_I_SEZONOWOSC_JDG.md) sprawdziłem definicje REGON, dostępność danych CEIDG i ZUS oraz turystykę. Pokazuję krok po kroku, skąd bierze się różnica między liczbą wpisów a liczbą działalności niezawieszonych w ośmiu gminach.
+W Atlasie porównujemy gminy pod względem liczby przedsiębiorców, struktury branżowej i zmian zachodzących z roku na rok. Z czasem chciałbym też sprawdzić, gdzie lokalne firmy zdobywają zamówienia i w jakich branżach pracodawcy szukają ludzi. Do każdego z tych zadań potrzebujemy trochę innych danych.
 
-## Które dane trafiły do modeli?
+## Wybór danych do pierwszej wersji Atlasu
 
-[Bank Danych Lokalnych GUS](../01_GUS_BDL/README.md) jest jedynym źródłem panelu. Łączymy tablice dotyczące m.in. stanu rejestru, przepływów, ludności i otoczenia gospodarczego. Wskaźniki odnoszą się do całych gmin. W przypadku wynagrodzeń korzystamy z poziomu powiatu.
+Początkowo planowałem zbudować historię jednoosobowych działalności gospodarczych (JDG) na podstawie wpisów w CEIDG. Dostępne raporty obejmowały tylko część potrzebnych informacji. W czasie przewidzianym na projekt trudno byłoby zebrać i zweryfikować pełną historię wpisów dla całej Polski.
 
-Dodatkowe publikacje REGON i informacje o CEIDG i ZUS pomagają określić granice interpretacji. Przykładowo w Krynicy Morskiej w lipcu 2024 r. było 409 wpisów, a w grudniu 401. Po odjęciu działalności zawieszonych pozostawało odpowiednio 345 i 183. Stan rejestru zmienił się więc o osiem wpisów, a różnica liczby działalności niezawieszonych wyniosła 162. To porównanie dwóch stanów. Nie pozwala ustalić, ilu przedsiębiorców miało przychód ani ilu klientów potrzebowało obsługi księgowej.
+Do porównań na poziomie gmin wybrałem **Bank Danych Lokalnych GUS**. Mogłem w nim zestawić liczbę zarejestrowanych przedsiębiorców z liczbą mieszkańców, powierzchnią gminy, bezrobociem, migracjami i dochodami samorządu. Dzięki temu możemy choćby porównać dwie gminy o podobnej liczbie mieszkańców i sprawdzić, jak różnią się pod względem przedsiębiorczości.
 
-[Wróć do przewodnika po danych](../README.md)
+Wszystkie dane źródłowe w [panelu gmina–rok](../01_GUS_BDL/processed/bdl-v1/panel.csv) pochodzą z BDL. Panel obejmuje lata **2012–2025**. Dostępność poszczególnych wskaźników opisuje [słownik kolumn](../01_GUS_BDL/processed/bdl-v1/slownik.csv).
+
+## Źródła i ich zastosowanie
+
+| Źródło | Zastosowanie w Atlasie | Stan prac |
+|---|---|---|
+| [01 · Bank Danych Lokalnych GUS](../01_GUS_BDL/README.md) | Porównanie gmin, analiza branż i przygotowanie danych do prognoz | Wykorzystane w panelu |
+| 02 · Centralna Ewidencja i Informacja o Działalności Gospodarczej (CEIDG) | Śledzenie zmian statusu poszczególnych JDG, o ile uda się odtworzyć historię wpisów | Wstępne rozeznanie |
+| 03 · Krajowy Rejestr Sądowy (KRS) | Rozszerzenie analizy o spółki i porównanie ich struktury branżowej z JDG | W planach |
+| 04 · Biuletyn Zamówień Publicznych (BZP) | Sprawdzenie, jak często zamówienia gminy trafiają do lokalnych wykonawców | W planach |
+| 05 · Tenders Electronic Daily (TED) | Sprawdzenie, gdzie firmy z danej gminy zdobywają zamówienia ogłaszane na poziomie europejskim | W planach |
+| 06 · ePraca | Porównanie ofert pracy w wybranej branży z liczbą nowych działalności w tej branży | Wstępne rozeznanie |
+| 07 · Krajowy Rejestr Zadłużonych (KRZ) | Analiza ogłoszeń o postępowaniach upadłościowych i restrukturyzacyjnych przedsiębiorców | W planach |
+| 08 · Krajowy rejestr urzędowy podziału terytorialnego kraju (TERYT) | Ustalenie, jak zmieniały się kody gmin i ich przynależność do powiatów | W planach |
+| 09 · Państwowy Rejestr Granic (PRG) | Wyznaczenie sąsiedztwa gmin i pokazanie wyników na mapie | W planach |
+
+Kody TERYT już wykorzystujemy do łączenia tablic GUS. Osobnym zadaniem będzie sprawdzenie historii tych kodów i granic gmin. Ma to znaczenie choćby wtedy, gdy po podziale gminy liczba zarejestrowanych w niej przedsiębiorców gwałtownie maleje.
+
+## Uzupełnienie danych rocznych
+
+Wpis w REGON pozostaje w rejestrze również w czasie zawieszenia działalności. W [analizie aktywności i sezonowości JDG](AKTYWNOSC_I_SEZONOWOSC_JDG.md) sprawdziłem na przykładzie ośmiu gmin, jak wiele zmienia wybór miesiąca pomiaru. Wykorzystałem do tego miesięczne tablice REGON publikowane przez GUS. Wyniki tej analizy pomagają interpretować dane roczne. Nie weszły do modeli.
+
+[Wróć do przewodnika po danych](../README.md) · [Przejdź do budowy panelu GUS](../01_GUS_BDL/README.md)
 
 ## Karty źródeł rozważanych po wersji 1.0
 
