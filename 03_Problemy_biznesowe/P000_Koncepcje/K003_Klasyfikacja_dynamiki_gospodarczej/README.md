@@ -6,7 +6,7 @@
 
 **Dane.** W GUS BDL są `przedsiebiorcy`, `zmiana_stanu`, `ludnosc` i `rodzaj`. Zmianę między kolejnymi latami mogę wyrazić w osobach i procentach.
 
-**Podejście i ryzyko.** Pasmo stabilizacji uzgodnię przed oceną, uwzględniając małe liczebności. Porównam drzewo klasyfikacyjne z wieloklasową regresją logistyczną i obejrzę macierz pomyłek. Zbyt wąskie pasmo może zamienić drobne wahania w liczne alarmy. P003 wykrywa każdy spadek, tu ważna jest również jego skala.
+**Podejście i ryzyko.** Pasmo stabilizacji uzgodnię przed oceną, uwzględniając małe liczebności. Porównam drzewo klasyfikacyjne z wieloklasową regresją logistyczną i obejrzę macierz pomyłek. Zbyt wąskie pasmo może zamienić drobne wahania w liczne alarmy. W P003 każdy spadek jest zdarzeniem do przewidzenia. Tutaj liczy się również jego skala.
 
 Powiązane pomysły i problemy — [P003](../../P003_Ryzyko_spadku_liczby_JDG/README.md) · [P001](../../P001_Prognozowanie_zmiany_liczby_JDG/README.md)
 

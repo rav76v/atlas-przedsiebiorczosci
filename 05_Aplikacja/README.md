@@ -65,3 +65,7 @@ docker compose --env-file /dev/null -p atlas-demo -f compose.demo.yaml exec -T w
 Model wejścia odrzuca m.in. kod liczbowy, obce pola i inny problem. Błędne żądanie lub model spoza problemu daje HTTP 422, poprawnie zapisany kod spoza populacji daje HTTP 404. Dane do oceny znajdują się tylko po stronie widoku.
 
 [Jak dzielimy dane w czasie](../docs/METODOLOGIA.md) · [Źródła i ograniczenia danych](../01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md)
+
+## Demo z czystego klonu
+
+[Instalacja na drugim komputerze](../INSTALL.md#demo-na-innym-komputerze) opisuje osobną paczkę od autora i sprawdzenie jej sumy przed rozpakowaniem. Gdy nie masz pakietów, przejdź do [zapisanych wyników](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md).

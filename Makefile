@@ -255,6 +255,8 @@ DEMO = docker compose --env-file /dev/null -p $(ATLAS_DEMO_PROJECT) -f compose.d
 # Przed uruchomieniem demo sprawdzamy lokalne pakiety modeli i przygotowujemy
 # osobne zestawy danych dla FastAPI i Streamlit.
 demo-dane:
+	@test -f modele_lokalne/2025-v1/wydanie/SHA256SUMS && test -f modele_lokalne/2025-v1/wejscie/panel.csv || { \
+		echo 'Do demo potrzebny jest pakiet Atlas-2025-v1.zip od autora. Zobacz INSTALL.md lub użyj make quick bez pakietu.' >&2; exit 1; }
 	python3 03_Problemy_biznesowe/wspolne/zamrozenie/integralnosc.py --lokalne --kod
 	python3 05_Aplikacja/przygotuj.py
 

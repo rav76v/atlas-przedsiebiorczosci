@@ -67,3 +67,9 @@ Po zapisaniu notebooków uruchom `make stop`. Kolejny start wykonaj przez `make 
 ## Zależności
 
 [Lista bezpośrednich zależności](config/requirements.in) opisuje potrzeby analizy. [Plik z wersjami i sumami](../requirements.txt) obejmuje także zależności pośrednie. [Dockerfile](../Dockerfile) wykorzystuje przypięty obraz i sprawdza sumy instalowanych pakietów. Pliki środowiska są częścią kontroli pochodzenia wydania.
+
+## Odtwarzanie i aktualizacja środowiska
+
+[Instrukcja uruchomienia](../INSTALL.md) prowadzi przez `make quick`, `make all` i pracę na osobnych portach. Compose buduje JupyterLab z [aktywnego Dockerfile](Dockerfile). [Plik w katalogu głównym](../Dockerfile) zachowuje treść objętą kontrolą pochodzenia modeli.
+
+[Jak powstaje lista zależności](ZALEZNOSCI.md) wyjaśnia, kiedy uruchomić `make requirements` i dlaczego propozycję nowych wersji zapisujemy oddzielnie.

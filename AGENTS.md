@@ -29,7 +29,7 @@ Pracuj w katalogu głównym. Zobacz [README](README.md) i [instrukcję środowis
 
 - Zachowuj dotychczasowe nazewnictwo w modułach Python, oryginalne nazwy kolumn i identyfikatory źródeł. TERYT przechowuj jako tekst. Ścieżki wyznaczaj względem projektu. Zmiany w logice sprawdzaj testami pytest dla danego obszaru.
 - W notebookach przedstaw pytanie, zakres danych, wynik i ograniczenia. Po zmianie kodu sprawdź zależne komórki w czystym środowisku, o ile nie uruchamiają zamkniętego eksperymentu. Nie przeliczaj poprawnych wyników na potrzeby formatowania.
-- Zachowaj dokładną treść plików wydania `bdl-v1`, protokołu, źródeł objętych manifestem, prognoz `2025-v1` i wyników testu. Nie dopasowuj modeli ponownie, nie otwieraj testu ani nie zmieniaj kryteriów. Jeśli suma kontrolna się różni, przerwij przetwarzanie i ustal przyczynę. Zachowaj pierwotny wzorzec.
+- Zachowaj dokładną treść plików wydania `bdl-v1`, protokołu, źródeł objętych manifestem, prognoz `2025-v1` i wyników testu. Nie dopasowuj ponownie zamrożonych modeli, nie otwieraj testu ani nie zmieniaj kryteriów. Do odtworzenia samej walidacji służy `make all` w oddzielnym katalogu roboczym. Jeśli suma kontrolna się różni, przerwij przetwarzanie i ustal przyczynę. Zachowaj pierwotny wzorzec.
 - Nie zapisuj sekretów, binarnych modeli, prywatnych notatek, materiałów szkoleniowych ani zrzutów baz w Git lub obrazach. Sprawdź również wyniki i metadane notebooków, ilustracje i adresy URL. Nie wczytuj niezaufanych plików pickle.
 
 ## Git i dokumentacja
