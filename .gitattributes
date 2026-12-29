@@ -1,4 +1,10 @@
+# Git automatycznie rozpoznaje pliki tekstowe i stosuje zakończenia
+# linii LF niezależnie od systemu operacyjnego.
 * text=auto eol=lf
+
+# Wyłączamy automatyczną konwersję zakończeń linii dla danych
+# źródłowych, przetworzonych oraz wyników referencyjnych.
+# Pozwala to zachować oryginalną zawartość plików i ich sumy kontrolne SHA-256.
 01_Dane/01_GUS_BDL/raw/** -text
 01_Dane/01_GUS_BDL/processed/** -text
 02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/referencje/*.json -text

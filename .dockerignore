@@ -1,3 +1,5 @@
+# Z kontekstu budowy wykluczamy wszystko poza plikami wskazanymi przez !.
+# Compose przekazuje osobno aktywny plik 00_Infrastruktura/Dockerfile.
 **
 !Dockerfile
 !requirements.txt
