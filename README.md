@@ -12,6 +12,14 @@ Wersja 1.0 obejmuje **34 690 obserwacji gmina–rok z lat 2012–2025**. Bank Da
 
 [Co mierzą dane GUS](01_Dane/README.md) · [Źródło i licencja CC BY 4.0](01_Dane/01_GUS_BDL/docs/ZRODLO_I_LICENCJA.md) · [Aktywność a zawieszenia](01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md)
 
+[![Atlas JDG z porównaniem województw i wskaźnikami dla Polski](04_Prezentacja_projektu/zrzuty/glowna.png)](04_Prezentacja_projektu/README.md)
+
+## Kierunki rozwoju
+
+W wersji 1.0 badamy gminy. Wersja 2.0 mogłaby pokazać także uczestników rynku i ich relacje. Czy tam, gdzie przybywa wykonawców, pojawiają się nowe zamówienia i oferty pracy? Wersja 3.0 to pomysł na zestawienie zmian lokalnych z inflacją, stopami procentowymi i koniunkturą. Oba rozszerzenia wymagają dodatkowych danych.
+
+[Od gmin do relacji gospodarczych](docs/KONCEPCJA_PROJEKTU.md) · [14 koncepcji biznesowych](03_Problemy_biznesowe/P000_Koncepcje/README.md)
+
 ## Poznaj gospodarkę gmin
 
 W 2024 r. na 1000 mieszkańców Polski przypadało **100,23** przedsiębiorcy w rejestrze. Mediana dla gmin wyniosła **77,34**. [Przewodnik po czternastu notebookach](02_Analiza_gospodarki/README.md) wyjaśnia różnicę i prowadzi przez strukturę branżową, zmiany w czasie, specjalizacje oraz zależności społeczno-gospodarcze.
@@ -54,6 +62,12 @@ W symulacji decyzji z 31 grudnia 2024 r. wykorzystano dane dostępne do 2023 r. 
 
 To jeden rok dla gmin ze znaną historią. [Pełny raport](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) pokazuje też koszty, największe błędy i ograniczenie zaślepienia. [Prognozy i ranking](03_Problemy_biznesowe/wspolne/zamrozenie/README.md) zapisano przed oceną zgodnie z [protokołem](docs/PROTOKOL_TESTU_KONCOWEGO_2025.md).
 
+## Karta danych i modeli w skrócie
+
+- **Dane.** [Bank Danych Lokalnych GUS](https://bdl.stat.gov.pl/bdl/start) udostępnia zestawienia gminne. W panelu jest 86 kolumn, w tym 75 wskaźników źródłowych. [Słownik](01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) obejmuje m.in. 19 grup branżowych, strukturę wieku i migracje. Wynagrodzenie dotyczy powiatu. Wskaźniki mają różne okresy dostępności.
+- **Modele.** Dla znanych gmin porównano m.in. regresję, lasy losowe i boosting w czterech oknach czasowych. Głównymi kandydatami są lasy B. W P002 do testu trafiły też las C i Gradient Boosting B. W P003 las bez wag klas ma próg 0,80. [Metadane pięciu modeli](03_Problemy_biznesowe/wspolne/zamrozenie/2025-v1/manifest.json) dokumentują wydanie.
+- **Zastosowanie.** Prognozy służą do historycznego porównania decyzji. Nie potwierdzono trafności dla niewidzianych gmin ani kolejnych lat. Ranking pomaga ustalić kolejność przeglądu, a decyzje o zatrudnieniu wymagają danych o lokalnych klientach.
+
 ## Atlas JDG
 
 W [aplikacji Streamlit](05_Aplikacja/README.md) można porównać gminy, wywołać pięć modeli przez FastAPI i odsłonić rzeczywisty wynik po obejrzeniu prognozy. Sprawdź, co łączy Karpacz z Zakopanem, ile rejestracji przewidywały modele dla Turawy i dlaczego Jastarnia trafiła do TOP 10% bez alarmu.
@@ -71,6 +85,10 @@ make test-infra
 ```
 
 [Instrukcja środowiska](00_Infrastruktura/README.md) opisuje logowanie, kontrole i zatrzymanie usług. `make quick` osobno sprawdza dane, próbny import SQL, walidację i zapisane wyniki bez uczenia modeli.
+
+[Instrukcja instalacji](INSTALL.md) opisuje także **`make all`** od lokalnych archiwów GUS do walidacji. [Architektura](docs/ARCHITEKTURA.md) rozdziela środowisko badawcze i aplikację. Dwa rozszerzenia end-to-end to [automatyczna walidacja jakości danych](01_Dane/01_GUS_BDL/src/jakosc.py) przed modelowaniem oraz [interfejs Streamlit](05_Aplikacja/README.md) wykonujący predykcję przez API.
+
+[Scenariusz pokazu](04_Prezentacja_projektu/README.md) · [Przewodnik po projekcie zaliczeniowym](docs/WYMAGANIA_ZALICZENIOWE.md)
 
 ## Autor i wykorzystane narzędzia
 
