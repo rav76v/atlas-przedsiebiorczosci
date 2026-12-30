@@ -1,10 +1,17 @@
-"""Uruchamiam obliczenia bez notebooków z katalogu src obszaru 07."""
+"""Przygotowanie trzech segmentacji gmin bez uruchamiania notebooków.
+
+Funkcje wczytują panel, wybierają rok i łączą wyniki według TERYT.
+Przy bezpośrednim uruchomieniu skrypt dopasowuje trzy modele opisowe,
+sprawdza tabelę wynikową i pokazuje sąsiadów branżowych Karpacza.
+Samo zaimportowanie modułu nie uruchamia tych obliczeń.
+"""
 
 import sys
 from pathlib import Path
 
 import pandas as pd
 
+# Ścieżki wyprowadzamy z położenia tego pliku, niezależnie od katalogu roboczego.
 OBSZAR = Path(__file__).resolve().parents[1]
 PROJEKT = OBSZAR.parents[2]
 PANEL = PROJEKT / "01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv"
@@ -23,6 +30,7 @@ from segmentacja import K, cechy, dopasuj, podobne, tabela_2024
 def wczytaj(rok=2024):
     if not 2012 <= rok <= 2024:
         raise ValueError("Wybierz rok historyczny do 2024 włącznie.")
+    # Kod gminy lub powiatu może zaczynać się od zera. Zachowujemy go jako tekst.
     dane = pd.read_csv(PANEL, dtype={"teryt": "string", "powiat_kod": "string"})
     return dane.loc[dane.rok.between(2012, rok)].sort_values(["teryt", "rok"]).reset_index(drop=True)
 
@@ -30,6 +38,7 @@ def wczytaj(rok=2024):
 def dopasuj_rok(panel, rok, wariant, trening=None, k=None):
     """Przekazuję listę kodów treningowych lub cały dostępny przekrój opisowy."""
     x = cechy(panel, rok, wariant)
+    # Dla podanej próby zarówno skalę cech, jak i środki grup wyznaczamy tylko z tych gmin.
     if trening is not None:
         x = x.loc[x.index.isin(trening)]
     return dopasuj(x, wariant, k=k)
@@ -40,18 +49,21 @@ def przekroj_2024():
     panel = wczytaj()
     gminy = panel.loc[panel.rok == 2024].set_index("teryt")
     podzialy = {v: dopasuj_rok(panel, 2024, v) for v in K}
+    # Zaczynamy od wszystkich gmin. Niepełna historia B pozostawi pustą etykietę w tym wariancie.
     tabela = tabela_2024(gminy, podzialy)
     return podzialy, tabela, charakterystyka(panel, 2024)
 
 
 def zapisz_lub_sprawdz(tabela):
     """Pierwsze wykonanie tworzy CSV. Przy kolejnym wykrywam każdą różnicę."""
+    # Ustalamy kodowanie i koniec wiersza, żeby móc porównać także postać zapisu CSV.
     zawartosc = tabela.to_csv(index_label="teryt", lineterminator="\n").encode("utf-8")
     WYNIK.parent.mkdir(exist_ok=True)
     if WYNIK.exists():
         if WYNIK.read_bytes() != zawartosc:
             raise ValueError("Wynik różny od zapisanej wersji. Sprawdź dane i wersje bibliotek.")
     else:
+        # Tryb xb pozwala wyłącznie na utworzenie nowego pliku.
         with WYNIK.open("xb") as plik:
             plik.write(zawartosc)
 

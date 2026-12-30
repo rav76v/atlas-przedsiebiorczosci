@@ -1,73 +1,112 @@
-# JDG · Trzy rodzaje podobieństwa gmin
+# JDG. Trzy sposoby porównywania gmin
 
-[Zasady badania](../../README.md) · [Dane GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [Tabela segmentów 2024](results/segmenty_2024.csv) · [Referencje historyczne](referencje/SEGMENTACJA.md)
+[Wprowadzenie](../README.md) · [Definicja badanej populacji](../../README.md) · [Dane GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [Wyniki dla gmin](results/segmenty_2024.csv)
 
-**Czy podobne gminy to zawsze te same gminy?** Dla Karpacza pierwszym sąsiadem w strukturze branżowej jest Zakopane, w dynamice Radłów, a w otoczeniu Wisła. W tym ćwiczeniu najpierw ustalam, co chcę porównać, a dopiero później mierzę odległości. Przez JDG rozumiem populację osób fizycznych prowadzących działalność gospodarczą według REGON zdefiniowaną w [opisie obszaru 02](../../README.md).
+W tabeli za 2024 r. każda gmina zajmuje jeden wiersz. Litery A, B i C opisują różne cechy tej samej gminy. Przykładowo Rewal, Krynica Morska, Łeba i Jastarnia należą do A3 i B1, a pod względem otoczenia społeczno-gospodarczego reprezentują aż trzy różne profile.
 
-## Kolejność nauki
+## Od czego zacząć
 
-Do lektury wystarczą zapisane wyniki. Każdy z czterech notebooków przy ponownym wykonaniu dopasowuje modele. W [JupyterLab](../../../README.md#pierwsze-uruchomienie) można przeglądać ich komórki bez uruchamiania obliczeń. Do prezentacji polecam teorię i stabilność z części A, a potem błędy i praktyczne porównania z części 4.
+Do przejrzenia analizy wystarczą zapisane wyniki. Każdy notebook działa samodzielnie. Ponowne wykonanie wszystkich komórek w [JupyterLab](../../../INSTALL.md) dopasuje modele opisowe od początku.
 
-| Notebook | Co w nim sprawdzam | Czas¹ |
+| Notebook | Co w nim znajdziemy | Czas wykonania |
 |---|---|---:|
-| [01. Branże](notebooks/01_Segmentacja_branzowa.ipynb) | Wprowadzenie, k = 2–10, łokieć, sylwetka, Ward, ARI, PCA i odporność na zmianę próby. | 13,94 s |
-| [02. Rozwój](notebooks/02_Segmentacja_rozwojowa.ipynb) | Pięć kolejnych zmian, wybór k = 2–6, zestawienie tempa z rotacją i wahaniami. | 7,64 s |
-| [03. Otoczenie](notebooks/03_Segmentacja_spoleczno_gospodarcza.ipynb) | Skalowanie, k = 2–6 i porównanie wskaźników przedsiębiorczości dopiero po grupowaniu. | 7,85 s |
-| [04. Błędy i podobne gminy](notebooks/04_Porownanie_segmentow_i_podobne_gminy.ipynb) | Tabela wyników, regresja poza treningiem, porównanie sąsiadów i powrót do 2023 r. | 7,22 s |
+| [01. Branże](notebooks/01_Segmentacja_branzowa.ipynb) | Wyjaśnienie K-Means, wybór liczby grup, metoda Warda, PCA i sprawdzanie stabilności | 13,94 s |
+| [02. Rozwój](notebooks/02_Segmentacja_rozwojowa.ipynb) | Porównanie tempa wzrostu, zmienności i rotacji. Uzasadnienie wyboru czterech grup | 7,64 s |
+| [03. Otoczenie](notebooks/03_Segmentacja_spoleczno_gospodarcza.ipynb) | Przygotowanie pięciu cech społeczno-gospodarczych i późniejsze porównanie poziomu JDG | 7,85 s |
+| [04. Błędy i podobne gminy](notebooks/04_Porownanie_segmentow_i_podobne_gminy.ipynb) | Wspólna tabela, błędy regresji, przykład Karpacza i kontrola na danych do 2023 r. | 7,22 s |
 
-¹ Pojedynczy przebieg w kontenerze Jupytera z uruchomieniem czystego jądra i wykonaniem komórek. Czasy zależą od sprzętu i obciążenia. Same przygotowania i dopasowania w części 04 zajęły około 0,14 s, 0,40 s i 0,09 s. Poszukiwanie k mierzę oddzielnie w tabelach. Używam tych samych lokalnych danych i nie zapisuję kopii macierzy ani modeli.
+Czasy pochodzą z pojedynczego wykonania w kontenerze Jupytera wraz ze startem nowego jądra. Zależą od komputera i jego obciążenia. W notebooku 04 samo przygotowanie i dopasowanie A, B oraz C zajęło odpowiednio około 0,14 s, 0,40 s i 0,09 s.
 
-## Co wybrałem i dlaczego
+## A. Struktura branżowa
 
-| Wariant | Macierz wejściowa i skala | Wybór i wielkość grup | Sylwetka | Wariancja PC1 + PC2 |
-|---|---|---|---:|---:|
-| A · 2477 gmin, 2024 | [19 udziałów PKD](../../02_Struktura_branzowa/01_JDG/README.md) × 100 względem oficjalnego N. Wspólna skala punktów procentowych. | A1 budownictwo 1081, A2 handel i usługi profesjonalne 1355, A3 zakwaterowanie i gastronomia 41. | 0,282 | 61,33% |
-| B · 2404 gminy, 2020–2024 | [Średnie tempo roczne, log(1 + odchylenie temp), średnia rotacja](../../03_Dynamika_gospodarcza/01_JDG/README.md). Następnie standaryzacja. | B1 i B2 wolniejszy wzrost po 680 gmin. B3 i B4 szybszy wzrost odpowiednio 458 i 586. B2 i B3 silniej się wahają. | 0,258 | 82,52% |
-| C · 2477 gmin, 2024 | [Otoczenie](../../06_Zaleznosci_spoleczno_gospodarcze/01_JDG/CECHY.md). Log₂ gęstości, udział wieku produkcyjnego, log(1 + bezrobotni na 100 osób w wieku produkcyjnym), arcsinh salda migracji na 1000 i udział dochodów własnych. Potem standaryzacja. | C1 mniejsza gęstość i niższy udział dochodów własnych 1356, C2 dodatnie saldo migracji i niższe bezrobocie 747, C3 duża gęstość i wyższy udział własnych 374. | 0,2965 | 67,14% |
+Dla każdej gminy liczymy [udziały 19 grup PKD](../../02_Struktura_branzowa/01_JDG/README.md) w ogólnej liczbie zarejestrowanych przedsiębiorców. Różnicę jednego punktu procentowego traktujemy jednakowo w każdej branży.
 
-- **A.** W 12 gminach w sekcjach brakuje jednej osoby do ogółem. Dzielenie przez sumę sekcji zamiast N dało ARI = 1. Standaryzacja każdej branży osobno dała ARI = 0,274. Duża zmiana wynika z innego znaczenia różnic w rzadkich branżach. Po wyłączeniu najmniejszej ćwiartki według N otrzymałem 0,878 na pozostałych gminach.
-- **B.** Wymagam lat 2019–2024 pod jednym kodem. Dla każdej zmiany dzielę przez dodatni poprzedni stan. Brak wyniku dla 73 gmin zostawiam w tabeli. Dwie grupy miały lepszą sylwetkę (0,311). Wybrałem cztery, bo przy medianach tempa 4,53% i 4,64% rozróżniam wahania 2,92 i 1,38 p.p. Zmiana powierzchni nie rozstrzyga o zmianie granic. Dla 791 gmin ze stałym areałem ponowne dopasowanie dało ARI = 0,770.
-- **C.** Nie podałem modelowi N, PKD ani dynamiki JDG. Mediany przedsiębiorców na 1000 mieszkańców wynoszą kolejno 67,45, 90,48 i 93,21. W C2 tempo za 2024 r. było typowo wyższe niż w C3 (3,32% wobec 1,26%). To porównanie opisowe. Nie ustalam przyczyn ani cech pojedynczej firmy.
+| Profil | Co go wyróżnia | Gminy |
+|---|---|---:|
+| A1 | Większy udział budownictwa | 1081 |
+| A2 | Handel i usługi profesjonalne | 1355 |
+| A3 | Zakwaterowanie i gastronomia | 41 |
 
-### Jak oceniam wiarygodność
+Dla dwóch grup gminy z A3 trafiały do obu części. Przy trzech tworzą osobny profil. Sprawdziłem też, czy przewaga jednej branży oznacza większą zgodność K-Means i metody Warda. Odsetek zgodnych przypisań w kolejnych ćwiartkach udziału największej branży wyniósł 96,3%, 76,1%, 68,4% i 94,7%. **Zgodność nie rosła systematycznie.**
 
-W każdym wariancie zachowuję pełną przestrzeń wejściową i odległość euklidesową. PCA służy wyłącznie do prezentacji. W [module](src/segmentacja.py) sortuję gminy według tekstowego TERYT. Do macierzy nie trafiają nazwy, identyfikatory ani rodzaj administracyjny. Używam K-Means z inicjalizacją k-means++, 20 startami, algorytmem Lloyda, limitem 300 iteracji, tolerancją 0,0001 i ziarnem 42. Do kontroli stosuję też 7, 21 i 99. Standaryzacja w B i C wykorzystuje średnie i odchylenia z próby dopasowania. Numery dla czytelności porządkuję według mediany F malejąco, tempa rosnąco lub gęstości rosnąco. Nie oznaczają rankingu jakości.
+## B. Dynamika rozwoju
 
-**Rozszerzenie.** W A po dziesięciu losowaniach bez zwracania po 80% gmin (ziarna 0–9) ponownie dopasowałem K-Means i porównałem przypisania wszystkich gmin z rozwiązaniem pełnym. ARI mieści się w przedziale 0,919–0,993. To sprawdzenie stabilności. Zgodność z inną metodą jest mniejsza. Ward dla tej samej próby i k = 3 daje sylwetkę 0,260, ARI = 0,482 i 2078 zgodnych etykiet po nazwaniu profili. Granice A1 i A2 są płynne. Historyczne centroidy dały na bieżących udziałach cztery inne przypisania. [Archiwum](referencje/SEGMENTACJA.md) pozostawiłem bez zmian.
+Do [obliczenia pięciu zmian](../../03_Dynamika_gospodarcza/01_JDG/README.md) potrzeba sześciu kolejnych stanów z lat 2019–2024 pod tym samym kodem TERYT. Dla 73 gmin zabrakło pełnej historii. Zachowałem je w tabeli z pustym profilem B.
 
-## Jak odtworzyć wynik i znaleźć sąsiadów
+| Profil | Gminy | Średnie tempo roczne | Zmienność tempa | Rotacja na 100 JDG |
+|---|---:|---:|---:|---:|
+| B1 | 680 | 2,05% | 1,00 p.p. | 12,32 |
+| B2 | 680 | 2,55% | 2,24 p.p. | 14,29 |
+| B3 | 458 | 4,53% | 2,92 p.p. | 17,21 |
+| B4 | 586 | 4,64% | 1,38 p.p. | 14,14 |
 
-Polecenie `make test-segmenty` sprawdza zapisane przypisania i przykład Karpacza bez ponownego dopasowania. Dane do podobieństwa w A to udziały procentowe. W B i C potrzebna jest dodatkowo skala wyznaczona w danym przekroju. Sam kod segmentu nie wystarczy do odtworzenia odległości.
+W tabeli podaję mediany wskaźników obliczonych najpierw dla każdej gminy. Rotacja obejmuje rejestracje i wyrejestrowania łącznie, w przeliczeniu na 100 przedsiębiorców z końca poprzedniego roku.
 
-Poniższe polecenie dokumentuje pełne obliczenia z badania. Uruchamia ponownie K-Means i nie jest potrzebne do sprawdzenia wydania.
+Dla dwóch grup średnia sylwetka była wyższa (0,311 wobec 0,258). Wybrałem cztery grupy, bo pozwalają odróżnić dwa podobne tempa wzrostu przy zupełnie różnych wahaniach. Dobrze widać to w B3 i B4.
+
+## C. Otoczenie społeczno-gospodarcze
+
+Korzystamy z [pięciu wskaźników otoczenia](../../06_Zaleznosci_spoleczno_gospodarcze/01_JDG/CECHY.md). Dopiero po ustaleniu grup dołączamy liczbę JDG na 1000 mieszkańców i tempo zmiany liczby JDG w 2024 r.
+
+| Profil | Charakterystyka | Gminy | Mediana JDG na 1000 mieszkańców | Mediana tempa |
+|---|---|---:|---:|---:|
+| C1 | Mniejsza gęstość zaludnienia i niższy udział dochodów własnych | 1356 | 67,45 | 1,94% |
+| C2 | Dodatnie saldo migracji i niższy wskaźnik bezrobocia | 747 | 90,48 | 3,32% |
+| C3 | Duża gęstość zaludnienia i wyższy udział dochodów własnych | 374 | 93,21 | 1,26% |
+
+Tempo można było policzyć dla 1330 gmin w C1, 740 w C2 i 373 w C3. Różnice między profilami nie rozstrzygają, czy migracje lub dochody własne gminy wpływają na decyzje o zakładaniu firm.
+
+## Jak odczytać wyniki bez ponownego trenowania
+
+W [pliku CSV](results/segmenty_2024.csv) są 2477 wierszy i 13 pól. Pierwsze cztery identyfikują gminę, rok i rodzaj gminy. Dla każdego wariantu zapisano kod, nazwę i dostępność profilu, np. `B`, `profil_B` i `dostepny_B`.
+
+Poniższy przykład można wykonać z katalogu głównego projektu. Po zmianie kodu TERYT można obejrzeć inną gminę.
+
+```python
+import pandas as pd
+
+plik = "02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/results/segmenty_2024.csv"
+segmenty = pd.read_csv(plik, dtype={"teryt": "string"}).set_index("teryt")
+print(segmenty.loc["0206011", ["gmina", "profil_A", "profil_B", "profil_C"]])
+```
+
+Sama etykieta nie wystarczy do znalezienia najbliższego sąsiada. Funkcja `podobne` w [module segmentacji](src/segmentacja.py) mierzy odległości do wszystkich dostępnych gmin, również z innych grup. Pierwszy wiersz zawiera wybraną gminę, a kolejne pięć jej najbliższych sąsiadów. Przy remisie decyduje TERYT. Warianty B i C wymagają zachowania skali cech z danego dopasowania.
+
+## Jak sprawdzam jakość podziału
+
+| Wariant | Sprawdzone wartości k | Wybrane k | Średnia sylwetka | Wariancja wyjaśniona przez dwie składowe PCA |
+|---|---|---:|---:|---:|
+| A | 2–10 | 3 | 0,282 | 61,33% |
+| B | 2–6 | 4 | 0,258 | 82,52% |
+| C | 2–6 | 3 | 0,2965 | 67,14% |
+
+**Sylwetka** porównuje bliskość gminy do własnej grupy i do innych grup. Wyniki bliższe 1 oznaczają wyraźniejsze oddzielenie. **PCA** służy wyłącznie do pokazania wielowymiarowych danych na płaszczyźnie. Model korzysta ze wszystkich wybranych cech.
+
+**Skorygowany indeks Randa (ARI)** mierzy zgodność dwóch podziałów niezależnie od numeracji grup. Wartość 1 oznacza identyczne podziały, a 0 zgodność na poziomie oczekiwanym przypadkowo.
+
+- **Zmiana próby.** W A po dziesięciu losowaniach 80% gmin bez zwracania (ziarna 0–9) ARI względem pełnego podziału wynosił 0,919–0,993. Po pominięciu najmniejszej ćwiartki według liczby JDG wyniósł 0,878 na pozostałych gminach.
+- **Zmiana mianownika i skali.** W 12 gminach suma grup PKD była o jedną osobę niższa od stanu ogółem. Zastąpienie mianownika tą sumą dało ARI = 1. Standaryzacja wszystkich udziałów osobno dała ARI = 0,274, bo zwiększyła znaczenie różnic w rzadkich branżach.
+- **Zmiana metody.** Dla trzech grup metoda Warda dała sylwetkę 0,260. Po dopasowaniu nazw profili obie metody wskazały ten sam profil w 2078 gminach. ARI wyniósł 0,482. Najwięcej rozbieżności dotyczyło granicy A1 i A2. Przy użyciu [historycznych centroidów](referencje/SEGMENTACJA.md) cztery przypisania różniły się od obecnego K-Means.
+- **Długość historii i pomiar powierzchni.** W B porównanie na 791 gminach o stałej powierzchni dało ARI = 0,770. Samo odnotowanie zmiany powierzchni nie wystarcza do ustalenia, czy zmieniły się granice.
+
+## Szczegóły obliczeń i kontrola wydania
+
+Gminy porządkujemy według tekstowego TERYT. Kod, nazwa i rodzaj administracyjny nie wchodzą do macierzy cech. W B przed standaryzacją stosujemy `log1p` do zmienności. W C stosujemy `log2` do gęstości, `log1p` do wskaźnika bezrobocia i `arcsinh` do salda migracji na 1000 mieszkańców. Średnie i odchylenia do standaryzacji B i C pochodzą z próby treningowej.
+
+K-Means korzysta z odległości euklidesowej, inicjalizacji k-means++, 20 startów, algorytmu Lloyda, limitu 300 iteracji, tolerancji 0,0001 i ziarna 42. Do kontroli użyłem też ziaren 7, 21 i 99. Profile numeruję według mediany udziału budownictwa malejąco w A, mediany tempa rosnąco w B i mediany gęstości rosnąco w C.
+
+- `make test-segmenty` sprawdza [zapisane przypisania i przykład Karpacza](tests/test_wydanie_segmentow.py) bez dopasowania modeli.
+- [Testy pełnej analizy](tests/test_segmentacja.py) obejmują również ponowne dopasowanie, kontrolę okien czasowych i błędy regresji.
+- [Skrypt badanie.py](src/badanie.py) odtwarza wszystkie trzy podziały bez notebooków. Poniższe polecenie uruchamia K-Means ponownie w [środowisku projektu](../../../requirements.txt). Do obejrzenia wyników nie trzeba go wykonywać.
 
 ```bash
 docker compose exec -T jupyter python 02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/src/badanie.py
 ```
 
-[Skrypt](src/badanie.py) odtwarza rozwiązanie bez notebooków. W Atlasie katalog wynikowy jest dostępny w kontenerze tylko do odczytu. Skrypt porównuje istniejący CSV bajt po bajcie. Przy rozbieżności przerywam zapis. W wydaniu z tej analizy SHA-256 wynosi `c4c8a7d8a7b9d0d934be01f977677c017ceb97da300345ed9f75f41ca2f38395`. Korzystam z [wersji środowiska projektu](../../../requirements.txt).
+Katalog wyników w JupyterLab jest dostępny tylko do odczytu. Skrypt porównuje istniejącą tabelę bajt po bajcie i zgłasza rozbieżność. Suma SHA-256 wydania wynosi `c4c8a7d8a7b9d0d934be01f977677c017ceb97da300345ed9f75f41ca2f38395`.
 
-W pliku jest 2477 wierszy i 13 pól. Czytam `teryt` jako tekst, zachowuję `gmina`, `rok`, `rodzaj`. Dla każdego wariantu zapisuję identyfikator (np. `B`), opis (`profil_B`) i dostępność (`dostepny_B`). Pusty profil oznacza brak pełnych danych.
+## Od opisu do prognozy
 
-W poniższym przykładzie wywołanie `przekroj_2024()` dopasowuje trzy modele. Późniejsze wyszukania przez `podobne` korzystają już z gotowych współrzędnych. Aby sprawdzić sąsiadów na podstawie samych udziałów PKD bez dopasowania, zobacz [test Karpacza](tests/test_wydanie_segmentow.py).
+[Analiza błędów regresji](src/opis_segmentow.py) pokazuje niedoszacowanie we wszystkich 41 gminach A3. Średni błąd bezwzględny wynosi 78,06 JDG na 1000 mieszkańców, a po pominięciu czterech gmin nadmorskich 62,16. To wynik opisowy dla 2024 r.
 
-```python
-import sys
-sys.path.insert(0, "02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/src")
-from badanie import przekroj_2024, podobne
-
-modele, tabela, wskazniki = przekroj_2024()
-katalog = tabela.join(wskazniki)
-wynik = podobne("0201011", "C", modele, katalog)
-print(wynik[["gmina", "A", "B", "C", "odleglosc", "jdg_na_1000", "hhi"]])
-```
-
-Pierwszy wiersz to miasto Bolesławiec, dalsze pięć to inne gminy. Katalog zawiera też pełne nazwy profili. Funkcja korzysta z dokładnie tych współrzędnych, na których uczyłem model. Przeszukuje wszystkie gminy dostępne w danym wariancie, również po drugiej stronie granicy klastra. Przy remisie decyduje TERYT.
-
-## Co z prognozami?
-
-W [porównaniu błędów](src/opis_segmentow.py) A3 zawiera 41 niedoszacowań regresji z 06. Przy odłożeniu całych powiatów MAE wynosi 78,06 na 1000, po wyłączeniu czterech wskazanych gmin 62,16. O obsłudze osób spoza gminy mogę jedynie postawić hipotezę. Grupy są opisem zbioru z 2024 r.
-
-W P002 najpierw porównałbym błędy w profilach i względem historycznej liczby rejestracji. W P001 sprawdziłbym, czy B rozróżnia skalę błędów przy podobnym tempie. W P003 porównałbym odsetek przeoczonych spadków wraz z liczebnością każdej grupy. Małe grupy wymagają ostrożności.
-
-**Nie dołączam CSV z 2024 r. do wcześniejszych lat.** W części 04 pokazuję `dopasuj_rok(panel, 2023, "C", trening=kody)` i przypisanie pozostałych gmin przez `przypisz`. Numer profilu w innym dopasowaniu nie gwarantuje tego samego znaczenia. W każdym podziale czasowym ustalę najpierw daty publikacji i wersje źródeł. Na samym treningu wybiorę cechy, dopasuję skale i centroidy. Następnie porównam te same dane bez i z segmentami lub odległościami. Rok 2025 pozostaje poza zakresem segmentacji. Na tym etapie nie budowałem prognoz ani segmentacji D.
+W [prognozie nowych rejestracji P002](../../../03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) sprawdzamy osobno, czy odległości od centroidów branżowych pomagają w przewidywaniu przyszłości. Gotowej tabeli z 2024 r. nie przenosimy do wcześniejszych lat. Przy każdym podziale czasowym korzystamy tylko z danych dostępnych dla danego treningu. Notebook 04 pokazuje na danych z 2023 r., jak przypisać nowe gminy do wcześniej wyznaczonych grup.
