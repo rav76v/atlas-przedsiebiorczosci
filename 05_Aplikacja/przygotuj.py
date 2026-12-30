@@ -4,7 +4,6 @@ import hashlib
 import json
 import filecmp
 import shutil
-import subprocess
 from tempfile import NamedTemporaryFile
 from pathlib import Path
 
@@ -38,16 +37,6 @@ def kopia(plik, cel):
         tmp.replace(cel)
     finally:
         tmp.unlink(missing_ok=True)
-
-
-def galaz_dokumentacji():
-    """Rozpoznaj lokalny main po scaleniu. Nie pobieraj danych ani adresu zdalnego."""
-    try:
-        wynik = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT,
-                               capture_output=True, text=True, timeout=3)
-    except (OSError, subprocess.TimeoutExpired):
-        return "wydanie/przygotowanie"
-    return "main" if wynik.returncode == 0 and wynik.stdout.strip() == "main" else "wydanie/przygotowanie"
 
 
 def przygotuj():
@@ -93,8 +82,6 @@ def przygotuj():
         wy.writelines(r for r in f if 2012 <= int(r.split(b",", 2)[1]) <= 2024)
         wy.flush()
         kopia(Path(wy.name), UI / "historia.csv")
-    # Do widoku przekazujemy jedynie nazwę gałęzi, bez dostępu do katalogu .git.
-    (UI / "galaz.txt").write_text(galaz_dokumentacji(), encoding="utf-8")
     print("Zgodne pakiety 2025-v1 i wyniki. Przygotowałem dane API i widoku.")
 
 

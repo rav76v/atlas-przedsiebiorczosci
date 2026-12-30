@@ -1,7 +1,6 @@
 """Krótka ścieżka edukacyjna i materiały dla prowadzącego."""
 
 import streamlit as st
-from dane import ROOT
 from ui import nad, uwaga, kafel
 
 LEKCJE = [
@@ -123,10 +122,7 @@ def materialy():
                     "- [Pozycja Jastarni](/ranking?teryt=2211023)")
     with c:
         st.link_button("Bank Danych Lokalnych GUS", "https://bdl.stat.gov.pl/")
-        plik_galezi = ROOT / "galaz.txt"
-        main = plik_galezi.is_file() and plik_galezi.read_text(encoding="utf-8").strip() == "main"
-        galaz = "main" if main else "wydanie/przygotowanie"
-        st.write(f"Dokumentacja na GitHubie · **{galaz}**. Dostęp zależy od uprawnień do repozytorium.")
+        st.write("Dokumentacja na GitHubie · **main**")
         st.caption("Tylko otwarcie odnośnika wymaga połączenia z GitHubem. Analizy i prognozy działają lokalnie.")
         for nazwa, plik in [
             ("Aktywność i zawieszenia", "01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md"),
@@ -134,4 +130,4 @@ def materialy():
             ("Notebooki oceny", "03_Problemy_biznesowe/wspolne/ocena_2025/README.md"),
             ("Analiza gospodarki", "02_Analiza_gospodarki/README.md"),
             ("Metodologia", "docs/METODOLOGIA.md")]:
-            st.link_button(nazwa, f"https://github.com/rav76v/atlas-przedsiebiorczosci/blob/{galaz}/{plik}")
+            st.link_button(nazwa, f"https://github.com/rav76v/atlas-przedsiebiorczosci/blob/main/{plik}")

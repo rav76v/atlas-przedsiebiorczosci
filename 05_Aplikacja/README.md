@@ -46,7 +46,7 @@ Podział przy 20 tys. mieszkańców wynikał z analizy walidacji. [Raport testu]
 
 ### Dokumentacja w aplikacji
 
-W **O projekcie → Materiały** znajdziesz pięć odnośników do GitHuba. Podczas przygotowania demo skrypt odczytuje lokalną nazwę gałęzi. Dla bieżącego szkicu PR używa `wydanie/przygotowanie`. Po scaleniu i przejściu na `main` wykonaj `make demo-restart`, aby odnośniki prowadziły do `main`. W kopii bez Git domyślną gałęzią jest `wydanie/przygotowanie`. Do odczytu dokumentów potrzebne są odpowiednie uprawnienia. Aplikacja działa bez połączenia z GitHubem.
+W **O projekcie → Materiały** znajdziesz pięć odnośników do dokumentacji w gałęzi `main` na GitHubie. Działają tak samo w klonie i w kopii pobranej jako ZIP. Tylko otwieranie tych dokumentów wymaga połączenia z GitHubem. Analizy i prognozy działają lokalnie.
 
 ## Obsługa usług
 
