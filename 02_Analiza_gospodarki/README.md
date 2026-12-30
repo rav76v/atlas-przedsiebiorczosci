@@ -1,55 +1,77 @@
-# 02. Analiza gospodarki
+# 02. Analiza gospodarki gmin
 
-**Ilu przedsiębiorców przypada na 1000 mieszkańców?** W 2024 r. w Polsce było ich **100,23**. W połowie gmin wskaźnik nie przekraczał **77,34**. Skąd ta różnica? W pierwszym obliczeniu liczy się każdy mieszkaniec, w drugim każda gmina ma jeden głos. [Pierwszy notebook](01_Charakterystyka_populacji/01_JDG/notebooks/01_Charakterystyka_populacji_JDG.ipynb) pokazuje oba rachunki oraz średnią przy równych wagach gmin (81,16).
+W 2024 r. krajowy wskaźnik przedsiębiorczości wyniósł **100,23 JDG na 1000 mieszkańców**. W **2059 z 2477 gmin**, czyli w ponad 83% gmin, wskaźnik był niższy. Skąd tak duża różnica?
+
+Przy obliczaniu wyniku dla Polski większą wagę mają ludniejsze gminy. Widać to na przykładzie 302 gmin miejskich. Stanowiły zaledwie 12,2% wszystkich gmin, a skupiały 47,5% mieszkańców i 54,2% przedsiębiorców. Jeśli chcemy opisać typową gminę, warto spojrzeć na środek uporządkowanego zestawienia. Tam znajdziemy **77,34 JDG na 1000 mieszkańców**.
+
+Od tego porównania zaczynamy [pierwszą analizę](01_Charakterystyka_populacji/01_JDG/notebooks/01_Charakterystyka_populacji_JDG.ipynb). Później sprawdzamy, czym gminy różnią się pod względem branż i tempa rozwoju oraz jak wybrać dla nich sensowną grupę porównawczą.
+
+## Zakres Atlasu 1.0
+
+W pierwszej wersji Atlasu skupiłem się na **przedsiębiorczości rejestrowej osób fizycznych**. W projekcie używam dla tej grupy skrótu **JDG**. Podstawą analizy są zbiorcze statystyki rejestru REGON publikowane przez GUS w Banku Danych Lokalnych.
+
+- **Stan na koniec roku** obejmuje również działalności zawieszone. W podgrupie P3007 GUS pomija osoby prowadzące wyłącznie indywidualne gospodarstwa rolne. Sam wpis nie pozwala ustalić, czy przedsiębiorca w grudniu obsługiwał klientów.
+- **Rejestracje i wyrejestrowania** dotyczą zdarzeń w ciągu roku. Liczby ogółem pochodzą z P2823 i P2824, a podział na branże z P3940 i P3942. Zawieszenie działalności nie jest wyrejestrowaniem.
+- **Otoczenie gminy** opisujemy m.in. przez liczbę i strukturę wieku mieszkańców, powierzchnię, migracje, bezrobocie i finanse samorządu. Przeciętne wynagrodzenie brutto znamy na poziomie powiatu.
+
+Jeden wiersz [panelu GUS](../01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv) opisuje całą gminę w jednym roku. Znamy liczbę przedsiębiorców w gminie, ale nie znamy przychodów poszczególnych firm, ich klientów ani liczby utworzonych przez nie miejsc pracy. Spółki i inne formy organizacyjne pozostają poza zakresem tej wersji.
 
 ## Sześć pytań o gospodarkę gmin
 
-Wybierz temat, aby poznać hipotezy. W ostatniej kolumnie znajdziesz obliczenia, wyniki i odnośniki do notebooków. Numery odpowiadają obszarom z oryginalnego planu badań.
+W pierwszej kolumnie znajdziesz założenia badania. Ostatnia prowadzi do wyników i notebooków. Numery 04 i 08 zostawiłem dla dwóch planowanych analiz.
 
-| Temat | Pytanie do sprawdzenia | Wyniki i ćwiczenia |
+| Obszar | Pytanie badawcze | Wybrane wyniki |
 |---|---|---|
-| [01. Populacja](01_Charakterystyka_populacji/README.md) | Jak wielkość gminy wpływa na obraz kraju? | [Trzy sposoby liczenia](01_Charakterystyka_populacji/01_JDG/README.md) |
-| [02. Branże](02_Struktura_branzowa/README.md) | Dlaczego w Polsce prowadzi handel, a w większości gmin budownictwo? | [Udziały 19 grup PKD](02_Struktura_branzowa/01_JDG/README.md) |
-| [03. Dynamika](03_Dynamika_gospodarcza/README.md) | Jak to możliwe, że saldo rejestracji jest dodatnie, a liczba przedsiębiorców maleje? | [Polska, gminy i branże](03_Dynamika_gospodarcza/01_JDG/README.md) |
-| [05. Koncentracja i specjalizacja](05_Koncentracja_i_specjalizacja/README.md) | Kiedy branża z jedną osobą może najbardziej wyróżniać gminę na tle kraju? | [HHI, CR3 i LQ](05_Koncentracja_i_specjalizacja/01_JDG/README.md) |
-| [06. Otoczenie gminy](06_Zaleznosci_spoleczno_gospodarcze/README.md) | Czy ten sam związek widać dla wszystkich gmin i dla samej wsi? | [Korelacje i modele opisowe](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/README.md) |
-| [07. Segmentacja](07_Segmentacja_gospodarcza/README.md) | Czy podobieństwo branżowe oznacza podobną dynamikę? | [Trzy segmentacje i wyszukiwanie gmin](07_Segmentacja_gospodarcza/01_JDG/README.md) |
+| [01. Charakterystyka populacji](01_Charakterystyka_populacji/README.md) | Jak porównać gminy o różnej liczbie mieszkańców? | [Dwa Bolesławce zmieniają kolejność po przeliczeniu wyniku na 1000 mieszkańców.](01_Charakterystyka_populacji/01_JDG/README.md) |
+| [02. Struktura branżowa](02_Struktura_branzowa/README.md) | Czy największa branża w kraju dominuje też w większości gmin? | [W Polsce prowadziły handel i naprawy. W 1347 gminach samodzielnym liderem było budownictwo.](02_Struktura_branzowa/01_JDG/README.md) |
+| [03. Dynamika gospodarcza](03_Dynamika_gospodarcza/README.md) | Czy dodatnie saldo rejestracji oznacza wzrost liczby przedsiębiorców? | [W 1406 porównaniach kolejnych lat saldo było dodatnie, chociaż stan się zmniejszył.](03_Dynamika_gospodarcza/01_JDG/README.md) |
+| [05. Koncentracja i specjalizacja](05_Koncentracja_i_specjalizacja/README.md) | Kiedy mała branża szczególnie wyróżnia gminę na tle Polski? | [W 493 gminach za najwyższym wskaźnikiem specjalizacji stała jedna osoba.](05_Koncentracja_i_specjalizacja/01_JDG/README.md) |
+| [06. Zależności społeczno-gospodarcze](06_Zaleznosci_spoleczno_gospodarcze/README.md) | Jak wielkość gminy wpływa na interpretację związku bezrobocia z przedsiębiorczością? | [Po przeliczeniu obu liczb na odpowiednie grupy ludności korelacja zmieniła znak.](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/README.md) |
+| [07. Segmentacja gospodarcza](07_Segmentacja_gospodarcza/README.md) | Które gminy są najbardziej podobne do Karpacza? | [Według struktury branżowej najbliżej jest Zakopane, według dynamiki Radłów, a według otoczenia Wisła.](07_Segmentacja_gospodarcza/01_JDG/README.md) |
 
-**Wskazówka do interpretacji.** W 493 gminach najwyższy iloraz lokalizacji (LQ) w 2024 r. dotyczył jednej osoby. Taki wynik jest możliwy przy bardzo małym udziale branży w kraju. Zanim nazwiesz branżę filarem lokalnej gospodarki, sprawdź jej liczebność, udział i podstawę odniesienia.
+## Co łączy te analizy
 
-## Jak korzystać z notebooków
+**Wybór punktu odniesienia.** W gminie wiejskiej Bolesławiec w 2024 r. w budownictwie figurowały 493 osoby, a w górnictwie i wydobywaniu tylko dwie. Budownictwo było największą branżą. Górnictwo miało jednak najwyższy iloraz lokalizacji (LQ), ponieważ jego udział w gminie był około 2,13 razy większy niż udział tej branży w całym kraju. Przy ocenie specjalizacji warto więc pokazać obok wskaźnika także liczbę osób.
 
-Zapisane tabele i wykresy można obejrzeć bez uruchamiania kodu. W [JupyterLab](../README.md#pierwsze-uruchomienie) otwórz katalog wybranego tematu, a następnie `01_JDG/notebooks`. Dziewięć ćwiczeń opisowych działa na lokalnym panelu bdl-v1. [Modele opisowe](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks/03_Modele_opisowe.ipynb) oglądaj z zapisanymi wynikami. Wykonanie tego notebooka ponownie dopasowuje regresje i drzewo.
+**Sprawdzenie, gdzie model się myli.** W części 06 regresja szacuje liczbę przedsiębiorców na 1000 mieszkańców na podstawie cech otoczenia gminy. W części 07 zestawiamy jej błędy z segmentacją branżową. W każdej z **41 gmin** o profilu zakwaterowania i gastronomii model zaniżył wynik. Wśród nich znalazły się Rewal, Łeba i Jastarnia.
 
-Polecenie `make test-analizy` w katalogu głównym sprawdza funkcje obliczające wskaźniki. Uruchamia pytest w jednorazowym kontenerze bez bazy i bez uczenia modeli. W JupyterLab panel i moduły obliczeń są dostępne do odczytu. W katalogach notebooków 01–06 można zapisywać zmiany. Cztery notebooki segmentacji są udostępnione do odczytu. Każdy przy wykonaniu dopasowuje modele. Do sprawdzenia gotowej tabeli i przykładu Karpacza służy `make test-segmenty`.
-
-## Kogo i co liczę w pilotażu
-
-**JDG** to roboczy skrót dla osób fizycznych prowadzących działalność gospodarczą ujętych w statystykach REGON publikowanych przez GUS w Banku Danych Lokalnych. W stanie P3007 GUS wyłącza osoby prowadzące wyłącznie indywidualne gospodarstwa rolne. Liczę osoby według przeważającej działalności na koniec roku. Z wpisu do rejestru nie wywnioskuję, czy ktoś rzeczywiście pracował danego dnia. Nie utożsamiam tej liczby z aktywnymi wpisami CEIDG, wszystkimi przedsiębiorstwami ani miejscami pracy.
-
-Rejestracje i wyrejestrowania ogółem pochodzą z P2823 i P2824. Obejmują osoby fizyczne sektora prywatnego rejestrowane lub wyrejestrowywane w ciągu roku. Zawieszenie działalności nie oznacza wyrejestrowania. W P3940 i P3942 wybieram przepływy tej formy prawnej według branż. Dane zagregowane nie pozwalają śledzić losów konkretnej osoby.
-
-**Jeden wiersz to cała gmina w danym roku.** Kluczem jest para `teryt` i `rok`. Siedmiocyfrowy kod TERC zachowuję jako tekst. Rodzaje 1, 2 i 3 oznaczają gminy miejskie, wiejskie i miejsko-wiejskie. Części miejskiej i wiejskiej tej ostatniej nie doliczam drugi raz. `gmina` służy do opisu, bo nazwy mogą się powtarzać.
+To prowadzi do kolejnego pytania. Czy w gminach turystycznych liczba stałych mieszkańców wystarcza do opisania lokalnego rynku? Sezonowe zawieszenia działalności i klienci spoza gminy to możliwe tropy. Sam rozkład błędów nie rozstrzyga o ich wpływie. [Porównanie segmentów i błędów regresji](07_Segmentacja_gospodarcza/01_JDG/notebooks/04_Porownanie_segmentow_i_podobne_gminy.ipynb)
 
 ## Dane i zasady obliczeń
 
-- Wydanie [bdl-v1](../01_Dane/01_GUS_BDL/README.md) zawiera 34 690 wierszy i 86 kolumn za lata 2012–2025. Do badań, hipotez, skalowania i grupowania wybieram wyłącznie lata **2012–2024** lub krótsze okresy wskazane w planach. Rok 2025 wyłączam z opisu gospodarki.
-- Nazwy w polu „Kolumny” pochodzą z [panel.csv](../01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv). We wszystkich planach używam klucza `teryt` i `rok`. W pierwszej analizie obliczyłem trzy wskaźniki. [Funkcję do ponownego użycia](01_Charakterystyka_populacji/01_JDG/src/wskazniki_jdg.py) można wywołać niezależnie od notebooka. [Udziały 19 grup PKD](02_Struktura_branzowa/01_JDG/src/udzialy_pkd.py) liczę w ten sam sposób z przekazanej tabeli. [Cechy historyczne](03_Dynamika_gospodarcza/01_JDG/src/dynamika_jdg.py) wymagają uporządkowania lat w ramach tego samego kodu. Do [HHI, CR3 i LQ](05_Koncentracja_i_specjalizacja/01_JDG/src/koncentracja_jdg.py) używam sumy przypisanych liczebności, zachowując obok oficjalny stan. Zachowuję oryginalne wydanie bez zmian.
-- We wzorach `N` oznacza `przedsiebiorcy`, `N_poprz` to stan tej samej gminy rok wcześniej, `L` oznacza `ludnosc`, a `s` jest jedną z 19 grup PKD 2007 (A–R i STU). W rodzinach kolumn gwiazdka oznacza dowolną z tych grup. Ułamek 0,12 po pomnożeniu przez 100 daje 12%.
-- Liczę ilorazy tylko dla dodatnich mianowników i kompletnych składników. Zero w liczniku jest pomiarem. Brak pozostawiam jako brak i podaję liczbę wyłączonych obserwacji. Porównując lata, sprawdzam ciągłość kodu i możliwe zmiany obszaru.
-- Weryfikuję definicje w [słowniku](../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv), [pokrycie roczników](../01_Dane/01_GUS_BDL/processed/bdl-v1/pokrycie.csv) i [raport jakości](../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md). Odtworzenie danych opisują [lekcje GUS](../01_Dane/01_GUS_BDL/notebooks/README.md).
+[Wydanie bdl-v1](../01_Dane/01_GUS_BDL/README.md) obejmuje 34 690 wierszy i 86 kolumn za lata 2012–2025. W tej części korzystamy z **32 211 par gmina–rok za lata 2012–2024** lub z krótszych okresów wskazanych w poszczególnych badaniach. Przekrój za 2024 r. obejmuje 2477 gmin.
+
+- **Identyfikacja gminy.** Kluczem jest para `teryt` i `rok`. Siedmiocyfrowy kod TERC przechowujemy jako tekst. Dla gmin miejsko-wiejskich uwzględniamy całą gminę, aby uniknąć ponownego doliczenia miasta i obszaru wiejskiego. Przy porównywaniu lat sprawdzamy ciągłość kodu i możliwe zmiany granic.
+- **Oznaczenia.** We wzorach `N` oznacza liczbę przedsiębiorców, `N_poprz` stan w tej samej gminie rok wcześniej, `L` liczbę mieszkańców, a `s` jedną z 19 grup PKD 2007 (A–R oraz STU). W zapisie `stan_*` gwiazdka zastępuje symbol grupy.
+- **Braki i zera.** Iloraz obliczamy dla znanych składników i dodatniego mianownika. Zero w liczniku daje wynik zero. Jeśli pomiaru brakuje, pozostawiamy brak i sprawdzamy, ile obserwacji można porównać.
+- **Udziały branż.** W części 02 udział branży odnosimy do oficjalnej liczby przedsiębiorców. W części 05 do obliczenia koncentracji (HHI, CR3) i specjalizacji (LQ) używamy sumy osób przypisanych do branż. W 2024 r. w 12 gminach suma ta była o jedną osobę niższa od stanu ogółem.
+
+Definicje wskaźników zawiera [słownik GUS](../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv). Dostępność pomiarów można sprawdzić w [zestawieniu roczników](../01_Dane/01_GUS_BDL/processed/bdl-v1/pokrycie.csv) i [raporcie jakości](../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md).
 
 ## Ponowne wykorzystanie wskaźników
 
-- **Opis a prognoza.** Powyższe analizy kończą się najpóźniej w 2024 r. W [trzech zadaniach prognostycznych](../README.md#trzy-pytania-o-gminę) symulacja decyzji z 31 grudnia 2024 r. korzysta wyłącznie z danych do 2023 r. Przed obliczeniem wskaźnika trzeba sprawdzić dostępność obu składników w dniu decyzji. Późniejsze rewizje danych ograniczają wierność symulacji.
-- **Reguły zależne od danych.** Progi wyznaczane z rozkładu cech i segmentację wykorzystywaną do prognozowania należy dopasowywać w obrębie treningu danego okna. Przypisania z opisu 2024 r. nie są wejściem prognozy. Podział na powiaty w modelach opisowych bada przenoszenie zależności między obszarami. Prognozowanie kolejnych lat dla znanych gmin wymaga sprawdzenia kolejności czasu.
-- **Granice wniosków.** Wynagrodzenia opisują powiat. Korelacje między jednostkami terytorialnymi nie dowodzą związku przyczynowego ani zależności na poziomie pojedynczej firmy. [Tabela cech](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/CECHY.md) podaje wzory i dostępne roczniki.
+W [trzech problemach biznesowych](../03_Problemy_biznesowe/README.md) sprawdzamy, czy wiedza o gminach pomaga przewidzieć zmianę liczby przedsiębiorców, liczbę nowych rejestracji i ryzyko spadku. Przydają się te same [wzory i funkcje](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/CECHY.md). Ważne jest, z którego roku pochodzą dane użyte do obliczeń.
 
-Notebooki zachowują perspektywę z czasu badania. Wzmianki o odłożeniu roku 2025 opisują ówczesny plan. [Jednorazowy test](../README.md#co-pokazał-test) został już przeprowadzony i pozostaje poza tymi ćwiczeniami.
+| Cel | Jak sprawdzamy wynik |
+|---|---|
+| Opis różnic między gminami w 2024 r. | W części 06 odkładamy całe powiaty i sprawdzamy, jak model radzi sobie w pominiętych obszarach. |
+| Prognoza na kolejny rok dla znanych gmin | Zachowujemy kolejność lat. Progi i segmenty wyznaczane z danych dopasowujemy wyłącznie na zbiorze treningowym danego podziału. |
+
+Dla prognozy na 2025 r. przyjąłem datę decyzji **31 grudnia 2024 r.** i dane dostępne w symulacji do **2023 r.** Segmenty opisujące gminy w 2024 r. nie trafiły do danych wejściowych prognozy. Możliwe rewizje danych GUS i niepełna historia publikacji ograniczają dokładność odtworzenia warunków z tamtego dnia.
+
+Wzmianki w notebookach o odłożeniu 2025 r. odnoszą się do etapu badań. [Test końcowy](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md) został już przeprowadzony.
+
+## Jak korzystać z notebooków
+
+Zapisane tabele i wykresy można obejrzeć bez uruchamiania kodu. Po [uruchomieniu środowiska](../INSTALL.md) w JupyterLab wybierz temat i otwórz jego podkatalog `01_JDG/notebooks/`.
+
+- Dziewięć notebooków opisowych korzysta z lokalnego panelu. Można je uruchamiać niezależnie od ćwiczeń z pobierania danych.
+- [Modele opisowe](06_Zaleznosci_spoleczno_gospodarcze/01_JDG/notebooks/03_Modele_opisowe.ipynb) i cztery notebooki segmentacji przy wykonaniu ponownie dopasowują modele. Do przeglądu wystarczą zapisane wyniki. Notebooki segmentacji są w JupyterLab dostępne tylko do odczytu.
+- `make test-analizy` sprawdza funkcje obliczające wskaźniki. `make test-segmenty` sprawdza m.in. [gotową tabelę segmentów](07_Segmentacja_gospodarcza/01_JDG/results/segmenty_2024.csv) i przykład Karpacza. Oba polecenia wykonujemy z głównego katalogu projektu.
 
 ## Dwa pytania na kolejny etap
 
 - [04. Analiza przestrzenna](04_Analiza_przestrzenna/README.md) — czy różnice między powiatami pozostają widoczne po uwzględnieniu powierzchni i rodzaju gmin?
 - [08. Anomalie i stabilność](08_Anomalie_i_stabilnosc/README.md) — kiedy nietypowa zmiana uzasadnia sprawdzenie danych i rozmowę z samorządem?
 
-To plany badań. Dla każdej kolejnej populacji, np. spółek, trzeba na nowo ustalić definicję podmiotu, datę i lokalizację obserwacji.
+Oba tematy pozostają w planie. Przy rozszerzeniu Atlasu o spółki i inne jednostki organizacyjne trzeba będzie ustalić dla każdej grupy, co liczymy, według jakiej lokalizacji i na jaki dzień.

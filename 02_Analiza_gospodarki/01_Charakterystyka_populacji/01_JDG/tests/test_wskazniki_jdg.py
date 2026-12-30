@@ -1,4 +1,9 @@
-"""Sprawdzam wzory na małych, sztucznych przykładach."""
+"""Sprawdzamy trzy wskaźniki na małych tabelach z ręcznie dobranymi liczbami.
+
+Dzięki temu łatwo policzyć oczekiwane wyniki bez wczytywania panelu GUS.
+Oprócz samych wzorów kontrolujemy, czy funkcja zachowuje oryginalną tabelę,
+odróżnia zero od braku pomiaru i liczy każdy rok niezależnie.
+"""
 
 import sys
 from pathlib import Path
@@ -10,6 +15,8 @@ from wskazniki_jdg import dodaj_wskazniki
 
 
 def test_jednostki_i_zachowanie_wejscia():
+    # Dla 30 przedsiębiorców i 600 mieszkańców oczekujemy 50 JDG na 1000 osób.
+    # Indeks 7 pozwala zauważyć przypadkową zmianę numeracji wierszy.
     dane = pd.DataFrame(
         {"teryt": ["0201011"], "przedsiebiorcy": [30], "ludnosc": [600], "powierzchnia_ha": [200]},
         index=[7],
@@ -21,6 +28,7 @@ def test_jednostki_i_zachowanie_wejscia():
     assert wynik.loc[7, "jdg_na_1000"] == 50
     assert wynik.loc[7, "gestosc_zaludnienia"] == 300
     assert wynik.loc[7, "jdg_na_km2"] == 15
+    # Sprawdzamy osobno tabelę wejściową i oryginalne kolumny w wyniku.
     pd.testing.assert_frame_equal(dane, kopia)
     pd.testing.assert_frame_equal(wynik[dane.columns], kopia)
 
@@ -33,6 +41,9 @@ def test_zera_braki_i_ujemne_wartosci():
     })
     wynik = dodaj_wskazniki(dane)
     miary = ["jdg_na_1000", "gestosc_zaludnienia", "jdg_na_km2"]
+    # W drugim wierszu ludność wynosi zero. Nie da się wtedy obliczyć
+    # JDG na 1000 mieszkańców, ale można policzyć obie miary na km².
+    # W trzecim wierszu powierzchnia wynosi zero, więc jest odwrotnie.
     oczekiwane = pd.DataFrame({
         "jdg_na_1000": [0, None, 50, None, None, None, None],
         "gestosc_zaludnienia": [100, 0, None, 100, None, None, None],
@@ -48,6 +59,8 @@ def test_dopisanie_pozniejszego_roku_nie_zmienia_wczesniejszego():
         "ludnosc": [100, 1000],
         "powierzchnia_ha": [200, 400],
     })
+    # Gdyby wzór wykorzystywał np. średnią z obu lat, dodanie 2023 r.
+    # mogłoby zmienić wynik za 2022 r. Porównujemy pierwszy wiersz obu tabel.
     osobno = dodaj_wskazniki(dane.iloc[:1])
     razem = dodaj_wskazniki(dane)
     pd.testing.assert_frame_equal(osobno, razem.iloc[:1])

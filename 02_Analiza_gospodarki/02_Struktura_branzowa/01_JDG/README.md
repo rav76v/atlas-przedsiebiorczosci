@@ -1,51 +1,80 @@
-# JDG · Struktura branżowa w 2024 r.
+# Struktura branżowa JDG w 2024 r.
 
-[Wprowadzenie i hipotezy](../README.md) · [Zakres populacji](../../README.md) · [Słownik GUS](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv)
+[Wprowadzenie i hipotezy](../README.md) · [Zakres badanej populacji](../../README.md) · [Słownik zmiennych](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv)
 
-**Handel i naprawy mają najwięcej wpisów w Polsce, a budownictwo najczęściej prowadzi w pojedynczej gminie.** Pierwszy wynik uzyskuję, licząc osoby w kraju, drugi przez porównanie branż osobno w każdej gminie.
+**W Polsce najwięcej wpisów przypadało na handel i naprawy. W większości gmin pierwsze miejsce zajmowało budownictwo.** Skąd ta różnica?
 
-## Jak odtworzyć analizę
+W pierwszym zestawieniu sumujemy osoby. Duże miasto może wnieść do wyniku tyle samo wpisów co kilkadziesiąt mniejszych gmin. W drugim ustalamy największą branżę osobno w każdej gminie. Warszawa i Turawa mają wtedy po jednym głosie.
 
-W [środowisku projektu](../../../README.md#pierwsze-uruchomienie) otwieram kolejno dwa notebooki. W każdym wybieram **Kernel → Restart Kernel and Run All Cells**. Każdy czyta bezpośrednio [panel bdl-v1](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv). Nie muszę mieć połączenia z bazą, internetem ani wyników poprzedniego notebooka.
+| Miara | F · Budownictwo | G · Handel i naprawy |
+|---|---:|---:|
+| Liczba osób w Polsce | 633 186 | 746 111 |
+| Udział wśród wszystkich przedsiębiorców w Polsce | 16,85% | 19,86% |
+| Mediana udziału w 2477 gminach | 23,72% | 21,43% |
+| Gminy, w których branża samodzielnie zajęła pierwsze miejsce | 1347 | 986 |
+| Gminy, w których branża dzieliła pierwsze miejsce z inną | 25 | 26 |
 
-1. [Polska, 19 grup PKD, rejestracje i wyrejestrowania](notebooks/01_Struktura_branzowa_Polski.ipynb). Zaczynam od znaczenia sekcji i jednego wpisu dla gminy. Obliczam cechy, zmieniam układ tabeli i porównuję kraj z medianą gmin.
-2. [Gminy, liderzy i województwa](notebooks/02_Struktura_branzowa_gmin.ipynb). Zestawiam kwartyle, rozstrzygam sposób liczenia remisów i porównuję sześć gmin z dokładnie 401 przedsiębiorcami. W tabeli `liderzy` mogę sprawdzić wynik dla każdego kodu, np. `liderzy.loc["0201011"]`.
+W 25 gminach budownictwo i handel zajęły pierwsze miejsce wspólnie. W jednej handel zremisował z przetwórstwem przemysłowym. Razem daje to 26 gmin z remisem.
 
-| Pytanie | Wynik w 2024 r. |
-|---|---|
-| Która branża jest największa? | G – handel i naprawy, 746 111 osób (19,86%). Najwyższą medianę udziału w gminach ma F – budownictwo (23,72%). |
-| Czy branża obecna wszędzie musi lokalnie prowadzić? | C, F, G, H i M występują we wszystkich 2477 gminach. H prowadzi tylko w siedmiu. Najrzadziej występuje O (220 gmin). |
-| Kto prowadzi w gminach? | F ma 1347 samodzielnych pierwszych miejsc i 25 współdzielonych, G odpowiednio 986 i 26. W 26 gminach wynik był remisowy. |
-| Czy udział F jest większy w gminach wiejskich? | Mediana 25,59% w wiejskich wobec 15,33% w miejskich. Różnica +10,26 p.p. |
-| Czy F ma większy udział w rejestracjach niż w stanie? | W Polsce tak, 19,83% wobec 16,85%. W 1737 gminach kierunek był zgodny z krajowym, w 740 przeciwny. |
+## Dwa notebooki
 
-**Granice wniosków.** Badam osoby fizyczne według przeważającej działalności w statystykach REGON. Dane za jeden rok nie wystarczą do oceny trendu. Przepływy według sekcji są dostępne od 2019 r. Zmiana przeważającego PKD może zmienić skład branż bez nowej rejestracji. Nie rozdzielam grupy STU na podstawie domysłów. Szczegóły zawiera [raport jakości](../../../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md).
+1. [Struktura branżowa Polski](notebooks/01_Struktura_branzowa_Polski.ipynb) — od oznaczeń PKD i przykładu Bolesławca do porównania branż w kraju. Na koniec sprawdzamy, dlaczego wyższy udział w wyrejestrowaniach może iść w parze z większą liczbą rejestracji.
+2. [Struktura branżowa gmin](notebooks/02_Struktura_branzowa_gmin.ipynb) — porównanie gmin miejskich, miejsko-wiejskich i wiejskich, sześć gmin z 401 przedsiębiorcami oraz zestawienie województw. Po wykonaniu komórek wpisz w nowej komórce `liderzy.loc["0201011"]`, aby sprawdzić wynik dla miasta Bolesławiec.
 
-## Jak wykorzystam cechy w kolejnym badaniu
+Po [uruchomieniu JupyterLab](../../../INSTALL.md) w wybranym notebooku użyj **Kernel → Restart Kernel and Run All Cells**. Każdy z nich samodzielnie czyta lokalny [panel bdl-v1](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv). Do obliczeń wystarczą pliki projektu i zainstalowane biblioteki.
 
-W Pythonie uruchomionym z katalogu głównego projektu mogę policzyć udziały bez wykonywania notebooków. [Moduł](src/udzialy_pkd.py) korzysta z danych przekazanych w argumentach i zachowuje indeks. Wynik to ułamki, więc np. `0.2` oznacza 20%. Dołączam je do klucza `teryt` i `rok`.
+## Jak czytać kolumny panelu
+
+Litera oznacza sekcję PKD 2007. Początek nazwy mówi, co liczymy. Dla budownictwa wygląda to tak.
+
+| Pole | Co mierzy | Przez co dzielimy, żeby obliczyć udział |
+|---|---|---|
+| `stan_F` | Osoby z przeważającą działalnością budowlaną na koniec roku | `przedsiebiorcy` |
+| `rej_F` | Nowe rejestracje w budownictwie w ciągu roku | `rejestracje` |
+| `wyr_F` | Wyrejestrowania w budownictwie w ciągu roku | `wyrejestrowania` |
+
+W panelu stany według branż są dostępne od 2012 r., a rejestracje i wyrejestrowania według branż od 2019 r. Analiza dotyczy roku 2024. Dane pochodzą z Banku Danych Lokalnych GUS (CC BY 4.0).
+
+**Zero i brak udziału mają różne znaczenie.** Jeżeli w gminie wyrejestrowano 10 działalności i żadna nie należała do sekcji F, jej udział wynosi 0%. W Regnowie nie było żadnych wyrejestrowań. Nie da się tam obliczyć udziału żadnej branży w wyrejestrowaniach.
+
+**W 12 gminach** suma liczebności 19 grup jest o jedną osobę niższa od stanu ogółem. Do obliczeń przyjąłem wartość ogółem podaną przez GUS. Pozostawiłem różnicę widoczną w danych. Szczegóły opisuje [raport jakości](../../../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md).
+
+## Ponowne wykorzystanie udziałów
+
+[Moduł Python](src/udzialy_pkd.py) pozwala odtworzyć profil gminy również poza notebookami. Funkcja `liczebnosci_pkd` wybiera 19 kolumn i skraca ich nazwy do kodów branż. Funkcja `udzialy_pkd` dzieli te liczby przez odpowiednią wartość ogółem. Zwraca ułamki, więc `0.2` oznacza 20%.
+
+Przykład można uruchomić z katalogu głównego projektu w środowisku z biblioteką Pandas.
 
 ```python
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pandas as pd
 
-sys.path.insert(0, str(Path("02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/src").resolve()))
+modul = Path("02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/src")
+sys.path.insert(0, str(modul.resolve()))
 from udzialy_pkd import PKD, udzialy_pkd
 
 klucz = ["teryt", "rok"]
-pola = klucz + ["przedsiebiorcy"] + [f"stan_{k}" for k in PKD]
-dane = pd.read_csv("01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv",
-                   usecols=pola, dtype={"teryt": "string"}).query("rok == 2024")
+pola = klucz + ["przedsiebiorcy"] + [f"stan_{kod}" for kod in PKD]
+dane = pd.read_csv(
+    "01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv",
+    usecols=pola,
+    dtype={"teryt": "string"},
+).query("rok == 2024")
+
+# Obok 19 udziałów zachowujemy kod gminy i rok obserwacji.
 profil = pd.concat([dane[klucz], udzialy_pkd(dane)], axis=1)
-print(profil[klucz + ["udzial_stan_F", "udzial_stan_G"]].head())
+print(profil.loc[profil["teryt"] == "0201011", klucz + ["udzial_stan_F", "udzial_stan_G"]])
 ```
 
-- `liczebnosci_pkd(dane, miara)` wybiera 19 liczników w kolejności A–R i STU. `udzialy_pkd(dane, miara)` dzieli je przez właściwe ogółem. Domyślna miara `"stan"` wymaga `stan_*` i `przedsiebiorcy`. Dla `"rej"` potrzebuję `rej_*` i `rejestracje`, dla `"wyr"` potrzebuję `wyr_*` i `wyrejestrowania`.
-- Brak licznika daje brak jednego udziału. Przy zerowym lub brakującym mianowniku pozostawiam wszystkie udziały nieokreślone. W 2024 r. dotyczy to wyrejestrowań w Regnowie. W 12 gminach suma stanów jest o jedną osobę niższa od ogółem. Zachowuję różnicę, bez normalizacji do 100%.
-- Do segmentacji można przekazać 19 udziałów stanu. W przyszłych prognozach najpierw ustalę dzień decyzji i dostępny wówczas rocznik dla licznika oraz mianownika. Reguły wyuczone z danych dopasuję wyłącznie na treningu. Rok 2025 pozostaje poza analizą.
+Domyślnie funkcje korzystają ze stanu na koniec roku. Po wczytaniu odpowiednich kolumn można podać drugi argument `"rej"` lub `"wyr"`. Brak jednej liczebności pozostawia pusty tylko odpowiadający jej udział. Gdy brakuje mianownika albo wynosi on zero, wszystkie 19 udziałów pozostaje nieokreślonych.
 
-[Testy funkcji](tests/test_udzialy_pkd.py) uruchamiam z katalogu głównego projektu.
+Tak przygotowane profile wykorzystujemy w [segmentacji gmin](../../07_Segmentacja_gospodarcza/01_JDG/README.md). Przy prognozowaniu trzeba obliczyć je ponownie dla roczników dostępnych w dniu prognozy.
+
+## Testy
+
+[Testy funkcji](tests/test_udzialy_pkd.py) obejmują proste przykłady oraz kontrolę wszystkich gmin z 2024 r. Przy uruchomionej usłudze `jupyter` wykonaj z katalogu głównego projektu poniższe polecenie.
 
 ```bash
 docker compose exec -T jupyter python -m pytest -q -p no:cacheprovider 02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/tests

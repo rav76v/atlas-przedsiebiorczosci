@@ -1,20 +1,39 @@
 # 03. Dynamika gospodarcza
 
-[Mapa analizy gospodarki](../README.md) · [Analiza JDG](01_JDG/README.md) · Zakres **podstawowy**
+[Analiza gospodarki](../README.md) · [Dane, notebooki i wyniki dla JDG](01_JDG/README.md)
 
-Dynamika gospodarcza opisuje kierunek, tempo i trwałość zmian. W rejestrze odróżniam **stan** w konkretnym dniu od **przepływu** zdarzeń w okresie. Dwie gminy mogą mieć takie samo saldo, choć w jednej prawie nic się nie działo, a w drugiej liczne rejestracje równoważyły się z wykreśleniami.
+**W 2024 r. w Olszance i Sławatyczach zarejestrowano dokładnie tyle działalności, ile wyrejestrowano.** Czy to znaczy, że w obu gminach liczba przedsiębiorców pozostała bez zmian?
 
-## Pytania i hipotezy
+| Gmina i kod TERYT | Stan na koniec 2023 r. | Rejestracje w 2024 r. | Wyrejestrowania w 2024 r. | Stan na koniec 2024 r. |
+|---|---:|---:|---:|---:|
+| Olszanka (`1410032`) | 201 | 7 | 7 | 192 |
+| Sławatycze (`0601142`) | 109 | 13 | 13 | 109 |
 
-| Pytanie | Przykładowa hipoteza |
+W Sławatyczach liczba wpisów się nie zmieniła. W Olszance ubyło dziewięć.
+
+To częsta sytuacja. W latach 2013–2024 odnotowałem **587 porównań z zerowym saldem**. Tylko w 68 z nich liczba wpisów pozostała taka sama. W 337 przypadkach spadła, a w 182 wzrosła.
+
+Z perspektywy lokalnego biura rachunkowego ważna jest jeszcze inna różnica. W Sławatyczach było mniej przedsiębiorców, ale nowych rejestracji odnotowano tam prawie dwa razy więcej niż w Olszance (13 wobec 7). Przy planowaniu obsługi nowych klientów przyda się więc liczba rejestracji. Ilu przedsiębiorców zechce skorzystać z usług biura, z tych danych już się nie dowiemy.
+
+## Trzy miary zmian
+
+- **Zmiana stanu** to różnica między liczbą zarejestrowanych osób na koniec dwóch kolejnych lat. Gdy dzielimy ją przez stan sprzed roku i mnożymy przez 100, otrzymujemy tempo zmiany w procentach.
+- **Saldo rejestracji** obliczamy, odejmując wyrejestrowania od rejestracji z tego samego roku.
+- **Rotacja** pokazuje, ile zdarzeń obu rodzajów przypada na 100 osób zarejestrowanych na koniec poprzedniego roku. W Olszance było to 6,97, a w Sławatyczach 23,85. Liczymy zdarzenia, więc jedna osoba może wystąpić w rachunku więcej niż raz.
+
+## Dwie hipotezy o gminach
+
+W [analizie gmin](01_JDG/notebooks/02_Dynamika_przedsiebiorczosci_w_gminach.ipynb) sprawdziłem dwie hipotezy na danych z lat 2012–2024.
+
+| Hipoteza | Wynik |
 |---|---|
-| Czy podobnemu saldu towarzyszy podobna liczba zdarzeń? | Przy zerowym saldzie mediana liczby zdarzeń na 100 podmiotów jest wyższa w miastach niż na wsi. |
-| Czy przyrost liczby wpisów utrzymuje się przez kolejne lata? | Po roku wzrostu stan częściej rośnie ponownie, niż spada. |
+| Po roku wzrostu liczba przedsiębiorców częściej rośnie ponownie, niż spada. | Tak. Kolejny wzrost wystąpił w 84,60% przypadków, a spadek w 13,57%. W pozostałych przypadkach stan się nie zmienił. |
+| Przy zerowym saldzie mediana rotacji jest wyższa w gminach miejskich niż w wiejskich. | Wyniki wskazują odwrotną kolejność. W gminach miejskich mediana wyniosła 16,40 zdarzenia na 100 osób, a w wiejskich 17,35. |
 
-## Jak odróżniam skalę zmiany od tempa
+Pierwszy wynik warto zestawić z częstością wzrostów w całej porównywanej próbie. Bez względu na to, co wydarzyło się rok wcześniej, wzrosty stanowiły **79,74%** przypadków. Po roku wzrostu ten odsetek był wyższy o 4,86 punktu procentowego. To ważne przy ocenie, ile naprawdę wnosi znajomość poprzedniego wyniku.
 
-Różnica stanów mówi, o ile zmieniła się liczba wpisów. Podzielenie jej przez stan początkowy daje względne tempo zmiany. Przy małej bazie nawet pojedynczy wpis może dać wysoki wynik procentowy.
+## Od gminy do kraju i branż
 
-W [analizie gmin](01_JDG/notebooks/02_Dynamika_przedsiebiorczosci_w_gminach.ipynb) sprawdziłem obie hipotezy w latach 2012–2024. Pierwszej dane nie potwierdziły. Przy saldzie zero mediana rotacji wynosiła 16,40 zdarzenia na 100 osób w gminach miejskich i 17,35 w wiejskich. Drugą wspiera porównanie 84,60% ponownych wzrostów z 13,57% spadków po wzroście. W całej próbie przejść wzrosty i tak stanowiły 79,74%.
+W [części krajowej](01_JDG/notebooks/01_Dynamika_przedsiebiorczosci_w_Polsce.ipynb) porównujemy tempo wzrostu z przyrostem liczby wpisów. W [części branżowej](01_JDG/notebooks/03_Dynamika_branzowa.ipynb) wracamy do [struktury branżowej](../02_Struktura_branzowa/README.md) i sprawdzamy, kiedy budownictwo wyprzedziło handel pod względem liczby gmin, w których zajmuje pierwsze miejsce.
 
-Takie zestawienie pomoże wybrać okresy do wyjaśnienia z samorządem. Z samych stanów nie rozpoznam przeniesień ani długości życia działalności. Do badania przeżywalności potrzebna byłaby historia poszczególnych podmiotów.
+W tej wersji Atlasu badam przedsiębiorczość rejestrową osób fizycznych. Dane GUS obejmują również działalności zawieszone. Liczby zbiorcze pozwalają opisać rozwój gminy, ale do ustalenia, ile konkretnych firm przetrwało pięć lat, potrzebowalibyśmy historii poszczególnych działalności.

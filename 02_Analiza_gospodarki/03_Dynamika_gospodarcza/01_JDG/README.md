@@ -1,64 +1,100 @@
-# JDG · Dynamika gospodarcza w Polsce w latach 2012–2024
+# Dynamika JDG w Polsce w latach 2012–2024
 
-[Wprowadzenie i hipotezy](../README.md) · [Kogo liczę](../../README.md) · [Słownik BDL](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) · [Jakość danych](../../../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md)
+[Wprowadzenie i hipotezy](../README.md) · [Zakres populacji](../../README.md) · [Słownik zmiennych](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) · [Jakość danych](../../../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md)
 
-**Czy dodatnie saldo wystarczy, żeby przybyło przedsiębiorców?** W 2017 r. Poznań miał 5670 rejestracji i 5382 wyrejestrowania, czyli saldo +288. W tym samym czasie stan zmalał z 66 539 do 66 451 osób. Taki przykład pokazuje, dlaczego w projekcie osobno badam zdarzenia rejestrowe i stan na koniec roku.
+W Poznaniu w 2017 r. odnotowano 5670 rejestracji i 5382 wyrejestrowania. Bilans był dodatni, a mimo to na koniec roku w rejestrze figurowało mniej przedsiębiorców niż rok wcześniej.
 
-## Jak odtworzyć obliczenia
+| Co porównujemy | Obliczenie | Wynik |
+|---|---|---:|
+| Zdarzenia w ciągu roku | 5670 − 5382 | +288 |
+| Stan na koniec dwóch kolejnych lat | 66 451 − 66 539 | −88 |
+| Zmiana stanu pomniejszona o saldo | −88 − 288 | −376 |
 
-Uruchamiam [środowisko projektu](../../../README.md#pierwsze-uruchomienie) i w JupyterLab wybieram **Kernel → Restart Kernel and Run All Cells**. Każdy notebook czyta [panel GUS BDL](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv) samodzielnie. Mogę zacząć od dowolnego pytania. Nie korzystam z bazy ani internetu.
+Ostatnia liczba pokazuje, jakiej części zmiany nie wyjaśniają rejestracje i wyrejestrowania. Nie wiemy, ile osób przeniosło działalność, a ile wpisów objęły korekty rejestru. Dlatego w Atlasie zmiana stanu i liczba rejestracji są przedmiotem osobnych prognoz.
 
-| Kolejność | Pytanie i zakres |
+## Trzy notebooki
+
+Po [uruchomieniu JupyterLab](../../../INSTALL.md) otwórz wybrany notebook i wybierz **Kernel → Restart Kernel and Run All Cells**. Każdy notebook samodzielnie wczytuje [panel GUS BDL](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv) z plików projektu. Do wykonania obliczeń nie potrzeba połączenia z PostgreSQL ani internetem.
+
+| Notebook | Najważniejszy wynik |
 |---|---|
-| [01. Polska](notebooks/01_Dynamika_przedsiebiorczosci_w_Polsce.ipynb) | Jak odróżniam stan i przepływy? Sprawdzam 32 211 par gmina–rok, [zmiany kodów](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/zmiany_kodow.csv), trzy miary panelu oraz różnicę między zmianą krajową a sumą zmian wspólnych kodów. |
-| [02. Gminy](notebooks/02_Dynamika_przedsiebiorczosci_w_gminach.ipynb) | Gdzie wzrost się powtarza? Sprawdzam rozkład zmian, obie hipotezy, serie, rozbieżności salda i stanu oraz rotację przy zerowym saldzie. |
-| [03. Branże](notebooks/03_Dynamika_branzowa.ipynb) | Jak zmienił się udział 19 grup i kto prowadzi w gminach? Korzystam z [funkcji PKD](../../02_Struktura_branzowa/01_JDG/src/udzialy_pkd.py). Przepływy według grup mam od 2019 r. |
+| [01. Polska](notebooks/01_Dynamika_przedsiebiorczosci_w_Polsce.ipynb) | Od końca 2012 do końca 2024 r. liczba wpisów wzrosła o 840 380, czyli o 28,81%. Najszybszy wzrost procentowy przypadł na 2018 r., największy przyrost liczbowy na 2021 r. |
+| [02. Gminy](notebooks/02_Dynamika_przedsiebiorczosci_w_gminach.ipynb) | W 1406 porównaniach dodatniemu saldu towarzyszył spadek liczby wpisów. W 420 przypadkach saldo było ujemne, a liczba wpisów wzrosła. |
+| [03. Branże](notebooks/03_Dynamika_branzowa.ipynb) | W każdym roku w Polsce najwięcej osób figurowało w handlu i naprawach. Od 2022 r. budownictwo częściej niż handel zajmowało samodzielne pierwsze miejsce w gminach. |
 
-## Jak czytam wyniki
+## Dlaczego w kolejnych tabelach zmienia się liczba obserwacji
 
-- **Polska.** W stanie przybyło 840 380 osób (+28,81%). Największe tempo wzrostu przypadło na 2018 r., największy przyrost liczbowy na 2021 r. Porównuję wszystkie gminy z danego roku, nawet gdy zmienił się ich kod.
-- **Zmiana roczna.** Mam 29 622 pary sąsiednich lat z tym samym TERYT. W 1406 przypadkach saldo było dodatnie przy spadku stanu, w 420 ujemne przy wzroście. Znaki są zgodne w 90,18% par, ale identyczne liczby występują tylko 2210 razy.
-- **Trwałość.** Dwie kolejne zmiany wymagają trzech stanów. Mam 27 068 takich przejść. Dla porównania najdłuższych serii wybieram 2367 kodów obecnych przez 13 lat. Spośród nich 370 rosło w każdej z 12 par. Najdłuższe serie spadków trwały 7 lat.
-- **Branże.** W Polsce w każdym roku prowadził handel i naprawy. Od 2022 r. budownictwo zajmuje samodzielne pierwsze miejsce w większej liczbie gmin. W 1007 z 2326 pełnych historii z jednoznacznym liderem na obu końcach okresu prowadziła początkowo G, a na końcu F.
+| Co chcemy ustalić | Jakich danych potrzebujemy | Liczba obserwacji |
+|---|---|---:|
+| Stan na koniec roku | Jeden wiersz dla gminy i roku | 32 211 wierszy |
+| Zmiana roczna | Dwa kolejne lata pod tym samym kodem TERYT | 29 622 pary lat |
+| Co nastąpiło po wzroście lub spadku | Trzy kolejne lata, czyli dwie następujące po sobie zmiany | 27 068 przejść |
+| Najdłuższe serie wzrostów i spadków | Wszystkie 13 roczników dla danego kodu | 2367 kodów |
+| Zmiana największej branży między 2012 a 2024 r. | Pełna historia i brak remisu w obu latach krańcowych | 2326 kodów |
 
-Stały kod nie gwarantuje stałych granic. Zmiana powierzchni może być również korektą pomiaru. Przeniesienie wpisu, korekta rejestru albo zmiana przeważającego PKD to możliwe wyjaśnienia rozbieżności. Z samych agregatów nie ustalę, ile osób dotyczą.
+Wynik dla Polski obejmuje wszystkie gminy z danego roku. W porównaniach lokalnych [zmiana kodu TERYT](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/zmiany_kodow.csv) rozpoczyna nową historię. Stały kod również nie daje pewności, że granice gminy pozostały takie same.
 
-## Jak obliczyć cechy historyczne
+Stany według 19 grup PKD są dostępne od 2012 r. Rejestracje i wyrejestrowania według branż znamy od 2019 r. W trzecim notebooku korzystamy z [funkcji użytych wcześniej do analizy branż](../../02_Struktura_branzowa/01_JDG/src/udzialy_pkd.py).
 
-Z katalogu głównego projektu mogę użyć [modułu Python](src/dynamika_jdg.py) bez notebooków. Funkcja sortuje lata w obrębie kodu, zwraca dziesięć kolumn i przywraca kolejność oraz indeks wejścia. Klucz zachowuję przy wyniku.
+## Dziesięć cech opisujących historię gminy
+
+[Funkcja `cechy_historyczne`](src/dynamika_jdg.py) porządkuje obserwacje według kodu i roku, wykonuje obliczenia, a na końcu przywraca oryginalną kolejność i indeks. Dzięki temu możemy dołączyć wyniki do właściwych wierszy panelu.
+
+Przez **B** oznaczam stan na koniec poprzedniego roku, przez **N** stan na koniec badanego roku, a przez **R** i **W** liczbę rejestracji i wyrejestrowań w badanym roku.
+
+| Cecha | Sposób obliczenia |
+|---|---|
+| `tempo_pct` | 100 × (N − B) / B. Zmiana liczby przedsiębiorców w procentach. |
+| `rejestracje_na_100`, `wyrejestrowania_na_100` | 100 × R / B oraz 100 × W / B. Każdy rodzaj zdarzeń liczymy oddzielnie. |
+| `zdarzenia_na_100`, `saldo_na_100` | 100 × (R + W) / B oraz 100 × (R − W) / B. Suma mierzy rotację, różnica pokazuje przewagę rejestracji lub wyrejestrowań. |
+| `srednia_rejestracji_3l` | Średnia liczba rejestracji z badanego roku i dwóch poprzednich lat. |
+| `srednia_tempa_3l`, `zmiennosc_tempa_3l` | Średnia i odchylenie standardowe trzech kolejnych rocznych temp zmian. Zmienność podajemy w punktach procentowych. Dla całego okna stosujemy dzielnik 3. |
+| `seria_wzrostow`, `seria_spadkow` | Długość bieżącej serii wzrostów lub spadków. Brak zmiany zeruje oba liczniki. |
+
+**Trzy lata rejestracji wystarczą do obliczenia ich średniej. Do obliczenia trzech rocznych temp potrzeba czterech stanów.** Przykładowo dla lat 2022–2024 musimy znać też stan z końca 2021 r. Bez niego nie obliczymy tempa za rok 2022.
+
+Gdy brakuje poprzedniego roku lub zmienia się kod, historia zaczyna się od nowa. Przy zerowym stanie początkowym można określić kierunek zmiany, ale nie jej tempo procentowe. Średnie i zmienność wymagają pełnego zestawu wartości.
+
+### Przykład dla miasta Bolesławiec
+
+Poniższy kod można wykonać z katalogu głównego projektu w środowisku z biblioteką Pandas.
 
 ```python
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import pandas as pd
 
-sys.path.insert(0, str(Path("02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/src").resolve()))
+modul = Path("02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/src")
+sys.path.insert(0, str(modul.resolve()))
 from dynamika_jdg import cechy_historyczne
 
 klucz = ["teryt", "rok"]
 pola = klucz + ["przedsiebiorcy", "rejestracje", "wyrejestrowania"]
-d = pd.read_csv("01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv",
-                usecols=pola, dtype={"teryt": "string"}).query("2012 <= rok <= 2024")
-historia = pd.concat([d[klucz], cechy_historyczne(d)], axis=1)
-print(historia.loc[historia["teryt"] == "0201011"].tail(3))
+dane = pd.read_csv(
+    "01_Dane/01_GUS_BDL/processed/bdl-v1/panel.csv",
+    usecols=pola,
+    dtype={"teryt": "string"},
+).query("2012 <= rok <= 2024")
+
+# Najpierw liczymy cechy na całej dostępnej historii gminy.
+miasto = dane.loc[dane["teryt"] == "0201011"].sort_values("rok")
+historia = pd.concat([miasto[klucz], cechy_historyczne(miasto)], axis=1)
+
+# Dopiero teraz ograniczamy podgląd do trzech ostatnich lat.
+widok = ["rok", "tempo_pct", "srednia_tempa_3l", "seria_wzrostow"]
+print(historia[widok].tail(3).round(2).to_string(index=False))
 ```
 
-Dla roku pomiaru `t` oznaczam przez B stan dokładnie rok wcześniej pod tym samym kodem, przez N stan bieżący, a przez R i W rejestracje i wyrejestrowania w roku t.
+## Wykorzystanie w prognozach
 
-| Cecha | Rachunek i zastosowanie |
-|---|---|
-| `tempo_pct` | 100 × (N − B) / B. Jak duża jest zmiana względem punktu wyjścia? |
-| `rejestracje_na_100`, `wyrejestrowania_na_100` | 100 × R / B i 100 × W / B. Porównuję intensywność obu przepływów między gminami. |
-| `zdarzenia_na_100`, `saldo_na_100` | 100 × (R + W) / B i 100 × (R − W) / B. Pierwsza miara opisuje rotację, druga przewagę jednego strumienia. |
-| `srednia_rejestracji_3l` | Średnia R z lat t−2, t−1 i t. W P002 mogę ją porównać z ostatnim dostępnym rokiem. |
-| `srednia_tempa_3l`, `zmiennosc_tempa_3l` | Średnia trzech rocznych temp oraz ich odchylenie standardowe w p.p. (dzielnik 3). Potrzebuję czterech kolejnych stanów. |
-| `seria_wzrostow`, `seria_spadkow` | Ile zmian tego znaku wystąpiło kolejno do t? Zmiana równa zero zeruje oba liczniki. W P001 i P003 rozważę trwałość i zmienność kierunku. |
+W [problemach biznesowych](../../../03_Problemy_biznesowe/README.md) rozróżniamy trzy cele. P001 dotyczy zmiany stanu, P002 liczby nowych rejestracji, a P003 ryzyka spadku stanu. Wyższa liczba rejestracji nie przesądza o kierunku zmiany.
 
-Przy niedodatniej bazie zostawiam ilorazy puste. Nowy kod i luka przerywają historię. Bez porównania nie znam długości serii. Średnie i zmienność liczę tylko przy komplecie składników.
+Funkcja korzysta z danych do roku pomiaru włącznie. Nie sprawdza, kiedy GUS opublikował dany rocznik ani czy później go poprawił. Dlatego przed obliczeniem cech trzeba ustalić zakres informacji dostępnych w dniu prognozy. Wybór gmin z pełną historią do 2024 r. służy wyłącznie porównaniu historycznemu. Przy prognozowaniu wcześniejszych lat nie znamy przyszłych zmian kodów.
 
-**Przed prognozą** ustalę dokładny dzień decyzji, potwierdzę daty publikacji i wersje używanych pomiarów. Dopiero wtedy dołączę ostatni dostępny wiersz cech. Funkcja nie sprawdza terminów publikacji. Nie wolno użyć wartości roku prognozowanego ani wybrać gmin na podstawie przyszłej ciągłości. Rok 2025 wyłączam z tej analizy. [Zasady korzystania z historii](../../README.md#ponowne-wykorzystanie-wskaźników) uwzględniają opóźnienia i rewizje.
+## Testy
 
-[Testy modułu](tests/test_dynamika_jdg.py) uruchamiam z katalogu projektu.
+[Testy modułu](tests/test_dynamika_jdg.py) sprawdzają m.in. przerwy w historii, zerową bazę, długości serii i wpływ dołączenia kolejnego roku na wcześniejsze wyniki. Przy uruchomionej usłudze `jupyter` wykonaj z katalogu głównego projektu poniższe polecenie.
 
 ```bash
 docker compose exec -T jupyter python -m pytest -q -p no:cacheprovider 02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/tests
