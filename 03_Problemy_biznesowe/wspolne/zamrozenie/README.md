@@ -1,6 +1,12 @@
 # Co model wiedział w dniu prognozy?
 
-W symulacji z 31 grudnia 2024 r. dostępne były roczniki do 2023 włącznie. Pięć modeli trenowało na tych samych 24 640 parach gmina–rok. Każda metoda otrzymała tę samą listę 2477 gmin. Kolejność w rankingu ustalono przed poznaniem wyników. Otwórz [lekcję o zamrożeniu](../notebooks/01_Od_walidacji_do_zamrozenia.ipynb) i porównaj [protokół](../../../docs/PROTOKOL_TESTU_KONCOWEGO_2025.md) z [późniejszym rozliczeniem](../ocena_2025/README.md).
+[Od walidacji do zamrożenia](../notebooks/01_Od_walidacji_do_zamrozenia.ipynb) · [Protokół](../../../docs/PROTOKOL_TESTU_KONCOWEGO_2025.md) · [Ocena prognoz](../ocena_2025/README.md)
+
+**Zamrożenie oznacza zapis decyzji przed poznaniem wyniku.** W symulacji na 31 grudnia 2024 r. przyjąłem dostępność roczników do 2023 włącznie. Każdy z pięciu modeli wytrenowałem na tych samych 24 640 parach gmina–rok. Następnie zapisałem prognozy dla 2477 gmin, prognozy prostych reguł, próg alarmowy i kolejność gmin w rankingu.
+
+Gdyby po poznaniu wyników za 2025 r. zmienić cechy, obniżyć próg lub zastąpić głównego kandydata innym modelem, ten sam rok służyłby już do wyboru rozwiązania. Do niezależnej oceny zmienionej wersji potrzebny byłby kolejny okres.
+
+## Zawartość wydania 2025-v1
 
 | Plik | Jak czytać dane |
 |---|---|
@@ -12,7 +18,13 @@ W symulacji z 31 grudnia 2024 r. dostępne były roczniki do 2023 włącznie. Pi
 | [ranking.csv](2025-v1/P003/ranking.csv) | Ten sam komplet P003 w porządku od miejsca 1 do 2477. TOP 10% to 247 miejsc. Miejsca bez pomiaru pozostają w rankingu. |
 | [manifest.json](2025-v1/manifest.json) | Skróty SHA-256 źródeł, wejścia, plików i pięciu lokalnych modeli. W podkatalogach modeli `metadata.json` opisuje kolejność i typy wejść, przekształcenia, parametry i koszt. |
 
-W każdym problemie X jest w `X_B.csv`, dodatkowo w P002 w `X_C.csv`. Oba modele B w P002 mają wspólne X. Pierwszą kolumną jest klucz techniczny. Pipeline otrzymuje tylko kolumny z pola `kolumny` w metadanych. Puste komórki oznaczają braki przed imputacją. Liczby w CSV zachowują precyzję do ponownego wczytania. Zapis przez arkusz kalkulacyjny może zmienić precyzję lub usunąć początkowe zera w TERYT.
+## Od kolumn wejściowych do cech modelu
+
+Dla każdego zadania wejścia zapisano w `X_B.csv`. Obydwa modele B w P002 korzystają z tych samych kolumn. Wariant C ma osobny plik `X_C.csv`. Pierwszą kolumną jest klucz techniczny. Do przetwarzania trafiają tylko pola wymienione w `kolumny` w metadanych. Puste komórki oznaczają braki przed imputacją.
+
+**Skąd 35 wejść i 22 cechy w P002 C?** Wśród 19 cech wariantu B są już udziały trzech grup PKD. W [wariancie C](2025-v1/P002/C_las/metadata.json) dochodzi 16 pozostałych udziałów. W sumie `Pipeline` przyjmuje więc 35 kolumn. K-Means na podstawie wszystkich 19 udziałów wyznacza trzy odległości od centrów skupień. Las losowy dostaje 19 cech wariantu B i trzy odległości, razem 22 cechy.
+
+Pliki CSV najlepiej otwierać w trybie odczytu. Ponowny zapis w arkuszu kalkulacyjnym może zmienić precyzję liczb lub usunąć początkowe zera w TERYT.
 
 ## Jak sprawdzić prognozy
 
