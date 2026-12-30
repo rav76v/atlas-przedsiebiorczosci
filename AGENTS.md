@@ -22,26 +22,16 @@ Atlas służy do porównywania lokalnych gospodarek i oceny przydatności progno
 
 Każde zagadnienie ma własny katalog z notebookami, kodem i wynikami. Wspólne obliczenia umieszczaj w modułach Pythona. Kolejne źródła, np. KRS, dodawaj osobno w `01_Dane`, zachowując możliwość odtworzenia pilotażu z samych danych GUS.
 
-Środowisko analityczne i demo mają osobne projekty Docker Compose. Demo działa bez JupyterLab. Interfejs wysyła żądanie do API, które stosuje wcześniej dopasowany pipeline. Kod obliczania cech pozostaje wspólny dla analizy i predykcji. Dane wejściowe prognozy i późniejszy pomiar udostępniaj rozdzielnie.
+## Środowisko i praca z kodem
 
-## Praca lokalna
+- Pracuj w katalogu głównym. Środowisko wymaga Pythona 3.11+, GNU Make i Dockera z Compose v2. Dostępne polecenia pokazuje `make help`.
+- JupyterLab i PostgreSQL działają w oddzielnych kontenerach. Demo ma własny projekt Compose. Zachowaj wolumeny bazy. Nie wystawiaj bazy, JupyterLab ani API w publicznej sieci.
+- Przed wczytaniem pakietu modeli potwierdź jego pochodzenie i sumę SHA-256. Korzystaj ze wspólnego kodu przygotowania cech. Oddziel wejście prognozy od późniejszego pomiaru.
+- Pisz po polsku. Po zmianie kodu wykonaj odpowiednie testy. Przy redakcji dokumentacji sprawdź odnośniki i zachowaj wyniki notebooków.
+- Do kontroli wydania użyj `make sprawdz-wyniki`. Nie powtarzaj treningu końcowego ani oceny 2025. W razie rozbieżności ustal jej przyczynę. Zachowaj wzorcowe sumy i pliki objęte kontrolą, w tym komentarze w chronionym kodzie.
+- Przed pracą sprawdź `git status --short --branch`. Zachowaj lokalne zmiany użytkownika. Dodawaj wybrane pliki lub fragmenty. Sprawdź zawartość indeksu i wykonaj `git diff --cached --check`.
+- Nie umieszczaj w Git ani w obrazach Dockera plików `.env`, sekretów, prywatnych materiałów, kopii baz i binarnych modeli. Sprawdź też wyniki notebooków, ilustracje i metadane.
 
-Pracuj w katalogu głównym. Zobacz [README](README.md) i [instrukcję środowiska](00_Infrastruktura/README.md). Używaj GNU Make, Pythona 3.11+ i Docker Compose v2.
+## Materiały kursowe i dodatkowe wskazówki
 
-- `make help` pokazuje dostępne polecenia. `make quick` sprawdza dane rozwojowe, próbny import SQL, walidację, zamrożenie i zapisane wyniki bez treningu.
-- `make sprawdz-zamrozenie` weryfikuje zapis prognoz i kodu. `make sprawdz-wyniki` dodatkowo kontroluje sumy i spójność zapisanego rozliczenia.
-- [Atlas JDG](05_Aplikacja/README.md) korzysta z zaufanych lokalnych pakietów modeli zgodnych z manifestem. Używaj `make demo`, `make demo-status`, `make demo-test` i `make demo-stop`. Utrzymuj osobny projekt Compose `atlas-demo`. Publikuj tylko port lokalny widoku, domyślnie 8502.
-- Środowisko analityczne zatrzymuj przez `make stop`. Nie usuwaj wolumenów. Przed startem sprawdź nazwy projektów Compose i dostępność portów.
-
-## Kod, dane i testy
-
-- Zachowuj dotychczasowe nazewnictwo w modułach Python, oryginalne nazwy kolumn i identyfikatory źródeł. TERYT przechowuj jako tekst. Ścieżki wyznaczaj względem projektu. Zmiany w logice sprawdzaj testami pytest dla danego obszaru.
-- W notebookach przedstaw pytanie, zakres danych, wynik i ograniczenia. Po zmianie kodu sprawdź zależne komórki w czystym środowisku, o ile nie uruchamiają zamkniętego eksperymentu. Nie przeliczaj poprawnych wyników na potrzeby formatowania.
-- Zachowaj dokładną treść plików wydania `bdl-v1`, protokołu, źródeł objętych manifestem, prognoz `2025-v1` i wyników testu. Nie dopasowuj ponownie zamrożonych modeli, nie otwieraj testu ani nie zmieniaj kryteriów. Do odtworzenia samej walidacji służy `make all` w oddzielnym katalogu roboczym. Jeśli suma kontrolna się różni, przerwij przetwarzanie i ustal przyczynę. Zachowaj pierwotny wzorzec.
-- Nie zapisuj sekretów, binarnych modeli, prywatnych notatek, materiałów szkoleniowych ani zrzutów baz w Git lub obrazach. Sprawdź również wyniki i metadane notebooków, ilustracje i adresy URL. Nie wczytuj niezaufanych plików pickle.
-
-## Git i dokumentacja
-
-Rozpocznij od `git status --short --branch`. Zachowaj cudze zmiany. Pracuj na gałęzi tematycznej i dodawaj jawnie wybrane ścieżki. Przed commitem wykonaj `git diff --cached --check` i przejrzyj zawartość indeksu. Przed wysłaniem sprawdź cały zakres commitów, odbiorcę i widoczność repozytorium. Zachowaj rzeczywiste daty i autorstwo. Nie przepisuj historii.
-
-Pisz po polsku. W tym samym zakresie aktualizuj instrukcje, odnośniki i opis ograniczeń. W PR opisz pochodzenie zmian, wykonane kontrole oraz czego nie sprawdzono. Rozdzielaj wyniki historyczne od wyników testów technicznych wydania.
+Katalog `_KURS_DS/` jest prywatny i opcjonalny. Projekt musi działać również bez niego. Trzymaj się metod i nazewnictwa z kursu. Jeśli proponujesz inną metodę, krótko uzasadnij jej wybór.

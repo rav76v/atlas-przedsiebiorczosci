@@ -15,6 +15,7 @@ AGENTS.override.md
 # Robocze wersje dokumentacji i rozpakowane zestawy do redakcji
 /README_v[0-9]*.md
 /AGENTS_v[0-9]*.md
+/Atlas_podglad.html
 /Atlas_podglad_v[0-9]*.html
 /Atlas_[0-9][0-9]_*/
 
