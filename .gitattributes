@@ -8,3 +8,6 @@
 01_Dane/01_GUS_BDL/raw/** -text
 01_Dane/01_GUS_BDL/processed/** -text
 02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/referencje/*.json -text
+
+# Zachowujemy PDF bajt po bajcie, także gdy jego strumienie zawierają wyłącznie znaki ASCII.
+*.pdf binary
