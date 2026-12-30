@@ -2,6 +2,8 @@
 
 Do czytania [wyników](docs/WYNIKI_TESTU_KONCOWEGO_2025.md), [notebooków](03_Problemy_biznesowe/wspolne/ocena_2025/README.md) i [obejrzenia ekranów](04_Prezentacja_projektu/README.md) wystarczy przeglądarka. Wybierz niżej ścieżkę odpowiednią do celu.
 
+Na komputerze z Windows 11 skorzystaj z [instrukcji dla Ubuntu w WSL 2](INSTALL_WINDOWS.md) lub [pobierz wersję PDF](Atlas_Instrukcja_Windows.pdf).
+
 ## Przygotowanie
 
 Przykłady dotyczą Linuksa z Bash, Git, GNU Make, GNU coreutils, Pythonem 3.11+ i Docker Engine z Compose v2. Pierwsze budowanie obrazów wymaga dostępu do rejestru i pakietów Pythona. Archiwa GUS są w repozytorium. Do prywatnego repozytorium potrzebujesz dostępu od autora. Dla wersji z otwartego PR pobierz gałąź wydania.
