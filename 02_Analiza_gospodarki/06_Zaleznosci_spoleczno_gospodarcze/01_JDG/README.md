@@ -1,28 +1,32 @@
-# JDG · Zależności społeczno-gospodarcze
+# JDG i otoczenie społeczno-gospodarcze gmin
 
-[Wprowadzenie](../README.md) · [Populacja i wspólne reguły](../../README.md) · [Słownik BDL](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) · [Tabela cech](CECHY.md)
+[Wprowadzenie](../README.md) · [Zakres analizy gospodarki](../../README.md) · [Słownik GUS](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv) · [Katalog cech](CECHY.md)
 
-**Zakres podstawowy, wykonany.** Badam osoby fizyczne prowadzące działalność gospodarczą według REGON. J to liczba przedsiębiorców na 1000 mieszkańców. Każda gmina ma w przekroju taką samą wagę. W części o wynagrodzeniach porównuję powiaty.
+W 2024 r. w Bolesławcu, w gminie miejskiej o kodzie `0201011`, mieszkało 36 795 osób. W rejestrze REGON było 3492 przedsiębiorców z badanej grupy. Po przeliczeniu otrzymujemy **94,90 JDG na 1000 mieszkańców**. W notebookach ten wskaźnik oznaczam literą **J**.
 
-## Jak odtworzyć analizę
+Liczę osoby fizyczne prowadzące działalność gospodarczą w ujęciu GUS, łącznie z działalnościami zawieszonymi. Wskaźnik opisuje przedsiębiorczość rejestrową. Nie określa odsetka mieszkańców, którzy faktycznie prowadzili firmę w dniu pomiaru.
 
-Po [uruchomieniu JupyterLab](../../../README.md#pierwsze-uruchomienie) otwieram pliki z katalogu `notebooks/`. W częściach 01 i 02 mogę wybrać **Kernel → Restart Kernel and Run All Cells**. Obie czytają panel bdl-v1 i ładują funkcje. W części 03 oglądam zapisane wyniki. Ponowne uruchomienie dopasowałoby modele opisowe. Mogę zacząć od dowolnej, ale do nauki polecam kolejność z tabeli.
+## Kolejność pracy
 
-| Notebook | Pytanie i zakres |
+| Notebook | Co w nim robimy |
 |---|---|
-| [01. Uwarunkowania przedsiębiorczości](notebooks/01_Uwarunkowania_przedsiebiorczosci.ipynb) | Jak zmienia się wynik po przeliczeniu liczebności? Wskaźniki społeczne i budżetowe, Pearson i Spearman, 2477 gmin, 380 powiatów w 2024 r. i osobne przekroje historyczne. |
-| [02. Dynamika i struktura](notebooks/02_Uwarunkowania_dynamiki_i_struktury.ipynb) | Czy wysokie J oznacza szybszy wzrost? 2443 zmiany roczne, HHI, CR3, LQ i powrót do 2418 ciągłych historii z obszaru 05. |
-| [03. Modele opisowe](notebooks/03_Modele_opisowe.ipynb) | Czy współczynnik wieku może zmienić znak? Regresje, reszty, średnia jako punkt odniesienia i płytkie drzewo. W pięciu podziałach odkładam całe powiaty. |
+| [01. Uwarunkowania przedsiębiorczości](notebooks/01_Uwarunkowania_przedsiebiorczosci.ipynb) | Liczymy wskaźniki dla Bolesławca i wszystkich 2477 gmin. Porównujemy korelacje Pearsona i Spearmana. Dla płac przechodzimy na poziom 380 powiatów i miast na prawach powiatu. |
+| [02. Uwarunkowania dynamiki i struktury](notebooks/02_Uwarunkowania_dynamiki_i_struktury.ipynb) | Zestawiamy sytuację gminy w 2023 r. ze zmianą w 2024 r. Wracamy też do koncentracji branżowej, specjalizacji i stabilności wzrostu. |
+| [03. Modele opisowe](notebooks/03_Modele_opisowe.ipynb) | Budujemy trzy regresje liniowe i płytkie drzewo regresyjne. Porównujemy je z prostą regułą przypisującą każdej gminie średnią z próby treningowej. |
 
-## Trzy wnioski do dyskusji
+Każdy notebook samodzielnie wczytuje dane. Po [uruchomieniu JupyterLab](../../../INSTALL.md) w notebookach 01 i 02 można wybrać **Kernel → Restart Kernel and Run All Cells**. W 03 wystarczy przejrzeć zapisane wyniki. Ponowne wykonanie komórek dopasuje modele opisowe od początku.
 
-1. **Poziom.** Korelacja rang J z udziałem ludności w wieku produkcyjnym wyniosła −0,017 dla ogółu i +0,226 na wsi. Dla dochodów własnych na osobę związek jest dodatni we wszystkich trzech rodzajach gmin.
-2. **Zmiana.** Saldo migracji na 1000 w 2023 r. wiąże się silniej z tempem zmiany N w 2024 r. (ρ = 0,355) niż z rejestracjami na 100 przedsiębiorców (0,051). Po uwzględnieniu rodzaju, wielkości i otoczenia nie widzę wyraźnego wspólnego kierunku związku koncentracji ze zmiennością.
-3. **Opis.** W walidacji dla pominiętych powiatów średni MAE pełnej regresji wynosi 12,99 wobec 18,51 dla średniej treningowej i 13,92 dla drzewa. Jednostką jest przedsiębiorca na 1000 mieszkańców. To przekrój jednego roku. Wynik nie określa zdolności prognozowania.
+## Trzy wyniki warte uwagi
 
-## Jak używam funkcji poza notebookiem
+**Poziom i tempo wzrostu.** Gmina z dużą liczbą przedsiębiorców na 1000 mieszkańców może rozwijać się powoli. Korelacja rang między poziomem J w 2023 r. a tempem wzrostu liczby JDG w 2024 r. wyniosła zaledwie +0,056. Porównanie objęło 2443 gminy z danymi za oba lata.
 
-W katalogu głównym projektu mogę wykonać poniższy kod w Pythonie z Pandas. Własne [funkcje](src/wskazniki_spoleczne.py) zachowują braki i sygnalizują niespójne kopie płacy. Do agregacji przekazuję wszystkie gminy danego roku przed jakimkolwiek filtrowaniem grup.
+**Migracje i rejestracje.** Saldo migracji na 1000 mieszkańców w 2023 r. silniej wiązało się z późniejszym tempem zmiany liczby JDG (ρ = +0,355) niż z liczbą nowych rejestracji na 100 dotychczasowych przedsiębiorców (ρ = +0,051). Na zmianę stanu wpływają także wyrejestrowania i zmiany w ewidencji.
+
+**Błąd oszacowania.** W pięciokrotnej walidacji każda gmina trafiła raz do oceny razem z całym swoim powiatem. Średni błąd bezwzględny (MAE) wyniósł 18,51 dla reguły średniej, 13,92 dla drzewa i **12,99 dla pełnej regresji liniowej**. Wszystkie wartości podaję w JDG na 1000 mieszkańców. Ocena dotyczy innych gmin w 2024 r. Prognozowanie kolejnych lat omawiam w [problemach biznesowych](../../../03_Problemy_biznesowe/README.md).
+
+## Obliczenia poza notebookiem
+
+Poniższy przykład można wykonać w Pythonie z Pandas z katalogu głównego projektu. Funkcja `wskazniki_spoleczne` zwraca jedynie nowe kolumny. Metoda `join` dołącza je po indeksie do właściwych wierszy. Do `agreguj_powiaty` przekazujemy komplet gmin z danego roku, żeby nie policzyć wyniku powiatu tylko z części jego mieszkańców.
 
 ```python
 import sys
@@ -41,4 +45,4 @@ assert len(gminy) == 2477 and len(powiaty) == 380
 print(gminy[["gmina", "wiek_prod_pct", "wlasne_pct"]].head())
 ```
 
-[Przykłady testowe](tests/test_wskazniki_spoleczne.py) obejmują m.in. małe gminy, brak mianownika, migracje w 2015 r. i pracujących od 2022 r. Nie zapisuję kopii panelu ani modeli. Przed prognozą potrzebuję dat publikacji i walidacji w czasie. Rok 2025 pozostaje poza zakresem tej analizy.
+[Moduł obliczeniowy](src/wskazniki_spoleczne.py) zawiera też funkcję `porownaj_grupy`. Liczy ona korelacje dla jednego roku, na wspólnym zbiorze obserwacji. [Testy](tests/test_wskazniki_spoleczne.py) pokazują m.in., jak odróżnić zerowe saldo migracji od braku pomiaru i jak wykryć sprzeczne wartości płacy w tym samym powiecie.

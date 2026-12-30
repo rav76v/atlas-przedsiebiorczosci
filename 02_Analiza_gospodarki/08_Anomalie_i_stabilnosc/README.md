@@ -1,24 +1,28 @@
 # 08. Anomalie i stabilność
 
-[Mapa analizy gospodarki](../README.md) · [Plan dla JDG](01_JDG/README.md) · **Koncepcja poza analizami wersji 1.0**
+[Analiza gospodarki](../README.md) · [Plan analizy JDG](01_JDG/README.md)
 
-Anomalia to obserwacja nietypowa względem wybranego odniesienia. Stabilność opisuje, jak bardzo zmienia się zjawisko w kolejnych okresach. Jednorazowy skok i stale wysoki poziom wymagają różnych wyjaśnień. Chcę oddzielić sygnały warte zbadania od skutków zmian sposobu pomiaru.
+**Plan rozwoju Atlasu.** W wersji 1.0 mierzymy już wahania tempa wzrostu i sprawdzamy stabilność segmentacji. Tutaj proponuję osobne badanie nietypowych zmian w poszczególnych gminach. Ten rozdział przedstawia koncepcję i przykłady, bez wyników nowego eksperymentu.
 
-## Pytania i hipotezy do sprawdzenia
+Załóżmy, że w dwóch gminach ubyło po 10 przedsiębiorców. W pierwszej było ich wcześniej 50, a w drugiej 2000. Oznacza to spadek o 20% w pierwszej i zaledwie 0,5% w drugiej. Żeby ocenić, czy któryś z tych wyników jest wyjątkowy, warto sprawdzić historię gminy i porównać ją z podobnymi gminami w tym samym roku.
 
-| Pytanie | Przykładowa hipoteza |
+## Trzy sytuacje, które warto rozróżnić
+
+| Co widzimy w danych | Co warto sprawdzić |
 |---|---|
-| Czy nietypowa zmiana zbiega się ze zmianą obszaru gminy? | Wśród dużych odchyleń częściej występują zmiany powierzchni niż w pozostałych obserwacjach. |
-| Czy dynamika małych populacji jest stabilna? | W mniejszych gminach rozrzut procentowych zmian między latami jest większy. |
+| Gmina od lat ma bardzo dużo JDG na 1000 mieszkańców | Czy taki poziom powtarza się w gminach o podobnej strukturze branżowej? |
+| Po kilku spokojnych latach gwałtownie zmieniła się liczba wpisów | Czy rejestracje i wyrejestrowania wyjaśniają zmianę? Czy zmieniły się granice lub sposób pomiaru? |
+| Tempo wzrostu silnie waha się z roku na rok | Czy towarzyszy temu duża rotacja, czy wystarczyło kilka wpisów w małej gminie? |
 
-## Jak szukać wyjątków
+**Anomalia zależy od punktu odniesienia.** Wysoka liczba działalności w miejscowości turystycznej może wyróżniać ją w kraju, a jednocześnie być dla niej typowa od lat. Nietypowa obserwacja jest powodem do sprawdzenia danych. Sama nie świadczy o błędzie ani kryzysie gospodarczym.
 
-Najpierw porównam obserwację z medianą i kwartylami podobnych gmin w tym samym roku. Potem na wykresie liniowym sprawdzę jej własną historię. Wykres pudełkowy pomoże wytypować nietypowe przypadki. Duży rozstęp międzykwartylowy zmian oznacza większe wahania środkowej części ich rozkładu.
+## Dwie hipotezy do sprawdzenia
 
-Jeśli pojedyncze wskaźniki nie wystarczą, można rozważyć Isolation Forest z obszaru wykrywania anomalii. Metoda pomaga znaleźć rzadkie kombinacje cech, które łatwo odseparować od reszty próby. Każdy sygnał będzie wymagał sprawdzenia w źródle.
+1. Wśród gmin z dużą rozbieżnością między zmianą stanu a saldem rejestracji częściej pojawia się zmiana powierzchni. Do ustalenia przyczyny potrzebna będzie również [historia zmian terytorialnych](../../01_Dane/08_TERYT/README.md).
+2. W gminach o mniejszej początkowej liczbie JDG roczne tempo zmian silniej się waha. Porównanie warto powtórzyć wśród gmin tego samego rodzaju.
 
-Wynik mógłby pomóc w ustaleniu kolejności kontroli danych. Nietypowość nie dowodzi błędu ani kryzysu. Więcej roczników i udokumentowane zmiany administracyjne pozwoliłyby później odróżniać trwałe przesunięcia od przejściowych wahań.
+## Jak wykorzystać wynik
 
-## Inne populacje
+Pierwszym wynikiem mogłaby być lista gmin do sprawdzenia wraz z rokiem, skalą zmiany i uzasadnieniem wskazania. Taka lista przydałaby się w [koncepcji K005](../../03_Problemy_biznesowe/P000_Koncepcje/K005_Wykrywanie_nietypowych_zmian/README.md). Po rozszerzeniu Atlasu o spółki i inne podmioty warto wyznaczyć typowe zakresy zmian osobno dla każdej populacji.
 
-Przed porównaniem spółek i JDG ustaliłbym typowy zakres zmian dla każdej populacji z osobna. W małej grupie jedna rejestracja silnie wpływa na dynamikę. Warto też sprawdzić [zmiany jednostek terytorialnych](../../01_Dane/08_TERYT/README.md) przed przekazaniem sygnału do [weryfikacji](../../03_Problemy_biznesowe/P000_Koncepcje/K005_Wykrywanie_nietypowych_zmian/README.md).
+W [segmentacji](../07_Segmentacja_gospodarcza/README.md) stabilność oznacza też powtarzalność przypisania gmin do grup po zmianie próby. To oddzielna kwestia. Gmina może doświadczać dużych wahań gospodarczych i przy każdym dopasowaniu trafiać do tej samej grupy o dużej zmienności.

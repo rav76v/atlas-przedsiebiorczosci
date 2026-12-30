@@ -1,16 +1,37 @@
-# JDG · Anomalie i stabilność
+# JDG. Plan badania nietypowych zmian w gminach
 
-[Wprowadzenie](../README.md) · [Populacja i wspólne reguły](../../README.md) · [Słownik BDL](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv)
+[Wprowadzenie](../README.md) · [Zakres analizy](../../README.md) · [Słownik danych GUS](../../../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv)
 
-**Plan analizy.** Dla porównywalnych par lat od 2013 do 2024 chciałbym rozpoznać nietypowe różnice między zmianą stanu a saldem rejestracji. Czy towarzyszy im zmiana powierzchni? Jak często po skoku wskaźnik wraca do wcześniejszego zakresu?
+**Status planowany.** W pierwszym kroku chcę wykorzystać dane już dostępne w panelu. Porównam zmianę liczby JDG z saldem rejestracji w latach 2013–2024. Stan z 2012 r. posłuży do wyliczenia pierwszej zmiany.
 
-**Kolumny.** `przedsiebiorcy`, `zmiana_stanu`, `saldo_rejestracji`, `roznica_stan_saldo`, `powierzchnia_ha`, `ludnosc` i `rodzaj`.
+## Przykład na fikcyjnych danych
 
-## Od sygnału do sprawdzenia
+Na koniec poprzedniego roku gmina miała 500 zarejestrowanych przedsiębiorców. W ciągu roku przybyło 45 rejestracji, a 35 działalności wykreślono. Na koniec roku w rejestrze zostało 480 przedsiębiorców.
 
-1. Dobiorę pary zgodnie z [regułą kolejnych lat](../../03_Dynamika_gospodarcza/01_JDG/README.md). Przy dodatnim stanie sprzed roku zaproponuję `odchylenie = 100 × roznica_stan_saldo / N_poprz`. Zachowam również różnicę w osobach, bo mały mianownik wzmacnia skoki.
-2. W każdym roczniku porównam gminy podobnego rodzaju i wielkości. Dla odchylenia obliczę `IQR = Q3 − Q1`. Poza przedziałem od `Q1 − 1,5 × IQR` do `Q3 + 1,5 × IQR` oznaczę wpis do sprawdzenia. W bardzo małej grupie lub przy zerowym IQR obejrzę wartości indywidualnie.
-3. Sprawdzę `zmiana_ha = powierzchnia_ha(t) − powierzchnia_ha(t−1)` i historię kodu. Różnica może wynikać z rewizji pomiaru. Jeśli oceniam powrót w kolejnym roku, ostatnim badanym skokiem może być ten z 2023 r.
-4. Dla stabilności zaproponuję IQR rocznych temp zmiany w stałym oknie 2020–2024 przy pełnych parach ze stanem od 2019 r. Odnotuję przypadki wyłączone przez przerwy w szeregu.
+| Wielkość | Obliczenie | Wynik |
+|---|---|---:|
+| Zmiana stanu | 480 − 500 | −20 |
+| Saldo rejestracji | 45 − 35 | +10 |
+| Różnica między zmianą stanu a saldem | −20 − 10 | −30 |
+| Różnica względem stanu początkowego | 100 × (−30) / 500 | −6% |
 
-**Później** można porównać wskazania reguły kwartylowej i Isolation Forest. Nie usunę automatycznie żadnego wpisu. Do ustalenia przyczyn potrzeba historii zmian granic lub informacji o korektach rejestru. Stabilność zmian gospodarczych jest osobnym pytaniem od powtarzalności podziału na segmenty.
+Gdyby o zmianie decydowały tylko rejestracje i wykreślenia, spodziewalibyśmy się 510 wpisów. Zaobserwowaliśmy o 30 mniej. To nie oznacza 30 dodatkowych zamknięć. W pierwszej kolejności warto sprawdzić porównywalność obszaru gminy i ewentualne korekty rejestru.
+
+## Jak wytypować obserwacje do sprawdzenia
+
+1. **Dobór par lat.** Zastosuję [zasady z analizy dynamiki](../../03_Dynamika_gospodarcza/01_JDG/README.md). Dla danego TERYT potrzebuję dwóch kolejnych lat i dodatniego stanu początkowego. Zachowam `zmiana_stanu`, `saldo_rejestracji`, `roznica_stan_saldo` i różnicę w procentach stanu początkowego.
+2. **Punkt odniesienia.** W obrębie jednego roku porównam gminy tego samego rodzaju i o zbliżonej liczbie JDG na początku okresu. Pomocniczo sprawdzę podział według liczby mieszkańców. To pozwoli ocenić, ile zależy od wyboru miary wielkości.
+3. **Reguła kwartylowa.** Wyznaczę dolny i górny kwartyl różnic procentowych (Q1 i Q3). Rozstęp międzykwartylowy `IQR = Q3 − Q1` opisuje rozrzut środkowej połowy wyników. Do sprawdzenia wytypuję wartości poniżej `Q1 − 1,5 × IQR` lub powyżej `Q3 + 1,5 × IQR`. W bardzo małej grupie lub przy IQR równym zero obejrzę przypadki indywidualnie.
+4. **Sprawdzenie przyczyny.** Zestawię wskazania ze zmianą `powierzchnia_ha`, historią kodu TERYT i wykresem liczby JDG. Zmiana powierzchni może wynikać z korekty pomiaru. Jeśli sprawdzam też powrót do wcześniejszego poziomu w następnym roku, ostatni oceniany skok może przypadać na 2023 r.
+
+## Stabilność w dłuższym okresie
+
+Dla każdej gminy z pełną historią od 2019 r. policzę IQR pięciu rocznych temp zmian w latach 2020–2024. Tym razem porównuję kolejne lata jednej gminy. Obok rozstępu pokażę medianę tempa, ponieważ niewielkie wahania mogą towarzyszyć także trwałemu spadkowi.
+
+W [segmentacji rozwojowej B](../../07_Segmentacja_gospodarcza/01_JDG/notebooks/02_Segmentacja_rozwojowa.ipynb) zmienność tych samych pięciu temp mierzymy odchyleniem standardowym. Zestawienie obu miar pomoże wskazać gminy, w których na wynik szczególnie mocno wpłynął jeden rok.
+
+## Możliwe rozszerzenie o ML
+
+Jeśli prosta reguła okaże się niewystarczająca, można porównać jej wskazania z algorytmem **Isolation Forest**. Metoda szuka obserwacji, które łatwo oddzielić od pozostałych za pomocą losowych podziałów danych. Pozwala wyszukać nietypowe kombinacje cech, nawet gdy żadna pojedyncza wartość szczególnie się nie wyróżnia.
+
+Wynikiem byłaby tabela z kodem gminy, rokiem, wielkością odchylenia, powodem wskazania oraz wynikiem weryfikacji. Żadna z metod nie usuwałaby automatycznie obserwacji z panelu. **W wersji 1.0 nie zastosowano tu Isolation Forest.**
