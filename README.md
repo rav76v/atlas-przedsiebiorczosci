@@ -115,9 +115,20 @@ W jednorazowym teście za **2025 r.** każda metoda dała prognozy dla 2 477 gm
 
 ## Atlas JDG
 
+### Dwa niezależne środowiska
+
+Chciałem, żeby z wyników Atlasu mogła korzystać także osoba, która nie zna Pythona ani metod uczenia maszynowego. Dlatego rozdzieliłem pracę nad modelami od korzystania z nich.
+
+- W **środowisku analityczno-badawczym** można pozyskiwać i przygotowywać dane, prowadzić analizy, porównywać modele i je trenować.
+- W **środowisku użytkowym** wystarczy przeglądarka, żeby porównać gminy i uzyskać prognozę z wytrenowanego modelu.
+
+Oba środowiska łączy [pakiet wdrożeniowy](INSTALL.md#demo-na-innym-komputerze) z modelami, ich konfiguracją i danymi wejściowymi. Aplikacja korzysta z niego oraz z wyników zapisanych w repozytorium. Działa bez środowiska treningowego, JupyterLab i PostgreSQL. Ten podział jest podstawą planowanego wdrożenia w chmurze.
+
+### Jak działa aplikacja
+
 [![Atlas JDG z porównaniem województw i wskaźnikami dla Polski](04_Prezentacja_projektu/zrzuty/glowna.png)](05_Aplikacja/README.md)
 
-W aplikacji demonstracyjnej możesz obejrzeć profil gminy, znaleźć podobne gminy i porównać prognozy z rzeczywistymi wynikami.
+W Atlasie JDG możesz obejrzeć profil gminy, znaleźć podobne gminy i porównać prognozy z rzeczywistymi wynikami.
 
 Wybierz gminę i zadanie, a następnie kliknij „Prognozuj”. Interfejs **Streamlit** prześle zapytanie do **FastAPI**. **Pydantic** sprawdzi poprawność danych wejściowych, a wytrenowany model obliczy prognozę. Gdy zechcesz ją zweryfikować, kliknij „Pokaż rzeczywisty wynik”.
 

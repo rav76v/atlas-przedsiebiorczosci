@@ -6,10 +6,10 @@ Na komputerze z Windows 11 skorzystaj z [instrukcji dla Ubuntu w WSL 2](INSTALL_
 
 ## Przygotowanie
 
-Przykłady dotyczą Linuksa z Bash, Git, GNU Make, GNU coreutils, Pythonem 3.11+ i Docker Engine z Compose v2. Pierwsze budowanie obrazów wymaga dostępu do rejestru i pakietów Pythona. Archiwa GUS są w repozytorium. Do prywatnego repozytorium potrzebujesz dostępu od autora. Dla wersji z otwartego PR pobierz gałąź wydania.
+Przykłady dotyczą Linuksa z Bash, Git, GNU Make, GNU coreutils, Pythonem 3.11+ i Docker Engine z Compose v2. Pierwsze budowanie obrazów wymaga dostępu do rejestru i pakietów Pythona. Archiwa GUS są w repozytorium. Poniższe polecenie pobiera główną gałąź `main`. Jeśli repozytorium jest prywatne, potrzebujesz dostępu od autora.
 
 ```sh
-git clone --branch wydanie/przygotowanie https://github.com/rav76v/atlas-przedsiebiorczosci.git atlas_przedsiebiorczosci
+git clone --branch main https://github.com/rav76v/atlas-przedsiebiorczosci.git atlas_przedsiebiorczosci
 cd atlas_przedsiebiorczosci
 make help
 make sprawdz-wyniki

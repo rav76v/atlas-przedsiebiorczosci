@@ -55,18 +55,18 @@ Sprawdź, czy Python ma wersję co najmniej 3.11, a polecenie `docker version` p
 
 ### 4. Ubuntu · pobranie Atlasu
 
-Zapisz repozytorium w katalogu domowym Ubuntu. Przy pracy z kontenerami Docker [zaleca linuksowy system plików](https://docs.docker.com/desktop/features/wsl/best-practices/). Do prywatnego repozytorium potrzebujesz dostępu z konta GitHub również w Ubuntu.
+Zapisz repozytorium w katalogu domowym Ubuntu. Przy pracy z kontenerami Docker [zaleca linuksowy system plików](https://docs.docker.com/desktop/features/wsl/best-practices/). Jeśli repozytorium jest prywatne, potrzebujesz dostępu do niego również w Ubuntu.
 
 ```bash
 cd ~
-git clone --branch wydanie/przygotowanie \
+git clone --branch main \
   https://github.com/rav76v/atlas-przedsiebiorczosci.git atlas
 cd ~/atlas
 make help
 make sprawdz-wyniki
 ```
 
-Polecenie dotyczy gałęzi wydania. Po przeniesieniu wydania na `main` zastąp nazwę gałęzi przez `main`. Jeśli masz już właściwą kopię projektu, przejdź do jej katalogu i wykonaj tylko dwa ostatnie polecenia.
+Polecenie pobiera główną gałąź `main`. Jeśli masz już właściwą kopię projektu, przejdź do jej katalogu i wykonaj tylko dwa ostatnie polecenia.
 
 **Co sprawdzasz?** `make sprawdz-wyniki` kontroluje integralność zapisanych prognoz i wyników testu za 2025 r. Działa bez Dockera i bez pakietu modeli. Jeżeli kontrola zgłasza błąd, sprawdź wersję projektu i kompletność plików przed dalszą pracą.
 
@@ -129,7 +129,7 @@ Jeśli w ustawieniach brakuje integracji WSL, sprawdź tryb kontenerów linuksow
 
 ### GitHub zgłasza brak repozytorium lub gałęzi
 
-Sprawdź, czy masz dostęp do [repozytorium Atlasu](https://github.com/rav76v/atlas-przedsiebiorczosci) i czy gałąź wydania nadal istnieje. Zalogowanie do GitHuba w przeglądarce Windows nie zawsze wystarcza do pobrania kodu przez Git w Ubuntu. Jeśli otrzymałeś od autora pełny katalog projektu, możesz pracować bez klonowania.
+Sprawdź, czy masz dostęp do [repozytorium Atlasu](https://github.com/rav76v/atlas-przedsiebiorczosci) i czy podano nazwę gałęzi `main`. Zalogowanie do GitHuba w przeglądarce Windows nie zawsze wystarcza do pobrania kodu przez Git w Ubuntu. Jeśli otrzymałeś od autora pełny katalog projektu, możesz pracować bez klonowania.
 
 ### Po sprawdzeniu paczki nic się nie uruchomiło
 
