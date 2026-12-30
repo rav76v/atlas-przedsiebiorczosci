@@ -1,6 +1,7 @@
 """Krótka ścieżka edukacyjna i materiały dla prowadzącego."""
 
 import streamlit as st
+from dane import ROOT
 from ui import nad, uwaga, kafel
 
 LEKCJE = [
@@ -65,7 +66,7 @@ def spacer(przejdz):
 
 def materialy():
     nad("Atlas Przedsiębiorczości w Polsce")
-    st.title("O atlasie")
+    st.title("O projekcie")
     st.write("W Atlasie porównujemy gminy pod względem przedsiębiorczości rejestrowej. Łączymy dane "
              "Banku Danych Lokalnych GUS z trzema zadaniami prognostycznymi. "
              "Wydanie bdl-v1 z 02.12.2026 jest jedną migawką, która może uwzględniać rewizje.")
@@ -73,6 +74,17 @@ def materialy():
     with a:
         uwaga("JDG oznacza tu osoby fizyczne prowadzące działalność według REGON, także zawieszoną. "
               "Z samej rejestracji nie wynika sprzedaż ani aktywność w każdym miesiącu.")
+        st.subheader("Trzy zastosowania uczenia maszynowego")
+        st.markdown(
+            "1. **Opis zależności.** Regresja liniowa i drzewo regresyjne szacują liczbę JDG "
+            "na 1000 mieszkańców w 2024 r. Przy ocenie odkładamy całe powiaty.\n"
+            "2. **Segmentacja.** K-Means grupuje gminy bez gotowych etykiet. Dla struktury "
+            "branżowej porównujemy też wynik z metodą Warda.\n"
+            "3. **Prognozowanie.** W P001 i P002 przewidujemy wielkości liczbowe, "
+            "a w P003 rozpoznajemy ryzyko spadku. Oceniamy prognozy na późniejszych latach."
+        )
+        st.caption("Litery A, B i C oznaczają w segmentacji trzy rodzaje podobieństwa. "
+                   "W modelach prognostycznych oznaczają warianty zestawu cech.")
         for pytanie, tekst in [
             ("Co oznacza zawieszenie dla gminy turystycznej?",
              "W Krynicy Morskiej w lipcu 2024 r. było 409 wpisów, w tym 64 zawieszone. "
@@ -80,7 +92,8 @@ def materialy():
              "Zestawienie miesięcznych tablic REGON z obszaru 01 pokazuje, ile ukrywa sam stan rejestru. "
              "Nie mierzy przychodów ani powtarzalności zawieszeń tych samych osób."),
             ("Czy dane za 2024 wpływają na prognozy?",
-             "W profilu oglądasz dane do 2024. API ma wyłącznie historię do 2023 r. "
+             "W profilu oglądasz dane do 2024 r. Analiza opisowa mogła inspirować wybór cech. "
+             "API korzysta wyłącznie z historii do 2023 r. "
              "Symulujemy decyzję z 31.12.2024. W P001 i P003 stan za 2024 jest dopiero składnikiem oceny."),
             ("Dlaczego te same gminy występują w kilku latach?",
              "Prognoza dotyczy znanych gmin. W kolejnych latach rośnie zakres danych treningowych. "
@@ -110,11 +123,15 @@ def materialy():
                     "- [Pozycja Jastarni](/ranking?teryt=2211023)")
     with c:
         st.link_button("Bank Danych Lokalnych GUS", "https://bdl.stat.gov.pl/")
-        st.write("Repozytorium pozostaje prywatne. Odnośniki wymagają uprawnień.")
+        plik_galezi = ROOT / "galaz.txt"
+        main = plik_galezi.is_file() and plik_galezi.read_text(encoding="utf-8").strip() == "main"
+        galaz = "main" if main else "wydanie/przygotowanie"
+        st.write(f"Dokumentacja na GitHubie · **{galaz}**. Dostęp zależy od uprawnień do repozytorium.")
+        st.caption("Tylko otwarcie odnośnika wymaga połączenia z GitHubem. Analizy i prognozy działają lokalnie.")
         for nazwa, plik in [
             ("Aktywność i zawieszenia", "01_Dane/00_Przeglad_zrodel/AKTYWNOSC_I_SEZONOWOSC_JDG.md"),
             ("Raport testu", "docs/WYNIKI_TESTU_KONCOWEGO_2025.md"),
             ("Notebooki oceny", "03_Problemy_biznesowe/wspolne/ocena_2025/README.md"),
             ("Analiza gospodarki", "02_Analiza_gospodarki/README.md"),
             ("Metodologia", "docs/METODOLOGIA.md")]:
-            st.link_button(nazwa, "https://github.com/rav76v/atlas-przedsiebiorczosci/blob/a20746d94410e1cfe57095d9453f0a1f3bf46bda/" + plik)
+            st.link_button(nazwa, f"https://github.com/rav76v/atlas-przedsiebiorczosci/blob/{galaz}/{plik}")

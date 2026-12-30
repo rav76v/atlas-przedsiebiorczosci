@@ -2,6 +2,18 @@
 
 Czy podobne branże oznaczają podobne tempo rozwoju? Czy biuro rachunkowe może oprzeć plan pracy na prognozie rejestracji? W Atlasie porównujemy gminy, pięć modeli oraz koszty błędów. JDG oznacza tutaj osoby fizyczne prowadzące działalność według REGON, również zawieszoną. Sam wpis nie mierzy sprzedaży ani liczby klientów. Dane pochodzą z [Banku Danych Lokalnych GUS](https://bdl.stat.gov.pl/), wydanie [bdl-v1](../01_Dane/01_GUS_BDL/README.md).
 
+## Co można sprawdzić w aplikacji
+
+| Widok | Przykład | Co warto zaobserwować |
+|---|---|---|
+| Profil gminy | Bolesławiec, gmina wiejska | Liczba wpisów i specjalizacja względem kraju (LQ) mogą wskazać różne branże. |
+| Podobne gminy | Karpacz | Zmiana cech wpływa na odległości między gminami. |
+| Prognozowanie | Turawa, P002 | Z danych historycznych powstaje cecha modelu. Prognozę przekładamy na decyzję i jej koszt. |
+| Ranking ryzyka | Jastarnia, P003 | Ta sama ocena może wystarczyć do wejścia do TOP 10% i pozostać poniżej progu alarmu. |
+| Skuteczność | P001–P003 | Wynik jednej gminy warto zestawić z walidacją i testem na całej próbie. |
+
+**Zakres danych.** W opisach gmin można sięgnąć do 2024 r. W prognozie na 2025 r. symulujemy decyzję z 31 grudnia 2024 r. i korzystamy z historii do 2023 r. Zapisany pomiar służy do późniejszej oceny. [Metodologia](../docs/METODOLOGIA.md) wyjaśnia podział danych i wybór pięciu modeli.
+
 ## Start na komputerze z pakietami
 
 Przygotuj Linux x86-64, Python 3.11+ na hoście, GNU Make, Docker Engine i Compose z obsługą `--wait` i `start_interval`. Pierwsza budowa pobiera obraz i pakiety z przypiętymi sumami. W katalogu głównym projektu wykonaj kolejno
@@ -19,10 +31,22 @@ Otwórz [Atlas JDG](http://127.0.0.1:8502). Polecenie `make demo` wyświetla adr
 ## Pierwsze trzy minuty
 
 1. **[Karpacz](http://127.0.0.1:8502/segmenty?teryt=0206011).** Zmieniaj kryterium podobieństwa. Branże prowadzą do Zakopanego, dynamika do Radłowa, otoczenie do Wisły. Każdy z trzech opisów odpowiada na inne pytanie. Segmenty opisują 2024 r.
-2. **[Turawa](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002).** Zostaw porównanie trzech modeli i naciśnij **Prognozuj**. To symulacja decyzji z 31.12.2024 przy informacjach do 2023 r. Porównaj las B (75,31 rejestracji) z regułą historyczną. Dopiero teraz wybierz **Pokaż rzeczywisty wynik**. Odnotowano 56 rejestracji. Jaką decyzję podjęłoby biuro?
+2. **[Turawa](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002).** Rozwiń **Z czego model wylicza prognozę?** W latach 2021–2023 odnotowano kolejno 90, 75 i 66 rejestracji. Ich średnia (77) to jedna z cech. Naciśnij **Prognozuj** i porównaj las B (75,31) z prostą regułą (66). Wybierz liczbę miejsc w biurze, a następnie **Pokaż rzeczywisty wynik**. W symulacji 56 rejestracji oznacza trzy miejsca. Przy czterech koszt wynosi 100 zł, przy dwóch 400 zł. Zmiana planu pozwala porównać koszty przy tej samej prognozie.
 3. **[Jastarnia](http://127.0.0.1:8502/prognoza?teryt=2211023&problem=P003).** Wywołaj prognozę i przejdź do rankingu. Gmina była 73. na liście, ale nie przekroczyła progu 0,80. Ułożenie kolejki do analizy i automatyczny alarm to dwie różne decyzje.
 
 Przydatny przypadek graniczny to [Bolesławiec, TERYT 1018012](http://127.0.0.1:8502/prognoza?teryt=1018012&problem=P002). Prognoza istnieje, lecz brakuje porównywalnego pomiaru. Sprawdź też miasto 0201011 i gminę wiejską 0201022. Wyszukiwarka po nazwie lub kodzie obejmuje historię, a wybór przez województwo i powiat korzysta z podziału z 2024 r.
+
+W przykładzie P002 trzy lata muszą być kolejne i dotyczyć tego samego kodu TERYT. Przy braku pełnego okna cecha przyjmuje liczbę rejestracji z 2023 r., zgodnie z [przygotowaniem cech P002](../03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src/dane_p002.py). Zero jest poprawnym pomiarem. Plan liczby miejsc pozostaje w sesji Streamlit. Jego zmiana nie wysyła nowego zapytania do API. Ukrycie pomiaru ukrywa też koszt.
+
+### Od jednej gminy do całej próby
+
+W widoku **Skuteczność** wybierz P002. Porównaj w tabelach grupy „do 20 tys.” i „ponad 20 tys.”. W pierwszej las B obniżył średni błąd bezwzględny (MAE) o 9,46% względem reguły historycznej. W drugiej MAE wzrosło o 22,90%. Przy założonych kosztach dało to odpowiednio 34 900 zł oszczędności i 76 100 zł dodatkowego kosztu. Wykres walidacji i testu nadal dotyczy całej porównywalnej próby w danym okresie.
+
+Podział przy 20 tys. mieszkańców wynikał z analizy walidacji. [Raport testu](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md) podaje główne kryteria i ograniczenia tej obserwacji. Kwoty opisują symulację, a rzeczywisty udział biura w rynku pozostaje nieznany.
+
+### Dokumentacja w aplikacji
+
+W **O projekcie → Materiały** znajdziesz pięć odnośników do GitHuba. Podczas przygotowania demo skrypt odczytuje lokalną nazwę gałęzi. Dla bieżącego szkicu PR używa `wydanie/przygotowanie`. Po scaleniu i przejściu na `main` wykonaj `make demo-restart`, aby odnośniki prowadziły do `main`. W kopii bez Git domyślną gałęzią jest `wydanie/przygotowanie`. Do odczytu dokumentów potrzebne są odpowiednie uprawnienia. Aplikacja działa bez połączenia z GitHubem.
 
 ## Obsługa usług
 
