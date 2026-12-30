@@ -4,9 +4,20 @@
 
 Źródłem jest Główny Urząd Statystyczny, Bank Danych Lokalnych, [bdl-v1, dokumentacja, licencja i odtworzenie](../../01_Dane/01_GUS_BDL/README.md). Używam jednej migawki z grudnia 2026 r. Wersję identyfikuje SHA-256 w [metryce eksperymentu](results/kandydat.json). Kod nie zmienia panelu. Obliczenia, połączenia, prognozy i wykresy są opracowaniem własnym.
 
+## Jeden wiersz zbioru uczącego
+
+Dla prognozy na 2023 r. ustawiam się w sytuacji z 31 grudnia 2022 r. Ostatni dostępny rocznik w symulacji to 2021. Pomiar z tego roku pojawia się w dwóch różnych rolach.
+
+| Zastosowanie | Cechy `X` | Wynik `y` |
+|---|---|---|
+| Najnowszy przykład treningowy | Stan i historia gminy do 2019 r. | Rejestracje w 2021 r. |
+| Prognoza walidacyjna | Stan i historia gminy do 2021 r. | Rejestracje w 2023 r., dołączone dopiero do oceny |
+
+Liczba rejestracji z 2021 r. może więc być znanym wynikiem treningowym i jednocześnie cechą następnej prognozy. Zawsze liczy się to, co było dostępne w chwili podejmowania decyzji.
+
 ## Czy dane mogły być dostępne w dniu decyzji?
 
-To **symulacja retrospektywna**. Porównałem daty wybranych publikacji GUS z terminem prognozy. Sprawdzam w ten sposób rząd opóźnienia. Publikacja tematyczna nie potwierdza daty załadowania każdej gminnej wartości w BDL. Nie mam historycznych migawek ani pełnego kalendarza rewizji dla każdej zmiennej. Nie twierdzę, że w dniu decyzji znałem dokładnie obecną wersję liczb.
+To **symulacja retrospektywna**. Porównałem daty wybranych publikacji GUS z terminem prognozy. Pozwala to oszacować opóźnienie publikacji. Publikacja tematyczna nie potwierdza daty załadowania każdej gminnej wartości w BDL. Nie mam historycznych migawek ani pełnego kalendarza rewizji dla każdej zmiennej. Nie twierdzę, że w dniu decyzji znałem dokładnie obecną wersję liczb.
 
 | Wskaźniki A i źródła pochodnych | Kontrola publikacji | Czego nie rozstrzyga |
 |---|---|---|
@@ -22,7 +33,7 @@ Dla faktycznego zastosowania potrzebowałbym wersji z datą publikacji najpóźn
 1. W [module danych](src/dane_p002.py) wybieram wiersze z lat 2012–2023. Z 29 734 wierszy panelu w tych latach 24 776 może mieć etykietę od 2014 r. Początkowe dwa lata są potrzebne jako historia.
 2. [Łączę dokładne lata](../wspolne/czas.py) po siedmiocyfrowym kodzie gminy. Warunek obecności w s, Y−1 i Y wyłącza 136 par. Liczę 24 640 obserwacji z y za 2014–2023. Wejścia mają lata 2012–2021. Osiem pól A i cel są kompletne. Każdy wariant ma te same klucze.
 3. Ciągłość kodu sprawdzam po fakcie, wyłącznie do oceny. Nie przechodzę przez zmianę kodu po samej nazwie. Ryzyko selekcji dotyczy nowych i przekształconych gmin. Niezmieniony kod nie gwarantuje stałych granic. W notebooku 01 sprawdzam też zmiany powierzchni. Suma błędów dotyczy próby porównywalnych gmin.
-4. Najwcześniejszy trening walidacji ma 12 345 wierszy. Łącznie oceniam 9835 prognoz na procedurę. Kolejne wyniki tej samej gminy są zależne. Taki podział odpowiada planowaniu w znanych gminach. Przenoszenie rozwiązania na całkiem nowe terytoria wymagałoby osobnej oceny grupowej.
+4. Najwcześniejszy trening walidacji ma 12 345 wierszy. Dla każdej metody oceniam 9835 z 9909 prognoz. [Brakujące pomiary](../wspolne/results/braki.csv) pozostają bez oceny. Kolejne wyniki tej samej gminy są zależne. Taki podział odpowiada planowaniu w znanych gminach. Przenoszenie rozwiązania na całkiem nowe terytoria wymagałoby osobnej oceny grupowej.
 
 ## Jak buduję wejścia
 
@@ -32,7 +43,7 @@ Dla faktycznego zastosowania potrzebowałbym wersji z datą publikacji najpóźn
 | B · 19 | Do A dodaję R(s) − R(s−1), średnią R z trzech kolejnych lat do s, R na 1000 mieszkańców, ludność na km², procent ludności w wieku produkcyjnym i bezrobotnych na 100 osób w tym wieku. Udziały F, G, I w stanie ogółem opisują branże. HHI i CR3 liczę na sumie wpisów przypisanych do 19 grup. Te dwa wskaźniki mierzą odpowiednio skupienie całej struktury i udział trzech największych branż. |
 | C · 22 po przetworzeniu | Do B dodaję trzy odległości euklidesowe od centrów struktury branż. K-Means uczę na 19 udziałach stanu w punktach procentowych z mianownikiem ogółem. Każdy treningowy wiersz ma taką samą wagę, więc gminy z dłuższą historią występują częściej. Nie wyrównuję wariancji branż. |
 
-W 2523 wierszach brakuje różnicy rejestracji. Stosuję medianę wyliczoną wyłącznie na treningu danego podziału. Pełnej średniej brakuje 5032 razy, w tym w 57 wierszach walidacji. Przy krótkiej historii przyjmuję R(s) jako wartość zastępczą. Dzięki temu nawet pierwszy trening strojenia, bez pełnych okien, ma zdefiniowaną cechę. Zachowuję braki pierwotnej średniej do kontroli.
+W 2523 wierszach brakuje różnicy rejestracji. Stosuję medianę wyliczoną wyłącznie na treningu danego podziału. Pełnej trzyletniej średniej brakuje 5032 razy, w tym w 57 wierszach walidacji. Przy krótkiej historii przyjmuję R(s) jako wartość zastępczą. Dzięki temu nawet pierwszy trening strojenia, bez pełnych okien, ma zdefiniowaną cechę. Zachowuję braki pierwotnej średniej do kontroli.
 
 Pomijam identyfikatory i nazwy, aby nie kodować tożsamości gminy. Rozmiar, rodzaj i profil służą do kontroli błędów. Pomijam przepływy branżowe dostępne dopiero od 2019 r., pracujących od 2022 r., migracje z luką w 2015 r. i nominalne finanse wymagające dodatkowej oceny porównywalności. Nie wprowadzam wszystkich udziałów osobno do regresji, bo są silnie powiązane przez wspólną sumę. Nie używam przyszłych stanów, przepływów ani składników celu.
 
