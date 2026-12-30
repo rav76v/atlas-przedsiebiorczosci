@@ -1,18 +1,26 @@
 # Atlas Przedsiębiorczości w Polsce
 
-Projekt pokazuje strukturę gospodarki gmin oraz wyniki trzech zadań prognostycznych opartych na danych BDL GUS. Aplikacja Atlas JDG prezentuje historyczną symulację. Zasady poniżej obowiązują również przy pracy bez narzędzi AI.
+Atlas służy do porównywania lokalnych gospodarek i oceny przydatności prognoz w decyzjach biznesowych. Pilotaż obejmuje osoby fizyczne prowadzące działalność gospodarczą według statystyk REGON publikowanych w Banku Danych Lokalnych GUS. Zakres badania i wyniki opisuje [README.md](README.md).
 
-## Mapa i architektura
+## Założenia badawcze
 
-| Katalog | Odpowiedzialność |
+- Jedna obserwacja w panelu to gmina w danym roku. Kody TERYT przechowuj jako tekst. Rozróżniaj stan na koniec roku, rejestracje i wyrejestrowania. Wpis w REGON może dotyczyć zawieszonej działalności.
+- W analizach opisowych badaj różnice między gminami. W zadaniach prognostycznych porównuj modele z prostą regułą odniesienia, zachowując chronologię i dostępność danych w dniu prognozy.
+- Zmiany celu badania i kryteriów oceny uzgadniaj z autorem. Zachowaj panel `bdl-v1`, protokół, pliki objęte manifestem, prognozy `2025-v1` i wyniki zakończonego testu. Nowe eksperymenty zapisuj oddzielnie.
+
+## Organizacja projektu
+
+| Katalog | Zakres |
 |---|---|
-| `00_Infrastruktura` | Konfiguracja środowiska, JupyterLab i testy infrastruktury |
-| `01_Dane` | Archiwa GUS, przygotowanie panelu, walidacja jakości i PostgreSQL |
-| `02_Analiza_gospodarki` | Analizy opisowe, segmentacja gmin i podobieństwo |
-| `03_Problemy_biznesowe` | Protokoły, kod ML, walidacja, zamrożone prognozy i zapis oceny |
-| `04_Prezentacja_projektu` | Materiały prezentacyjne |
-| `05_Aplikacja` | Przygotowanie danych demo, FastAPI, Pydantic i Streamlit |
-| `docs` | Metodologia, pochodzenie wydania, wyniki i ograniczenia |
+| `00_Infrastruktura` | Środowisko Docker, JupyterLab i PostgreSQL |
+| `01_Dane` | Źródła, pobieranie, przygotowanie i kontrola danych, import do bazy |
+| `02_Analiza_gospodarki` | Charakterystyka gmin, struktura branżowa, dynamika i segmentacja |
+| `03_Problemy_biznesowe` | Osobne zadania, modele, prognozy i ocena ich przydatności |
+| `04_Prezentacja_projektu` | Prezentacja i materiały demonstracyjne |
+| `05_Aplikacja` | Interfejs Streamlit, API w FastAPI i walidacja danych w Pydantic |
+| `docs` | Metodologia, protokoły badań, wyniki i ograniczenia |
+
+Każde zagadnienie ma własny katalog z notebookami, kodem i wynikami. Wspólne obliczenia umieszczaj w modułach Pythona. Kolejne źródła, np. KRS, dodawaj osobno w `01_Dane`, zachowując możliwość odtworzenia pilotażu z samych danych GUS.
 
 Środowisko analityczne i demo mają osobne projekty Docker Compose. Demo działa bez JupyterLab. Interfejs wysyła żądanie do API, które stosuje wcześniej dopasowany pipeline. Kod obliczania cech pozostaje wspólny dla analizy i predykcji. Dane wejściowe prognozy i późniejszy pomiar udostępniaj rozdzielnie.
 

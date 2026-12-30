@@ -1,55 +1,58 @@
 # Metodologia Atlasu
 
-1. **Koncepcja.** Określamy populację, zastosowania i ograniczenia zakresu zaliczenia.
-2. **Pozyskanie.** Dokumentujemy definicje GUS, daty publikacji i wersję plików.
-3. **Integracja i jakość.** Sprawdzamy klucze, lata, jednostki, braki, przepływy, zmiany kodów oraz sumy kontrolne.
-4. **Ogólna analiza populacji.** Badamy strukturę demograficzną, gospodarczą, branżową i zmiany w czasie w gminach.
-5. **Hipotezy.** Zapisujemy zauważone zależności oraz alternatywne wyjaśnienia. Na tym etapie możliwe są wizualizacja, statystyka, inżynieria cech, redukcja wymiarowości i klasteryzacja eksploracyjna.
-6. **Koncepcje biznesowe.** Dla każdego pomysłu określam odbiorcę, decyzję, wartość wyniku i potrzebne dane.
-7. **Kolejność realizacji.** W pilotażu zakończyłem walidacje P002 → P001 → P003. Każdy problem ma ustalony wcześniej protokół oceny.
-8. **Eksperyment.** Każdy problem ma własny opis danych, analizę eksploracyjną, zestawy cech, modele i zasady walidacji.
-9. **Interpretacja.** Opisujemy wyniki, błędy, wpływ cech, ograniczenia i możliwe zastosowanie.
-10. **Wdrożenie i prezentacja.** Demo ilustruje działanie wybranych modeli. Jego dostępność nie przesądza o przydatności do automatycznego podejmowania decyzji.
+W Atlasie wykorzystuję uczenie maszynowe do trzech celów. Najpierw sprawdzam, jak cechy społeczno-gospodarcze gmin współwystępują z przedsiębiorczością. Następnie szukam gmin o podobnej strukturze i dynamice. Na końcu oceniam, czy na podstawie przeszłości można przewidzieć przyszłe zmiany.
 
-Rok 2025 zarezerwowano do [jednorazowego testu końcowego](../README.md#co-pokazał-test), zakończonego w projekcie źródłowym. Część poznawcza obejmuje lata do 2024. W [P002](../03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/PROTOKOL.md), [P003](../03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/PROTOKOL.md) i [P001](../03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/PROTOKOL.md) stosuję ostrzejsze odcięcie. Przy decyzji 31 grudnia Y−1 korzystam z wejść i etykiet treningowych najwyżej do Y−2. Ostatni wynik walidacyjny pochodzi z 2023 r. Wcześniejsza kontrola techniczna całego wydania obejmuje także rocznik odłożony. Przed eksperymentem trzeba ustalić datę prognozy i historyczną dostępność każdej cechy. W kroczącej walidacji czasowej imputację, przekształcenia, strojenie i ewentualne grupowanie dopasowuje się wewnątrz zbiorów treningowych.
+| Cel | Jednostka obserwacji i metody | Jak oceniam wynik |
+|---|---|---|
+| [Opis zależności](../02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/README.md) | Gmina w 2024 r. Regresja liniowa i drzewo regresyjne szacują liczbę JDG na 1000 mieszkańców. | W pięciu podziałach odkładam całe powiaty. Sprawdzam MAE, R² i błędy w poszczególnych gminach. |
+| [Segmentacja](../02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) | Gmina opisana udziałami branż, historią rozwoju lub otoczeniem. Stosuję K-Means, a dla struktury branżowej porównuję też metodę Warda. | Nie mam gotowych etykiet. Sprawdzam miarę sylwetki, zgodność przypisań i stabilność podziału. PCA pomaga pokazać podobieństwa na wykresie. |
+| [Prognozowanie](../03_Problemy_biznesowe/README.md) | Gmina i rok wyniku. Dwa zadania regresji i jedna klasyfikacja binarna. | Porównuję modele z prostymi regułami na późniejszych rocznikach. Oceniam też koszty pomyłek i różnice między grupami gmin. |
+
+W pierwszej analizie model szacuje poziom przedsiębiorczości w tym samym roku. Dobra jakość takiego oszacowania nie przesądza o trafności prognozy ani o przyczynach zależności.
 
 ## Organizacja materiałów
 
-Notebook jest częścią obszaru, którego dotyczy. [Infrastruktura](../00_Infrastruktura/README.md) zawiera kontrolę środowiska, a [źródła danych](../01_Dane/README.md) obejmują pozyskanie i jakość. W [analizie gospodarki](../02_Analiza_gospodarki/README.md) każde zagadnienie grupuje swój opis, notebooki, kod i wyniki. [Problemy biznesowe](../03_Problemy_biznesowe/README.md) mają osobne katalogi, a ich specyfikacje mogą odsyłać do wspólnych danych.
+[Infrastruktura](../00_Infrastruktura/README.md) pozwala uruchomić notebooki. W części [Źródła danych](../01_Dane/README.md) opisuję pozyskanie i kontrolę panelu. Jeden wiersz odpowiada jednej gminie w jednym roku. Kod TERYT przechowuję jako tekst, aby zachować zera początkowe. Razem z rokiem pozwala on odtworzyć historię gminy. Sam numer kodu nie jest cechą modelu.
 
-[Trzy problemy biznesowe](../03_Problemy_biznesowe/README.md) mają osobne protokoły. Oryginalne wyniki każdego problemu pozostają obok kodu. [Wspólna walidacja](../03_Problemy_biznesowe/wspolne/README.md) dokumentuje korektę sposobu wyboru gmin do prognozy. Późniejszą ciągłość TERYT sprawdzamy dopiero przy ocenie.
+[Analiza gospodarki](../02_Analiza_gospodarki/README.md) obejmuje dane do 2024 r. Pozwoliła postawić hipotezy i wskazać potencjalne cechy. W eksperymentach prognostycznych zastosowałem wcześniejszą granicę dostępności danych. Walidacje przeprowadziłem w kolejności P002, P001, P003. Protokół każdego zadania określa cel, punkt odniesienia i warunki sukcesu.
+
+| Zadanie i protokół | Zmienna docelowa `y` | Punkt odniesienia i kryteria |
+|---|---|---|
+| [P001 · Zmiana stanu](../03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/PROTOKOL.md) | Stan na koniec roku minus stan rok wcześniej | Minimum 10% poprawy MAE względem braku zmiany, bez pogorszenia w gminach do 5 tys. mieszkańców. Dodatkowo porównuję ostatnią zmianę i średnią trzech zmian. |
+| [P002 · Nowe rejestracje](../03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/PROTOKOL.md) | Liczba nowych rejestracji w ciągu roku | Minimum 10% poprawy MAE względem ostatniej dostępnej liczby rejestracji i bezwzględny błąd sumy do 5% w każdym roku. |
+| [P003 · Ryzyko spadku](../03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/PROTOKOL.md) | 1 dla ujemnej zmiany z P001, 0 dla wzrostu lub braku zmiany | Minimum 10% redukcji kosztu względem najlepszej prostej reguły, średnia czułość co najmniej 70% i alarmy dla najwyżej 20% gmin w każdym roku. |
 
 ## Ponowne wykorzystanie wskaźników
 
-Do badania w obszarze 03 mogę wczytać [dane z 01](../01_Dane/README.md) i zastosować [funkcję z 02](../02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/README.md) bez uruchamiania innych notebooków. Nie zapisuję drugiego panelu. Obliczam cechy dla wybranych obserwacji i zachowuję klucz gmina–rok.
+W zbiorze cech `X` wykorzystuję [funkcje z analizy gmin](../02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/README.md). Rozróżniam trzy sytuacje.
 
-- **Wzór dla wiersza.** Dla JDG na 1000 mieszkańców sprawdzam, czy w dniu prognozy znam już obie wartości za ten sam rok. Dla [udziału branży](../02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/README.md) są to liczebność w grupie PKD i odpowiednia wartość ogółem. Rok pomiaru nie wyznacza daty publikacji. Uwzględnię opóźnienia i możliwe rewizje danych.
-- **Reguła uczona z danych.** W każdym oknie uczę przekształcenia wyłącznie na treningu. Próg alarmowy P003 ustalono na rocznikach 2017–2018 i zachowano w całej walidacji. Opisowe przypisania gmin z 2024 r. nie trafiły do wcześniejszych prognoz.
-- **Rozszerzenie do rozważenia.** Jeżeli predykcja innego modelu stanie się cechą, dla każdego rocznika treningowego trzeba ją uzyskać z modelu uczonego na wcześniejszej, już dostępnej historii. W przeciwnym razie można pośrednio podać modelowi poprawną odpowiedź.
+- **Wskaźnik z jednego roku.** Dla liczby JDG na 1000 mieszkańców licznik i mianownik muszą być dostępne za ten sam rok. Przy [udziale branży](../02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/README.md) dodatkowo sprawdzam, czy mianownik obejmuje wszystkie wpisy, czy tylko te przypisane do grup PKD.
+- **Cecha z historii.** Przy prognozie na 2025 r. trzyletnia średnia rejestracji obejmuje lata 2021–2023. Najpierw sprawdzam ciągłość lat dla gminy. Brak wcześniejszej obserwacji i rzeczywiste zero rejestracji mają różne znaczenie.
+- **Przekształcenie uczone na danych.** W każdym podziale `Pipeline` dopasowuje mediany i potrzebne przekształcenia wyłącznie na treningu. W [P002](../03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) wariant C dodaje do B trzy odległości od centrów skupień wyznaczonych na udziałach branż. K-Means uczę od początku w każdym oknie. Przeniesienie przypisań z opisowej segmentacji 2024 do prognozy na 2020 r. wprowadziłoby informację z przyszłości.
 
-W P001 i P003 porównano warianty A (dane GUS) i B (z dodatkowymi wskaźnikami). W P002 wariant C dodaje do B odległości od trzech centrów struktury branżowej. W [P002](../03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md) porównałem A, B i C na tych samych gminach. Podziały klastrów powstawały od nowa na treningu każdego rocznika.
+We wszystkich zadaniach wariant A zawiera osiem pomiarów GUS. Wariant B rozszerza lub przekształca ten zestaw odpowiednio do celu. W P003 podczas strojenia dla dwóch dodatkowych cech opartych na trzech zmianach brakowało dostatecznie długiej historii. W treningach, w których kolumny były całkowicie puste, stałe wypełnienie zachowywało układ danych, ale nie pozwalało odróżniać gmin.
 
-## A2. Jaki podział odpowiada na moje pytanie
+## A2. Dlaczego w prognozowaniu zachowuję kolejność lat
 
-**Decyzja właściciela z 21.12.2026, z udokumentowanym ograniczeniem.** Prognozuję przyszły wynik znanej gminy z jej dostępną historią. Zostawiam walidację czasową z rozszerzającym się oknem. Nie wykonuję dodatkowej walidacji na rozłącznych TERYT. Decyzję podjąłem bez konsultacji z prowadzącym. Nie mam jego zgody na odstępstwo.
+**Chcę przewidzieć przyszłość gminy, której historię już znam.** Dlatego 21 grudnia 2026 r. zdecydowałem się zachować walidację z rozszerzającym się oknem treningowym. Poniższe porównanie pokazuje, na jakie inne pytania odpowiadałyby alternatywne podziały.
 
-| Metoda | Co mogę sprawdzić | Co muszę dopilnować w panelu |
+| Metoda | Co pozwala sprawdzić | Ograniczenie w tym projekcie |
 |---|---|---|
-| Jeden podział train / validation / test | Na treningu uczę, na walidacji wybieram, na odłożonym teście raz mierzę wynik. Jak decyzja sprawdziła się na jednej osobnej próbie? | Mogę wyznaczyć granice po dacie. Jeden rok walidacji silnie zależy od koniunktury. Proporcja 80/20 nie wynika z horyzontu prognozy. |
-| K-Fold | Jak zmienia się wynik, gdy każda z K części kolejno służy do sprawdzania modelu uczonego na pozostałych? | W zwykłym K-Fold trening może zawierać późniejsze lata nawet bez tasowania. Losowanie wierszy zakłada wymienność, której tu nie mam. |
-| GroupKFold po TERYT | Jak wypadam dla kodów, których model nie widział w treningu? Wszystkie obserwacje kodu pozostają razem. | Przydaje się przy przenoszeniu modelu na nowe jednostki. Sam podział na grupy nie pilnuje dat. Nowy kod nie zawsze oznacza nowy obszar. |
-| Rozszerzające się okno | Jak często poradzę sobie w kolejnym roku, gdy z czasem przybywa historii? | Zachowuję porządek lat i opóźnienie publikacji. Kolejne treningi nakładają się. |
-| Czas i grupy jednocześnie | Jak prognozuję przyszłość jednostek spoza treningu? | W każdym oknie usuwam całą historię wybranych kodów z dopasowania, a oceniam tylko ich późniejsze cele. Mam mniej danych, a wynik odpowiada innemu zastosowaniu. |
+| Jeden podział chronologiczny | Jak model radzi sobie po ustalonej dacie? | Wybór może silnie zależeć od warunków panujących w jednym roku. |
+| K-Fold | Jak zmienia się wynik, gdy każda z części kolejno służy do oceny? | Nawet bez tasowania w treningu mogą znaleźć się późniejsze lata. |
+| GroupKFold po TERYT | Jak model działa w gminach niewidzianych w treningu? | Samo oddzielenie gmin nie zapewnia chronologii. |
+| **Rozszerzające się okno** | Jak zmienia się jakość prognozy, gdy z roku na rok przybywa historii? | Te same gminy mogą powtarzać się w różnych latach. Treningi częściowo się pokrywają. |
+| Czas i grupy jednocześnie | Jak prognozować późniejsze wyniki gmin wyłączonych z treningu? | W każdym oknie trzeba odłożyć całą historię wybranych kodów. Zmniejsza się próba i zmienia cel oceny. |
 
-Przykładowo 31 grudnia 2022 r. znam Turawę do 2021 r. Jej wcześniejsze etykiety do 2021 r. pomagają uczyć model na dostępnych przykładach. Dla celu 2023 używam X z 2021. Po losowym wymieszaniu par mógłbym przy ocenie wcześniejszego roku mieć w treningu późniejszy stan tej samej gminy, zawierający już skutki przewidywanej zmiany. Sąsiednie wiersze współdzielą też pomiary w średnich kroczących. Taki wynik mógłby być zbyt optymistyczny. TERYT służy do budowy historii, a jego numer nie jest cechą.
+Przy losowym wymieszaniu wierszy model mógłby uczyć się na późniejszych stanach tej samej gminy. Również sąsiednie średnie kroczące wykorzystują częściowo te same pomiary. Taka ocena mogłaby być zbyt optymistyczna.
 
-W każdym oknie rozdzielam pary gmina–rok, zachowuję odstęp wynikający z dostępności i dopasowuję mediany oraz ewentualne centroidy na treningu. Pokazuję [liczebności okien walidacyjnych](#okna-walidacji). Cztery lata współdzielą szoki gospodarcze i nie dają czterech niezależnych prób. BDL mógł zrewidować dane. Zmiany granic i brak porównywalnego pomiaru ograniczają ocenę.
-
-Na s. 14 i 20 materiałów kursowych obok chronologii występuje wymóg zachowania rozłączności grup. Przy rozumieniu grupy jako gminy **nie spełniam tej części literalnie**. Rozłączność par nie zastępuje rozłączności TERYT. To ryzyko oceny zaliczenia. Prognozowanie dla niewidzianych gmin może być trudniejsze, zwłaszcza gdy brakuje im historii. Taki przypadek mógłby uzasadniać łączony podział w przyszłym rozszerzeniu badania. Zastosowanie decyduje o wyborze metody.
+**Ograniczenie dotyczące grup.** Rozdzieliłem pary gmina–rok, ale nie wykluczyłem wcześniejszej historii ocenianych gmin. Jeśli za grupę uznajemy TERYT, ten schemat nie spełnia literalnego warunku rozłączności ze stron 14 i 20 zasad kursu. Decyzję podjąłem bez konsultacji z prowadzącym. Nie oceniałem prognoz dla całkiem nowych gmin.
 
 ## Okna walidacji
 
-Każde zadanie ma te same daty odcięcia. Liczebności pochodzą z [porównania rocznego](../03_Problemy_biznesowe/wspolne/results/porownanie.csv). Wiersz tabeli opisuje jeden rok i jedną procedurę. Obserwacje z wcześniejszych lat wracają w kolejnych oknach treningowych, więc nie sumujemy rozmiarów treningu.
+Dla prognozy na rok `Y` symuluję decyzję z 31 grudnia roku `Y−1`. Pełne dane za kończący się rok mogą się jeszcze nie ukazać. Przyjmuję więc, że zarówno historia dostępna do prognozy, jak i etykiety treningowe kończą się w `Y−2`. Przykładowo, prognozując rok 2023, korzystam z pomiarów do 2021 r. Najpóźniejszy przykład treningowy łączy cechy do 2019 r. z wynikiem z 2021 r.
+
+Liczebności dotyczą pojedynczej metody w [porównaniu rocznym](../03_Problemy_biznesowe/wspolne/results/porownanie.csv). Każde kolejne okno zawiera również wcześniejsze obserwacje treningowe.
 
 | Rok prognozy | Dane i etykiety treningowe do | Pary w treningu | Wydane prognozy | Ocenione | Bez oceny |
 |---|---|---:|---:|---:|---:|
@@ -58,6 +61,13 @@ Każde zadanie ma te same daty odcięcia. Liczebności pochodzą z [porównania 
 | 2022 | 2020 | 17 268 | 2477 | 2457 | 20 |
 | 2023 | 2021 | 19 731 | 2477 | 2452 | 25 |
 
-Przykładowo w prognozie na 2023 r. korzystamy z historii do 2021 r. Najpóźniejszy wynik treningowy dotyczy 2021 r., a cechy dla tego przykładu treningowego kończą się w 2019 r. W ocenie walidacyjnej wszystkie metody porównujemy na tych samych 2452 parach. [Rejestr wyłączeń](../03_Problemy_biznesowe/wspolne/results/braki.csv) zawiera oddzielny wpis dla każdego zadania.
+We [wspólnej walidacji](../03_Problemy_biznesowe/wspolne/README.md) prognozę otrzymują gminy znane w dniu decyzji. Ciągłość ich kodów w kolejnych latach sprawdzam dopiero przy ocenie. Spośród 9909 prognoz na metodę mogę ocenić 9835. [Rejestr wyłączeń](../03_Problemy_biznesowe/wspolne/results/braki.csv) dokumentuje pozostałe 74 przypadki w każdym zadaniu.
 
-Do porównania finalistów przyjęto średnią z czterech rocznych MAE w P001 i P002 oraz średnią rocznych Average Precision w P003. Każdy rok ma równą wagę. [Reguła 2%](../03_Problemy_biznesowe/wspolne/finalisci.py) powstała po walidacji i przed testem. Określa, które modele dodatkowo pokazać. Nie zmienia wcześniejszych kryteriów sukcesu.
+## Wybór modeli i test końcowy
+
+1. **Strojenie.** Na wcześniejszych prognozach za 2017 i 2018 r. dobrałem ustawienia modeli oraz progi alarmowe P003. Zachowałem je w czterech oknach walidacyjnych.
+2. **Porównanie.** W regresji porównuję średnią z czterech rocznych MAE. W P003 żaden model nie spełnił warunków alarmowania, więc do dalszej oceny wybrałem wariant z najwyższą średnią wartością miary Average Precision (AP). Każdy rok ma tę samą wagę.
+3. **Ponowny trening.** Po walidacji, przed testem, przyjąłem [regułę 2%](../03_Problemy_biznesowe/wspolne/finalisci.py) i limit trzech modeli na zadanie. Zakwalifikowało się 5 z 27 wariantów. Wybrane modele wytrenowałem na 24 640 przykładach z wynikami za lata 2014–2023. W porównaniu z ostatnim oknem walidacji doszło 4909 przykładów.
+4. **Test.** Po zapisaniu [protokołu](PROTOKOL_TESTU_KONCOWEGO_2025.md) i prognoz porównałem je z pomiarami za 2025 r. na tej samej liście 2436 porównywalnych gmin. Nie zmieniałem już wyboru modeli, cech ani progów. [Podsumowanie testu](../README.md#co-pokazał-test) i [szczegółowe wyniki](WYNIKI_TESTU_KONCOWEGO_2025.md) pokazują, kiedy prosta reguła wystarczała do podjęcia decyzji.
+
+To symulacja na jednej wersji danych GUS. Wcześniejsza kontrola techniczna całego panelu obejmowała również rok 2025. Historię publikacji i korekt znam tylko częściowo. Rok 2024 był wcześniej analizowany opisowo i mógł inspirować dobór cech. W prognozie na 2025 r. posłużył do późniejszego obliczenia rzeczywistej zmiany w P001 i P003. [Pochodzenie wydania](POCHODZENIE_WYDANIA.md) opisuje zakres kontroli danych oraz ograniczenie zaślepienia. Jeden rok testowy nie rozstrzyga, czy przewaga obserwowana w danej grupie gmin utrzyma się w kolejnych latach.

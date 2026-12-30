@@ -1,15 +1,13 @@
 # Jak przepływają dane w Atlasie
 
-Wersja 1.0 łączy badanie gospodarki z symulacją decyzji. Obie części korzystają z panelu BDL. Różnią się zakresem informacji, które wolno pokazać w chwili prognozy.
+Po wybraniu Turawy w aplikacji można zobaczyć prognozę nowych rejestracji, a po chwili odsłonić rzeczywisty wynik. Obie liczby dotyczą tego samego roku, ale do aplikacji trafiają dwiema drogami. **Model oblicza prognozę z historii gminy. Interfejs odczytuje późniejszy pomiar z zapisanej oceny.**
 
-```text
-Archiwa GUS → panel gmina–rok → analizy w JupyterLab i praca z PostgreSQL
-                   ↓
-       wycinek do 2023 → kontrola danych → okna walidacji → raporty robocze
+## Od danych GUS do prognozy
 
-wydanie 2025-v1 → historia i modele → FastAPI /predict → Streamlit
-zapis oceny 2025 → późniejszy pomiar ───────────────────→ po odsłonięciu
-```
+1. **Pozyskanie.** [Skrypt z Playwright](../01_Dane/01_GUS_BDL/src/download.cjs) obsługuje kreator eksportów na stronie Banku Danych Lokalnych. [Drugi skrypt](../01_Dane/01_GUS_BDL/src/metadata.py) pobiera metadane przez API GUS. Dzięki nim można sprawdzić, co mierzy dany wskaźnik.
+2. **Przygotowanie.** [Kod budowy panelu](../01_Dane/01_GUS_BDL/src/build.py) łączy dane według kodu TERYT i roku. Pełny panel obejmuje 34 690 obserwacji z lat 2012–2025. Zapisane archiwa pozwalają odtworzyć tę samą wersję danych bez pobierania aktualnych wartości.
+3. **Analiza i uczenie.** W części opisowej można badać gminy do 2024 r. Na potrzeby prognozowania wydzielam dane do 2023 r. Po [kontroli jakości](../01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) tworzę cechy i porównuję modele w kolejnych oknach czasowych. [Metodologia](METODOLOGIA.md) wyjaśnia, które dane wolno wykorzystać w każdym oknie.
+4. **Ocena.** Dla pięciu wybranych modeli zapisano prognozy przed dołączeniem rzeczywistych wyników. [Ocena za 2025 r.](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md) porównuje modele i proste reguły na tych samych gminach.
 
 ## Trzy sposoby pracy
 
@@ -21,9 +19,10 @@ zapis oceny 2025 → późniejszy pomiar ─────────────
 
 ## Jak powstaje odpowiedź dla Turawy
 
-1. [Skrypt przygotowawczy](../05_Aplikacja/przygotuj.py) tworzy osobne zestawy dla API i interfejsu. [Weryfikacja wydania](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) obejmuje też sumy pakietów przed ich załadowaniem.
-2. Użytkownik wybiera P002 i TERYT `1609132`. Pydantic sprawdza żądanie. [FastAPI](../05_Aplikacja/src/api.py) używa [tego samego kodu predykcji](../03_Problemy_biznesowe/wspolne/pakiety.py), który obsługuje prognozy wielu gmin.
-3. Na ekranie widać trzy prognozy i ostatnią znaną liczbę rejestracji. Dopiero przycisk odsłonięcia wyniku pozwala porównać je z pomiarem. Odczyt zapisanego rozliczenia nie uruchamia nowego testu.
+1. [Skrypt przygotowawczy](../05_Aplikacja/przygotuj.py) tworzy oddzielne zestawy danych dla API i interfejsu. [Kontrola wydania](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) obejmuje również sumy kontrolne pakietów modeli.
+2. W Streamlit wybieramy P002, Turawę (`1609132`) i modele do porównania. Po kliknięciu **Prognozuj** interfejs wysyła żądanie do `/predict`. Pydantic sprawdza jego poprawność.
+3. [FastAPI](../05_Aplikacja/src/api.py) korzysta ze [wspólnego kodu predykcji](../03_Problemy_biznesowe/wspolne/pakiety.py). Dopasowany wcześniej `Pipeline` przetwarza cechy i oblicza prognozę bez ponownego uczenia. Dla lasu B otrzymujemy 75,31 rejestracji. Powtórzenie ostatniego znanego wyniku daje 66.
+4. **Pokaż rzeczywisty wynik** odsłania 56 rejestracji. Prosta reguła była bliżej wyniku. Obie prognozy prowadziły jednak do rezerwacji czterech terminów przy założeniu 5% rynku. To przykład różnicy między błędem modelu a kosztem decyzji.
 
 ## Dlaczego przewidziano PostgreSQL
 

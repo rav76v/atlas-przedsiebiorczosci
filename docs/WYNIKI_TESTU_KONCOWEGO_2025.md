@@ -1,23 +1,38 @@
 # Test końcowy 2025 · zmiana stanu, rejestracje i ryzyko spadku JDG
 
-**Żaden z pięciu finalistów nie spełnił kompletu przypisanych mu warunków biznesowych.** W P001 dobry wynik ogólny ukrył stratę w najmniejszych gminach. W P002 oszczędność w mniejszych gminach nie pokryła strat w większych. W P003 wynik zależał od tego, jak wykorzystano ocenę ryzyka. Próg nie wykrył żadnego spadku. Uporządkowanie gmin pomogło natomiast wybrać przypadki do przeglądu.
+**Żaden z pięciu modeli nie spełnił wszystkich kryteriów sukcesu ustalonych dla swojego zadania.** W każdym z trzech problemów o wyniku zdecydowało coś innego.
 
-[Trzy lekcje i pliki wynikowe](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md) · [protokół sprzed otwarcia](PROTOKOL_TESTU_KONCOWEGO_2025.md) · [metodologia](METODOLOGIA.md) · [wiarygodność i zakres kontroli](POCHODZENIE_WYDANIA.md)
+- **P001 · Zmiana liczby JDG.** W całej próbie las losowy wyraźnie poprawił wynik względem prognozy zerowej. W najmniejszych gminach ta prosta reguła okazała się dokładniejsza.
+- **P002 · Nowe rejestracje.** W symulacji pracy biura rachunkowego las B pozwolił zaoszczędzić 34 900 zł w gminach do 20 tys. mieszkańców. W większych gminach zwiększył koszt o 76 100 zł.
+- **P003 · Ryzyko spadku.** Przy ustalonym progu model nie wykrył żadnego spadku. Wśród 247 gmin wskazanych przez ranking potwierdzono 67 spadków. To dwa różne sposoby wykorzystania tej samej oceny ryzyka.
+
+[Trzy notebooki i pliki wynikowe](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md) · [protokół sprzed otwarcia](PROTOKOL_TESTU_KONCOWEGO_2025.md) · [metodologia](METODOLOGIA.md) · [wiarygodność i zakres kontroli](POCHODZENIE_WYDANIA.md)
 
 ## Co porównujemy
 
-21.12.2026 o **12:39:42 UTC** po odrębnej zgodzie właściciela otworzyłem jednocześnie test dla P001–P003. Porównuję zamrożone prognozy 2025-v1 z pomiarami GUS BDL bdl-v1 z wydania 02.12.2026. JDG oznacza tu osoby fizyczne prowadzące działalność według REGON. Symulowana decyzja przypada na 31.12.2024. Wszystkie cechy i etykiety treningowe kończą się najpóźniej w 2023. Każdy model wytrenowano wcześniej na 24 640 parach. W tym etapie nie uczyłem modeli i nie poprawiałem prognoz.
+Symuluję decyzję z **31 grudnia 2024 r.** Wszystkie cechy i wyniki użyte do treningu pochodzą z lat do 2023 r. włącznie. Każdy model uczył się na 24 640 przykładach. Skrót JDG oznacza w tym badaniu osoby fizyczne prowadzące działalność gospodarczą ujęte w statystykach REGON.
 
-W walidacji podaję średnie z czterech rozszerzających się okien z równą wagą lat 2020–2023. Liczebności i liczby wykryć sumuję. W teście mam jeden rok. Redukcja MAE to 100 × (1 − MAE metody / MAE reguły). Średni błąd i błąd sumy mają znak prognoza minus pomiar. Zaokrąglam prezentację. [Pełna precyzja porównania](../03_Problemy_biznesowe/wspolne/ocena_2025/wyniki/porownanie.csv) i [98 wierszy metryk](../03_Problemy_biznesowe/wspolne/ocena_2025/wyniki/miary.csv) obejmują też miary w grupach.
+Jednorazowy test trzech zadań odbył się po odrębnej zgodzie na ocenę, 21 grudnia 2026 r. o **12:39:42 UTC**. Zamrożone prognozy `2025-v1` porównałem z danymi GUS BDL z wydania `bdl-v1` z 2 grudnia 2026 r. Na tym etapie nie uczyłem już modeli ani nie poprawiałem prognoz.
 
-**Pokrycie wyniosło 2436 z 2477 gmin (98,34%) dla każdej procedury.** Spośród 12 385 prognoz ML oceniłem 12 180. Do list z 2023 dołączyłem pomiary po dokładnym TERYT. Dla P001 i P003 wymagam obu stanów N, dla P002 rejestracji R z 2025 i ciągłości kodu także w 2024. Nie wykorzystuję R z 2024. Nie zastępuję brakujących wartości zerem.
+W walidacji każdy z czterech lat 2020–2023 ma taką samą wagę. Liczbę prognoz i wykrytych spadków sumuję. Test obejmuje jeden rok. W tabelach zaokrąglam wartości. [Pełne porównanie](../03_Problemy_biznesowe/wspolne/ocena_2025/wyniki/porownanie.csv) i [98 wierszy metryk](../03_Problemy_biznesowe/wspolne/ocena_2025/wyniki/miary.csv) zawierają też wyniki dla poszczególnych grup.
+
+### Jak czytać miary błędu
+
+- **MAE** mówi, o ile przeciętnie model pomylił się w jednej gminie, bez względu na kierunek pomyłki. Procentową poprawę obliczam ze wzoru `100 × (1 − MAE modelu / MAE reguły)`.
+- **RMSE** silniej uwzględnia duże pomyłki. Wysokie RMSE przy niewielkim MAE zachęca do sprawdzenia, gdzie model pomylił się najbardziej.
+- **R²** porównuje sumę kwadratów błędów z wynikiem uzyskanym przez przypisanie wszystkim gminom średniej z ocenianej próby. Wartość ujemna oznacza wynik gorszy od tego odniesienia.
+- **Średni błąd i błąd sumy** zachowują znak różnicy „prognoza minus pomiar”. Wynik dodatni oznacza przeszacowanie. Przy sumowaniu zawyżone i zaniżone prognozy mogą się wzajemnie znosić.
+
+### Dla ilu gmin można ocenić prognozę?
+
+**Dla każdej metody udało się ocenić 2436 z 2477 gmin (98,34%).** Łącznie to 12 180 z 12 385 prognoz ML. Listę gmin z 2023 r. połączyłem z późniejszymi pomiarami według pełnego kodu TERYT. W P001 i P003 potrzebny był stan JDG na koniec 2024 i 2025 r. W P002 sprawdziłem ciągłość kodu również w 2024 r., choć do oceny potrzeba wyłącznie liczby rejestracji z 2025 r. Braków nie zastępowałem zerami.
 
 | Przejście | Ubyło kodów | Przybyło | Skutek dla pierwotnej listy |
 |---|---:|---:|---|
 | 2023 → 2024 | 34 | 34 | 34 kodów brakuje w obu kolejnych latach |
 | 2024 → 2025 | 7 | 9 | 7 kolejnych kodów brakuje w 2025 |
 
-Wszystkie 41 braków wynika z ciągłości kodu. Nie ma dodatkowych braków wymaganych pomiarów. Nie dopisałem późniejszych kodów ani nie zgadywałem następstwa po nazwie. Sam ubytek kodu nie dowodzi likwidacji gminy. Bez niezależnej mapy ciągłości terytoriów nie rozstrzygam połączeń i zmian granic. Zachowany kod nie gwarantuje identycznego obszaru.
+Wszystkie 41 braków wynika z przerwania ciągłości kodu TERYT. Nie ma dodatkowych braków wymaganych pomiarów. Nie dopisałem późniejszych kodów ani nie zgadywałem następstwa po nazwie. Sam ubytek kodu nie dowodzi likwidacji gminy. Bez niezależnej mapy ciągłości terytoriów nie rozstrzygam połączeń i zmian granic. Zachowany kod nie gwarantuje identycznego obszaru.
 
 **Ograniczenie zaślepienia.** Podczas sprawdzania opisów administracyjnych przed otwarciem testu w wynikach wyszukiwania pojawił się pojedynczy przykład z wcześniejszego raportu jakości, dotyczący Supraśla (zmiana −1499 i saldo +3 w roku powstania Grabówki). Filtr lat przepuścił fragment bez oznaczenia roku. Nie zestawiono go wtedy z prognozą. Zdarzenie zgłoszono i zapisano przed oceną, dlatego nie można deklarować pełnego zaślepienia. Gminy nie wykluczono z powodu błędu. Protokół, kryteria, kandydaci, dane wejściowe i kolejność były już utrwalone. Wyniki uwzględniają zaplanowaną kontrolę wrażliwości na skoki powierzchni.
 
@@ -32,7 +47,7 @@ Celem jest N(2025) − N(2024). Różnica stanów może odbiegać od salda rejes
 | Średnia trzech | 23,442 | **15,946** | 53,04 | 0,970 | +7,39 | 9,33 | 87,21 → 79,72% | 41 → 23 |
 | Las B, główny | 22,573 | 17,698 | 74,75 | 0,941 | +7,59 | 9,98 | 91,48 → 81,57% | 4 → 2 |
 
-**Warunki sukcesu lasu B.** Pierwszy spełniłem. Redukcja MAE względem zera wyniosła 57,03% przy minimum 10% (walidacja 51,25%). Drugiego nie spełniłem. Do 5000 mieszkańców MAE wzrósł z 6,39 do 8,80. W walidacji nie pogorszył się w żadnym z czterech lat. W teście łączny wynik kryteriów zmienił się z pozytywnego na negatywny.
+**Dlaczego las B nie spełnił obu kryteriów?** W całej próbie zmniejszył MAE o 57,03% względem prognozy zerowej przy wymaganym minimum 10% (w walidacji o 51,25%). Drugi warunek chronił najmniejsze gminy przed pogorszeniem wyniku. W tych samych 692 gminach do 5000 mieszkańców MAE wyniosło 6,39 dla prognozy zerowej i 8,80 dla lasu B. W żadnym z czterech lat walidacji nie wystąpiło takie pogorszenie.
 
 | Ludność 2023 / kontrola | n | MAE zera | Ostatnia | Średnia trzech | Las B |
 |---|---:|---:|---:|---:|---:|
@@ -43,7 +58,9 @@ Celem jest N(2025) − N(2024). Różnica stanów może odbiegać od salda rejes
 | Pełna historia | 2401 | 41,43 | 19,01 | 15,85 | 17,73 |
 | Po pominięciu skoków powierzchni | 2431 | 40,54 | 18,31 | 15,20 | 16,94 |
 
-Przy niepełnym oknie średniej stosuję zamrożoną ostatnią zmianę, a w razie jej braku zero. W wydanej populacji było 35 niepełnych historii P001, w tym 15 bez ostatniej zmiany. Sprawdziłem wrażliwość na co najmniej 1% zmiany powierzchni między 2024 i 2025 co do modułu. Dotyczy to obu gmin Chełm, Kamienicy, Supraśla i miejskiego Kołobrzegu. Po pominięciu tych pięciu przypadków kolejność MAE pozostaje taka sama. Sygnał zmiany powierzchni nie wystarcza do ustalenia przyczyny.
+Jeżeli brakuje trzech kolejnych zmian do obliczenia średniej, stosuję ostatnią dostępną zmianę, a w razie jej braku przyjmuję zero. Spośród 35 gmin z niepełną historią w 15 brakowało również ostatniej zmiany.
+
+Sprawdziłem, czy na kolejność metod wpływają gminy, których powierzchnia wzrosła lub zmalała o co najmniej 1% między 2024 a 2025 r. Dotyczyło to obu gmin o nazwie Chełm, Kamienicy, Supraśla i miasta Kołobrzeg. Po pominięciu tych pięciu przypadków kolejność według MAE pozostała taka sama. Samo odnotowanie zmiany powierzchni nie wyjaśnia przyczyny zmiany liczby JDG.
 
 **Wniosek praktyczny.** Ostatnia zmiana, najlepsza w walidacji, tym razem ustąpiła lasowi i średniej trzech zmian. Widzę wartość prostych reguł jako punktu kontroli szacunków dla samorządu. Przy prognozie kierunku rozróżniam minus, zero i plus. Las pomylił się m.in. w Poznaniu (+1931), Gdańsku (+1663) i Supraślu (+1627, powierzchnia −34,28%). Mimo 81,57% trafnych znaków zidentyfikował zaledwie 2 z 381 spadków. Ostatnia zmiana wykryła 64, lecz dała 196 fałszywych wskazań. Sam znak prognozy jest słabym narzędziem ostrzegania.
 
@@ -84,7 +101,7 @@ W hipotetycznym biurze 5% rynku oznacza jedno miejsce na każde rozpoczęte 20 r
 | Las C | 1251 | 524 | 334 700 | −22 300 |
 | Boosting B | 1566 | 451 | 337 000 | −24 600 |
 
-**Hipoteza eksploracyjna z walidacji.** W gminach do 20 tys. mieszkańców względna redukcja MAE lasu B miała być dodatnia i większa niż w pozostałych. Obie nierówności zaszły w 2025. Poprawa w czterech wcześniejszych latach wynosiła odpowiednio 20,31%, 6,38%, 17,45% i 20,98%. Wynik nie ogranicza populacji głównej. W mniejszych gminach prognoza sumy odchyla się nawet bardziej od pomiaru niż przy prostej regule.
+**Czy las B lepiej sprawdza się w mniejszych gminach?** Tę hipotezę postawiłem po analizie walidacji. W gminach do 20 tys. mieszkańców las B zmniejszył MAE względem reguły o 20,31%, 6,38%, 17,45% i 20,98% w kolejnych latach 2020–2023. W teście 2025 poprawa wyniosła **9,46%**, podczas gdy w większych gminach MAE wzrosło o 22,90%. Nawet w mniejszych gminach poprawa prognoz lokalnych wystąpiła przy większym błędzie sumy rejestracji. Główna ocena nadal obejmuje wszystkie porównywalne gminy.
 
 | Grupa | n | Metoda | MAE | Poprawa | Błąd sumy | Nadmiar / niedobór | Koszt (zł) | Oszczędność (zł) |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
@@ -99,7 +116,9 @@ W hipotetycznym biurze 5% rynku oznacza jedno miejsce na każde rozpoczęte 20 r
 
 ## P003 · automatyczny alarm
 
-Spadek oznacza N(2025) < N(2024). Równość zaliczam do klasy 0. Z 2436 ocen mam 381 spadków i 2055 pozostałych przypadków. **Przy progu 0,80 las B bez wag wydał 0 alarmów na 2477 prognoz.** Nie przekroczyłem budżetu. Macierz podaję w kolejności TN, FP, FN, TP. Przy braku alarmów zapisuję precision i F1 umownie jako zero.
+Spadek oznacza N(2025) < N(2024). Powtórzenie stanu z poprzedniego roku oraz wzrost należą do klasy 0. Wśród 2436 gmin z porównywalnym pomiarem odnotowano 381 spadków i 2055 pozostałych przypadków.
+
+**Przy progu 0,80 las B bez wag nie wygenerował żadnego alarmu dla 2477 gmin.** Zmieścił się więc w limicie alarmów, ale przeoczył wszystkie 381 potwierdzonych spadków. W tabeli TN oznacza poprawny brak alarmu, FP fałszywy alarm, FN przeoczony spadek, a TP trafny alarm. Przy braku alarmów przyjmuję umownie zero dla precyzji i F1.
 
 | Decyzja | TN | FP | FN | TP | Accuracy | Precision | Recall | F1 | Koszt łączny | Koszt/gminę wal. → test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -168,7 +187,7 @@ Tutaj dzielę sumy liczników przez sumy mianowników dla całego budżetu walid
 
 W największej grupie miast jest tylko jeden spadek. Pozornie idealne AUC i AP są kruche. Wśród przeoczonych przypadków najniższe oceny miały Supraśl (0,0032), Miejsce Piastowe (0,0114) i wiejska Kościerzyna (0,0115). Starachowice z oceną 0,5095 otworzyły rozliczalną część listy bez faktycznego spadku.
 
-**Porównanie z losowaniem bez zwracania.** Najpierw liczę 243 × 381 / 2436, następnie sumę iloczynów liczby ocenionych miejsc i udziału spadków w każdej klasie wielkości. Wynik to odpowiednio **1,76 i 1,55 razy** tyle trafień, ile oczekiwałbym przy losowaniu. Wielkość gmin tłumaczy część przewagi. To porównanie warunkowe wobec pokrycia. Nie testuję istotności. Hipotetyczny koszt listy jako alarmów wynosi 0,4589 na ocenioną gminę, tylko o 2,19% mniej od ciszy. Listę wykorzystałbym do ustalenia kolejności ręcznej analizy, z kontrolą granic i lokalnego kontekstu. Nie zmieniam progu 0,80.
+**Porównanie z losowaniem bez zwracania.** Najpierw liczę 243 × 381 / 2436, następnie sumę iloczynów liczby ocenionych miejsc i udziału spadków w każdej klasie wielkości. Wynik to odpowiednio **1,76 i 1,55 razy** tyle trafień, ile oczekiwałbym przy losowaniu. Wielkość gmin tłumaczy część przewagi. To porównanie warunkowe wobec pokrycia. Nie testuję istotności. Hipotetyczny koszt listy jako alarmów wynosi 0,4589 na ocenioną gminę, tylko o 2,19% mniej niż przy braku alarmów. Listę wykorzystałbym do ustalenia kolejności ręcznej analizy, z kontrolą granic i lokalnego kontekstu. Nie zmieniam progu 0,80.
 
 ## Jak czytać wynik dla konkretnej gminy
 
@@ -183,13 +202,13 @@ W tabeli podaję prognozę lasu B i pomiar, a w P003 ocenę i miejsce w zamrożo
 | 0201022 | Bolesławiec, wiejska | +44,22 → +67 | 138,11 → 136 | 0,0218 / 2166 |
 | 1018012 | Bolesławiec, powiat wieruszowski | +13,55 → brak | 24,07 → brak | 0,1037 / 1097 |
 
-Turawa pokazuje różnicę między trafną prognozą stanu a zbyt dużą prognozą napływu. W Karpaczu dokładniejsza była ostatnia zmiana (+2). Jastarnia trafiła do TOP 10%, lecz przy równości stanów klasa to 0. W mieście Bolesławiec pomiar wymagałby 14 miejsc w biurze, las sugerował 15, a reguła 16. Dla kodu 1018012 zabrakło ciągłości w obu późniejszych latach. Nie przenoszę prognozy na inny kod.
+W **Turawie** las B prognozował wzrost liczby JDG o 21,29, a liczba wpisów wzrosła o 22. Jednocześnie przewidział 75,31 nowych rejestracji wobec rzeczywistych 56. Zmiana stanu i liczba nowych wpisów odpowiadają na różne pytania. Dobre oszacowanie jednej wielkości nie gwarantuje równie dobrej prognozy drugiej.
 
-## Ograniczenia i materiał na zaliczenie
+W Karpaczu dokładniejsza była ostatnia zmiana (+2). Jastarnia trafiła do TOP 10%, lecz liczba JDG pozostała tam bez zmian. W mieście Bolesławiec rzeczywista liczba rejestracji odpowiadała 14 miejscom w symulacji biura rachunkowego. Las sugerował 15 miejsc, a prosta reguła 16. Dla Bolesławca o kodzie 1018012 zabrakło ciągłości kodu w obu późniejszych latach, więc prognoza pozostała bez oceny.
+
+## Granice interpretacji
 
 - Cztery okna walidacji i jeden test odpowiadają na pytanie o przyszłość znanych gmin. 2436 gmin nie zastępuje kolejnych niezależnych lat. Wyniki nie opisują nowych jednostek ani nierozliczonych prognoz.
 - Opieram się na jednej potencjalnie zrewidowanej migawce, z założonym opóźnieniem publikacji. TERYT i powierzchnia nie dają pełnej porównywalności obszarów. Także częstość spadków wyraźnie zmieniła się między okresami.
-- Właściciel bez konsultacji z prowadzącym zaakceptował powtarzanie TERYT między latami oraz ograniczenie testu do 5 z 27 wariantów ML po walidacji. Przy literalnej interpretacji rozłączności gmin i testowania wszystkich wariantów pozostaje ryzyko zaliczeniowe. Tolerancja 2% nie dowodzi równoważności statystycznej.
+- W prognozowaniu dopuściłem występowanie tych samych gmin w różnych latach i ograniczyłem test do 5 z 27 wariantów ML. Decyzje te podjąłem bez konsultacji z prowadzącym. Przy dosłownym odczytaniu wymogu rozłączności gmin i oceny wszystkich wariantów są to odstępstwa od zasad kursu. [Metodologia](METODOLOGIA.md) wyjaśnia wybór. Tolerancja 2% nie dowodzi równoważności statystycznej.
 - Wynik 2025 opisuję bez ponownego wyboru procedur. Nie zmieniam zastosowania głównego, progów ani reguł sukcesu. Koszty są scenariuszami.
-
-Na prezentację proponuję pięć plansz. Najpierw oś czasu od zamrożenia do oceny i 41 braków. Potem dwa wykresy MAE z lekcji P001 i P002, bilans kosztów z Warszawą i Bolesławcem oraz zestawienie zerowej czułości z 67 trafieniami listy. Zakończyłbym pytaniem, którą decyzję użytkownik może bezpiecznie podjąć na podstawie takiego wyniku.
