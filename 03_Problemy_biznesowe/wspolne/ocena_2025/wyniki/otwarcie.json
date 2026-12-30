@@ -1,0 +1,29 @@
+{
+  "start_utc": "2026-12-21T12:39:42.861918+00:00",
+  "wydanie": "2025-v1",
+  "pakiety": {
+    "P001/B_las/pipeline.pkl": "cbdabc7971212254e8b788a23682e84b4f6b36e4d93e8682a37332ea12b7b76d",
+    "P002/B_boosting/pipeline.pkl": "7797817d502f820f828363eb824d2e7c79664110166ae7a3b57d08d7912dc1bb",
+    "P002/B_las/pipeline.pkl": "e4b30ee9e0adcbcca487e063e5022d594319401d84d230f83c8e222ad02932da",
+    "P002/C_las/pipeline.pkl": "a08d8dc210d62139ec76d1bc3c727f3090b88124b8497805f28b7e290be12052",
+    "P003/B_las_bez/pipeline.pkl": "93a7b72bd023643ed8122f1eb2a5260e7fcdb08b46bea9d5ffddb1d8c823737a"
+  },
+  "kod_oceny": "b9bcb66df2d8808bd19ef66e8977325b053a6afc",
+  "zamrozenie": "0801db7abc6718bf9a2d756ba5a7e607523c6608",
+  "dokumentacja": "af52e8b",
+  "zrodlo": "GUS BDL bdl-v1 2026-12-02",
+  "panel_sha256": "54cd4850bfcbba28fbd57c1aa08f05619721089eb1cde8ead252ed1676d1fb94",
+  "sha256": {
+    "01_Dane/01_GUS_BDL/processed/bdl-v1/manifest.json": "df9fde944484cb79d54b6a17c7a62c7f5578ba688c659554b08f54557b962007",
+    "docs/PROTOKOL_TESTU_KONCOWEGO_2025.md": "2d8549ec3aad9f4de9217aa499ded89e5afb814cc2cda761d37f28695556b23a",
+    "03_Problemy_biznesowe/wspolne/zamrozenie/2025-v1/manifest.json": "86e4d2687d836b76450f9be1061f382fd67864ec4505156fc9a53a94558def3f",
+    "03_Problemy_biznesowe/wspolne/results/porownanie.csv": "cf0b773f20baff44bfa61c54b4cf6e19b6baf77ebfcd8f143516b1b6f06db0e5",
+    "03_Problemy_biznesowe/wspolne/results/top10.csv": "238ce2edbcbce4d84fc27ec50d1c93aa2d4d53d8c6f42fb375b068d7159b1402"
+  },
+  "python": "3.13.18",
+  "biblioteki": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

@@ -1,0 +1,239 @@
+rok,teryt,gmina,zmiana
+2013,0265011,Wałbrzych od 2013,wchodzi
+2013,0221091,Wałbrzych od 2003 do 2012,wychodzi
+2014,0605063,Modliborzyce,wchodzi
+2014,1412123,Mrozy,wchodzi
+2014,1818053,Zaklików,wchodzi
+2014,2213013,Czarna Woda,wchodzi
+2014,3020033,Dobrzyca,wchodzi
+2014,3204073,Stepnica,wchodzi
+2014,0605062,Modliborzyce,wychodzi
+2014,1412122,Mrozy,wychodzi
+2014,1818052,Zaklików,wychodzi
+2014,2213011,Czarna Woda,wychodzi
+2014,3020032,Dobrzyca,wychodzi
+2014,3204072,Stepnica,wychodzi
+2015,2211043,Władysławowo,wchodzi
+2015,2601063,Stopnica,wchodzi
+2015,3020013,Chocz,wchodzi
+2015,0809102,Zielona Góra,wychodzi
+2015,2211041,Władysławowo,wychodzi
+2015,2601062,Stopnica,wychodzi
+2015,3020012,Chocz,wychodzi
+2016,0202033,Pieszyce,wchodzi
+2016,0603113,Siedliszcze,wchodzi
+2016,0607083,Urzędów,wchodzi
+2016,0618053,Lubycza Królewska,wchodzi
+2016,3006013,Jaraczewo,wchodzi
+2016,0202031,Pieszyce,wychodzi
+2016,0603112,Siedliszcze,wychodzi
+2016,0607082,Urzędów,wychodzi
+2016,0618052,Lubycza Królewska,wychodzi
+2016,3006012,Jaraczewo,wychodzi
+2017,0603153,Rejowiec,wchodzi
+2017,2211023,Jastarnia,wchodzi
+2017,2604123,Morawica,wchodzi
+2017,3007083,Opatówek,wchodzi
+2017,3209053,Mielno,wchodzi
+2017,0603152,Rejowiec,wychodzi
+2017,2211021,Jastarnia,wychodzi
+2017,2604122,Morawica,wychodzi
+2017,3007082,Opatówek,wychodzi
+2017,3209052,Mielno,wychodzi
+2018,0612023,Józefów nad Wisłą,wchodzi
+2018,0804073,Otyń,wchodzi
+2018,1404043,Sanniki,wchodzi
+2018,1609123,Tułowice,wchodzi
+2018,2601083,Wiślica,wchodzi
+2018,2604073,Łagów,wchodzi
+2018,2605043,Radoszyce,wchodzi
+2018,0612022,Józefów nad Wisłą,wychodzi
+2018,0804072,Otyń,wychodzi
+2018,1404042,Sanniki,wychodzi
+2018,1609122,Tułowice,wychodzi
+2018,2601082,Wiślica,wychodzi
+2018,2604072,Łagów,wychodzi
+2018,2605042,Radoszyce,wychodzi
+2019,1214023,Koszyce,wchodzi
+2019,1437033,Lubowidz,wchodzi
+2019,2601033,Nowy Korczyn,wchodzi
+2019,2601043,Pacanów,wchodzi
+2019,2603043,Opatowiec,wchodzi
+2019,2604133,Nowa Słupia,wchodzi
+2019,2604153,Pierzchnica,wchodzi
+2019,2612033,Oleśnica,wchodzi
+2019,2612083,Szydłów,wchodzi
+2019,2817083,Wielbark,wchodzi
+2019,1214022,Koszyce,wychodzi
+2019,1437032,Lubowidz,wychodzi
+2019,2601032,Nowy Korczyn,wychodzi
+2019,2601042,Pacanów,wychodzi
+2019,2603042,Opatowiec,wychodzi
+2019,2604132,Nowa Słupia,wychodzi
+2019,2604152,Pierzchnica,wychodzi
+2019,2612032,Oleśnica,wychodzi
+2019,2612082,Szydłów,wychodzi
+2019,2817082,Wielbark,wychodzi
+2019,3203042,Ostrowice,wychodzi
+2020,1004063,Piątek,wchodzi
+2020,1018043,Lututów,wchodzi
+2020,1420043,Czerwińsk nad Wisłą,wchodzi
+2020,2609033,Klimontów,wchodzi
+2020,1004062,Piątek,wychodzi
+2020,1018042,Lututów,wychodzi
+2020,1420042,Czerwińsk nad Wisłą,wychodzi
+2020,2609032,Klimontów,wychodzi
+2021,0224033,Kamieniec Ząbkowicki,wchodzi
+2021,0602063,Goraj,wchodzi
+2021,0608053,Kamionka,wchodzi
+2021,1409063,Solec nad Wisłą,wchodzi
+2021,1420113,Sochocin,wchodzi
+2021,1438053,Wiskitki,wchodzi
+2021,1813023,Dubiecko,wchodzi
+2021,2602093,Wodzisław,wchodzi
+2021,3001023,Budzyń,wchodzi
+2021,3007053,Koźminek,wchodzi
+2021,0224032,Kamieniec Ząbkowicki,wychodzi
+2021,0602062,Goraj,wychodzi
+2021,0608052,Kamionka,wychodzi
+2021,1409062,Solec nad Wisłą,wychodzi
+2021,1420112,Sochocin,wychodzi
+2021,1438052,Wiskitki,wychodzi
+2021,1813022,Dubiecko,wychodzi
+2021,2602092,Wodzisław,wychodzi
+2021,3001022,Budzyń,wychodzi
+2021,3007052,Koźminek,wychodzi
+2022,0414083,Pruszcz,wchodzi
+2022,0606043,Izbica,wchodzi
+2022,1008063,Lutomiersk,wchodzi
+2022,1015013,Bolimów,wchodzi
+2022,1412043,Cegłów,wchodzi
+2022,1420083,Nowe Miasto,wchodzi
+2022,1425063,Jedlnia-Letnisko,wchodzi
+2022,2404123,Olsztyn,wchodzi
+2022,2606023,Iwaniska,wchodzi
+2022,3019033,Kaczory,wchodzi
+2022,0414082,Pruszcz,wychodzi
+2022,0606042,Izbica,wychodzi
+2022,1008062,Lutomiersk,wychodzi
+2022,1015012,Bolimów,wychodzi
+2022,1412042,Cegłów,wychodzi
+2022,1420082,Nowe Miasto,wychodzi
+2022,1425062,Jedlnia-Letnisko,wychodzi
+2022,2404122,Olsztyn,wychodzi
+2022,2606022,Iwaniska,wychodzi
+2022,3019032,Kaczory,wychodzi
+2023,0218033,Miękinia,wchodzi
+2023,1002033,Dąbrowice,wchodzi
+2023,1010083,Rozprza,wchodzi
+2023,1016103,Ujazd,wchodzi
+2023,1021043,Jeżów,wchodzi
+2023,1208043,Książ Wielki,wchodzi
+2023,1211033,Czarny Dunajec,wchodzi
+2023,1412103,Latowicz,wchodzi
+2023,1419023,Bodzanów,wchodzi
+2023,1430023,Jastrząb,wchodzi
+2023,1434063,Jadów,wchodzi
+2023,2416093,Włodowice,wchodzi
+2023,2604083,Łopuszno,wchodzi
+2023,2604143,Piekoszów,wchodzi
+2023,3019053,Miasteczko Krajeńskie,wchodzi
+2023,0218032,Miękinia,wychodzi
+2023,1002032,Dąbrowice,wychodzi
+2023,1010082,Rozprza,wychodzi
+2023,1016102,Ujazd,wychodzi
+2023,1021042,Jeżów,wychodzi
+2023,1208042,Książ Wielki,wychodzi
+2023,1211032,Czarny Dunajec,wychodzi
+2023,1412102,Latowicz,wychodzi
+2023,1419022,Bodzanów,wychodzi
+2023,1430022,Jastrząb,wychodzi
+2023,1434062,Jadów,wychodzi
+2023,2416092,Włodowice,wychodzi
+2023,2604082,Łopuszno,wychodzi
+2023,2604142,Piekoszów,wychodzi
+2023,3019052,Miasteczko Krajeńskie,wychodzi
+2024,0408023,Bobrowniki,wchodzi
+2024,0408053,Kikół,wchodzi
+2024,0419023,Gąsawa,wchodzi
+2024,0601113,Piszczac,wchodzi
+2024,0602143,Turobin,wchodzi
+2024,0615033,Czemierniki,wchodzi
+2024,0811033,Brody,wchodzi
+2024,1004043,Grabów,wchodzi
+2024,1005053,Kiernozia,wchodzi
+2024,1007013,Białaczów,wchodzi
+2024,1007083,Żarnów,wchodzi
+2024,1016053,Inowłódz,wchodzi
+2024,1017053,Osjaków,wchodzi
+2024,1018013,Bolesławiec,wchodzi
+2024,1020073,Parzęczew,wchodzi
+2024,1403073,Maciejowice,wchodzi
+2024,1407023,Głowaczów,wchodzi
+2024,1407063,Magnuszew,wchodzi
+2024,1409023,Ciepielów,wchodzi
+2024,1409053,Sienno,wchodzi
+2024,1412063,Dobre,wchodzi
+2024,1412133,Siennica,wchodzi
+2024,1417063,Osieck,wchodzi
+2024,1423023,Gielniów,wchodzi
+2024,1423043,Odrzywół,wchodzi
+2024,1425093,Przytyk,wchodzi
+2024,1605033,Strzeleczki,wchodzi
+2024,1813013,Bircza,wchodzi
+2024,1814043,Jawornik Polski,wchodzi
+2024,2404143,Przyrów,wchodzi
+2024,2605023,Gowarczów,wchodzi
+2024,2612013,Bogoria,wchodzi
+2024,3008063,Rychtal,wchodzi
+2024,3028043,Mieścisko,wchodzi
+2024,0408022,Bobrowniki,wychodzi
+2024,0408052,Kikół,wychodzi
+2024,0419022,Gąsawa,wychodzi
+2024,0601112,Piszczac,wychodzi
+2024,0602142,Turobin,wychodzi
+2024,0615032,Czemierniki,wychodzi
+2024,0811032,Brody,wychodzi
+2024,1004042,Grabów,wychodzi
+2024,1005052,Kiernozia,wychodzi
+2024,1007012,Białaczów,wychodzi
+2024,1007082,Żarnów,wychodzi
+2024,1016052,Inowłódz,wychodzi
+2024,1017052,Osjaków,wychodzi
+2024,1018012,Bolesławiec,wychodzi
+2024,1020072,Parzęczew,wychodzi
+2024,1403072,Maciejowice,wychodzi
+2024,1407022,Głowaczów,wychodzi
+2024,1407062,Magnuszew,wychodzi
+2024,1409022,Ciepielów,wychodzi
+2024,1409052,Sienno,wychodzi
+2024,1412062,Dobre,wychodzi
+2024,1412132,Siennica,wychodzi
+2024,1417062,Osieck,wychodzi
+2024,1423022,Gielniów,wychodzi
+2024,1423042,Odrzywół,wychodzi
+2024,1425092,Przytyk,wychodzi
+2024,1605032,Strzeleczki,wychodzi
+2024,1813012,Bircza,wychodzi
+2024,1814042,Jawornik Polski,wychodzi
+2024,2404142,Przyrów,wychodzi
+2024,2605022,Gowarczów,wychodzi
+2024,2612012,Bogoria,wychodzi
+2024,3008062,Rychtal,wychodzi
+2024,3028042,Mieścisko,wychodzi
+2025,0614053,Końskowola,wchodzi
+2025,0614063,Kurów,wchodzi
+2025,0614103,Wąwolnica,wchodzi
+2025,1207132,Szczawa,wchodzi
+2025,1436013,Kazanów,wchodzi
+2025,2002162,Grabówka,wchodzi
+2025,2212063,Kobylnica,wchodzi
+2025,2602083,Sobków,wchodzi
+2025,3025053,Zaniemyśl,wchodzi
+2025,0614052,Końskowola,wychodzi
+2025,0614062,Kurów,wychodzi
+2025,0614102,Wąwolnica,wychodzi
+2025,1436012,Kazanów,wychodzi
+2025,2212062,Kobylnica,wychodzi
+2025,2602082,Sobków,wychodzi
+2025,3025052,Zaniemyśl,wychodzi

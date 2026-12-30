@@ -1,0 +1,340 @@
+{
+  "years": {
+    "2012": {
+      "gminy": 2479,
+      "pary_kolejnych_lat": 0,
+      "stan_max_abs_roznica": 0,
+      "stan_pelne": 2479,
+      "stan_rozbieznosci": 0,
+      "zmiany_powierzchni_ha": 0
+    },
+    "2013": {
+      "gminy": 2479,
+      "pary_kolejnych_lat": 2478,
+      "stan_max_abs_roznica": 0,
+      "stan_pelne": 2479,
+      "stan_rozbieznosci": 0,
+      "wchodzi": 1,
+      "wychodzi": 1,
+      "zmiany_powierzchni_ha": 6
+    },
+    "2014": {
+      "gminy": 2479,
+      "pary_kolejnych_lat": 2473,
+      "stan_max_abs_roznica": 0,
+      "stan_pelne": 2479,
+      "stan_rozbieznosci": 0,
+      "wchodzi": 6,
+      "wychodzi": 6,
+      "zmiany_powierzchni_ha": 14
+    },
+    "2015": {
+      "gminy": 2478,
+      "pary_kolejnych_lat": 2475,
+      "stan_max_abs_roznica": 1,
+      "stan_pelne": 2478,
+      "stan_rozbieznosci": 1,
+      "wchodzi": 3,
+      "wychodzi": 4,
+      "zmiany_powierzchni_ha": 5
+    },
+    "2016": {
+      "gminy": 2478,
+      "pary_kolejnych_lat": 2473,
+      "stan_max_abs_roznica": 0,
+      "stan_pelne": 2478,
+      "stan_rozbieznosci": 0,
+      "wchodzi": 5,
+      "wychodzi": 5,
+      "zmiany_powierzchni_ha": 8
+    },
+    "2017": {
+      "gminy": 2478,
+      "pary_kolejnych_lat": 2473,
+      "stan_max_abs_roznica": 4,
+      "stan_pelne": 2478,
+      "stan_rozbieznosci": 2,
+      "wchodzi": 5,
+      "wychodzi": 5,
+      "zmiany_powierzchni_ha": 17
+    },
+    "2018": {
+      "gminy": 2478,
+      "pary_kolejnych_lat": 2471,
+      "stan_max_abs_roznica": 4,
+      "stan_pelne": 2478,
+      "stan_rozbieznosci": 15,
+      "wchodzi": 7,
+      "wychodzi": 7,
+      "zmiany_powierzchni_ha": 16
+    },
+    "2019": {
+      "gminy": 2477,
+      "pary_kolejnych_lat": 2467,
+      "rej_max_abs_roznica": 1,
+      "rej_pelne": 2477,
+      "rej_rozbieznosci": 3,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2477,
+      "stan_max_abs_roznica": 4,
+      "stan_pelne": 2477,
+      "stan_rozbieznosci": 14,
+      "wchodzi": 10,
+      "wychodzi": 11,
+      "wyr_max_abs_roznica": 4,
+      "wyr_pelne": 2477,
+      "wyr_rozbieznosci": 8,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2477,
+      "zmiany_powierzchni_ha": 28
+    },
+    "2020": {
+      "gminy": 2477,
+      "pary_kolejnych_lat": 2473,
+      "rej_max_abs_roznica": 1,
+      "rej_pelne": 2477,
+      "rej_rozbieznosci": 4,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2477,
+      "stan_max_abs_roznica": 4,
+      "stan_pelne": 2477,
+      "stan_rozbieznosci": 14,
+      "wchodzi": 4,
+      "wychodzi": 4,
+      "wyr_max_abs_roznica": 3,
+      "wyr_pelne": 2477,
+      "wyr_rozbieznosci": 3,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2477,
+      "zmiany_powierzchni_ha": 4
+    },
+    "2021": {
+      "gminy": 2477,
+      "pary_kolejnych_lat": 2467,
+      "rej_max_abs_roznica": 1,
+      "rej_pelne": 2477,
+      "rej_rozbieznosci": 1,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2477,
+      "stan_max_abs_roznica": 3,
+      "stan_pelne": 2477,
+      "stan_rozbieznosci": 13,
+      "wchodzi": 10,
+      "wychodzi": 10,
+      "wyr_max_abs_roznica": 3,
+      "wyr_pelne": 2477,
+      "wyr_rozbieznosci": 3,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2477,
+      "zmiany_powierzchni_ha": 15
+    },
+    "2022": {
+      "gminy": 2477,
+      "pary_kolejnych_lat": 2467,
+      "rej_max_abs_roznica": 1,
+      "rej_pelne": 2477,
+      "rej_rozbieznosci": 2,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2477,
+      "stan_max_abs_roznica": 1,
+      "stan_pelne": 2477,
+      "stan_rozbieznosci": 13,
+      "wchodzi": 10,
+      "wychodzi": 10,
+      "wyr_max_abs_roznica": 5,
+      "wyr_pelne": 2477,
+      "wyr_rozbieznosci": 8,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2477,
+      "zmiany_powierzchni_ha": 1633
+    },
+    "2023": {
+      "gminy": 2477,
+      "pary_kolejnych_lat": 2462,
+      "rej_max_abs_roznica": 1,
+      "rej_pelne": 2477,
+      "rej_rozbieznosci": 1,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2477,
+      "stan_max_abs_roznica": 1,
+      "stan_pelne": 2477,
+      "stan_rozbieznosci": 12,
+      "wchodzi": 15,
+      "wychodzi": 15,
+      "wyr_max_abs_roznica": 3,
+      "wyr_pelne": 2477,
+      "wyr_rozbieznosci": 4,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2477,
+      "zmiany_powierzchni_ha": 157
+    },
+    "2024": {
+      "gminy": 2477,
+      "pary_kolejnych_lat": 2443,
+      "rej_max_abs_roznica": 0,
+      "rej_pelne": 2477,
+      "rej_rozbieznosci": 0,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2477,
+      "stan_max_abs_roznica": 1,
+      "stan_pelne": 2477,
+      "stan_rozbieznosci": 12,
+      "wchodzi": 34,
+      "wychodzi": 34,
+      "wyr_max_abs_roznica": 0,
+      "wyr_pelne": 2477,
+      "wyr_rozbieznosci": 0,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2477,
+      "zmiany_powierzchni_ha": 37
+    },
+    "2025": {
+      "gminy": 2479,
+      "pary_kolejnych_lat": 2470,
+      "rej_max_abs_roznica": 3,
+      "rej_pelne": 2479,
+      "rej_rozbieznosci": 32,
+      "rej_rozne_ogolem": 0,
+      "rej_sprawdzone_ogolem": 2479,
+      "stan_max_abs_roznica": 16,
+      "stan_pelne": 2479,
+      "stan_rozbieznosci": 93,
+      "wchodzi": 9,
+      "wychodzi": 7,
+      "wyr_max_abs_roznica": 3,
+      "wyr_pelne": 2479,
+      "wyr_rozbieznosci": 21,
+      "wyr_rozne_ogolem": 0,
+      "wyr_sprawdzone_ogolem": 2479,
+      "zmiany_powierzchni_ha": 823
+    }
+  },
+  "rows": 34690,
+  "distinct_teryt": 2598,
+  "continuous_teryt": 2360,
+  "indicators": 75,
+  "derived": [
+    "zmiana_stanu",
+    "saldo_rejestracji",
+    "roznica_stan_saldo"
+  ],
+  "keys": [
+    "teryt",
+    "rok",
+    "gmina",
+    "woj_kod",
+    "wojewodztwo",
+    "powiat_kod",
+    "powiat",
+    "rodzaj"
+  ],
+  "columns": 86,
+  "files": [
+    {
+      "subject": "P3007",
+      "file": "PODM_3007_CREL_20261202152103.zip",
+      "sha256": "2b18cc238d4074738dc848c7cf67f0470f7242fea178ce49f46fcbedd49579a0",
+      "csv_bytes": 86709958,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/25/439/3007"
+    },
+    {
+      "subject": "P2823",
+      "file": "PODM_2823_CREL_20261202163616.zip",
+      "sha256": "4025590fd773c660d2b824c1320468751ec4d322ec2e9af1a44dd50f561eb0d9",
+      "csv_bytes": 12581892,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/25/307/2823"
+    },
+    {
+      "subject": "P2824",
+      "file": "PODM_2824_CREL_20261202163637.zip",
+      "sha256": "897fe472a9df6b447d298448a01f0dd2d585c7cb6aa875f835ebb57294d153c4",
+      "csv_bytes": 12574002,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/25/309/2824"
+    },
+    {
+      "subject": "P3940",
+      "file": "PODM_3940_CREL_20261202163715.zip",
+      "sha256": "809e05f336fa862a7daafe19ed92053272924e8cd2a493fca491573b161df02b",
+      "csv_bytes": 74793402,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/25/307/3940"
+    },
+    {
+      "subject": "P3942",
+      "file": "PODM_3942_CREL_20261202163757.zip",
+      "sha256": "b6f7940c6a9c75ea0163e8fbbb2be5b68809c29e3789f1a1141165627f5053e4",
+      "csv_bytes": 74757830,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/25/309/3942"
+    },
+    {
+      "subject": "P1342",
+      "file": "LUDN_1342_CREL_20261202163852.zip",
+      "sha256": "5769ba3316d452ff10f0c3a6993ef5033f374ad7175e6ef3b2a53d68ab0ede37",
+      "csv_bytes": 76297943,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/3/7/1342"
+    },
+    {
+      "subject": "P1944",
+      "file": "RYNE_1944_CREL_20261202163919.zip",
+      "sha256": "87d9225ef38be311c3260e002ce58da2a206ac298105e885b8a4fcc36e999d10",
+      "csv_bytes": 6497704,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/4/12/1944"
+    },
+    {
+      "subject": "P1410",
+      "file": "PODZ_1410_CREL_20261202163940.zip",
+      "sha256": "e1e21abf5fcd5df5903e052293baf30c7c06f9dffd76b237c1dbd91e1843e360",
+      "csv_bytes": 9495894,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/1/441/1410"
+    },
+    {
+      "subject": "P1350",
+      "file": "LUDN_1350_CREL_20261202164055.zip",
+      "sha256": "6671f20b948275f0a66de492160f52d4441d33daf34f39932b223f03ddafcf49",
+      "csv_bytes": 164734609,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/3/8/1350"
+    },
+    {
+      "subject": "P1873",
+      "file": "LUDN_1873_CREL_20261202164141.zip",
+      "sha256": "c109a21efbe9c54eb125865632b07ab1bc33f75fb4c5809c6eafb7bbe1b3769e",
+      "csv_bytes": 43975530,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/3/534/1873"
+    },
+    {
+      "subject": "P2497",
+      "file": "WYNA_2497_CREL_20261202164202.zip",
+      "sha256": "2269ff22ccff6a054f9610b97ab50ba2d970f58b14a42c8d01be2155b99594bd",
+      "csv_bytes": 625166,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/40/403/2497"
+    },
+    {
+      "subject": "P2621",
+      "file": "FINA_2621_CREL_20261202164223.zip",
+      "sha256": "862a089e3dfe83effb3641d808167109d774cc1ccb8acd10a284eba75d1e67a6",
+      "csv_bytes": 10770677,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/27/423/2621"
+    },
+    {
+      "subject": "P2622",
+      "file": "FINA_2622_CREL_20261202174415.zip",
+      "sha256": "a6ffa05886aac59d8fe72b6915fc7c0d9218addccaed9f2581f1209a22dbad8a",
+      "csv_bytes": 10450126,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/27/423/2622"
+    },
+    {
+      "subject": "P2633",
+      "file": "FINA_2633_CREL_20261202174440.zip",
+      "sha256": "f6ae8b1719f7cdb50b92df4d89b79a7ff7404e7b630eb9052213251d099a7073",
+      "csv_bytes": 12908698,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/27/425/2633"
+    },
+    {
+      "subject": "P4280",
+      "file": "RYNE_4280_CREL_20261202174947.zip",
+      "sha256": "1f6deeeaf6d4e266a48d81aff8c7efd5de3310bc98dcfd337e3d5db304121e86",
+      "csv_bytes": 1960593,
+      "url": "https://bdl.stat.gov.pl/bdl/dane/podgrup/wymiary/4/481/4280"
+    }
+  ],
+  "panel_sha256": "54cd4850bfcbba28fbd57c1aa08f05619721089eb1cde8ead252ed1676d1fb94"
+}

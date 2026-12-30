@@ -1,0 +1,9 @@
+ziarno: 42
+strojenie: [2017, 2018]
+walidacja: [2020, 2021, 2022, 2023]
+liscie: [2, 12]
+las: {n_estimators: 48, max_depth: 12, max_features: 1.0, n_jobs: 1}
+boosting: {n_estimators: 60, max_depth: 3, learning_rate: 0.08, loss: squared_error}
+segmentacja: {n_clusters: 3, n_init: 20, max_iter: 300, algorithm: lloyd, init: k-means++, tol: 0.0001}
+minimum_poprawy_pct: 10
+limit_sumy_pct: 5

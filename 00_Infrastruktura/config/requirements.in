@@ -1,0 +1,25 @@
+# Biblioteki, z których korzystamy bezpośrednio w analizach i testach Atlasu.
+# Na podstawie tej listy powstaje requirements.txt w katalogu głównym projektu.
+# Zawiera też zależności pośrednie, dokładne wersje i sumy kontrolne pakietów.
+# Po zmianie listy bibliotek polecenie make requirements przygotuje nową propozycję
+# w katalogu work. Docker nadal instaluje pakiety z zatwierdzonego requirements.txt.
+# Zmiana samych komentarzy nie wymaga ponownego generowania pliku.
+
+# Przygotowanie danych i wykresy
+numpy  # Obliczenia na tablicach liczb.
+pandas  # Wczytywanie danych GUS, łączenie tabel i grupowanie według gmin i lat.
+matplotlib  # Wykresy pokazujące m.in. zmiany liczby przedsiębiorców w czasie.
+seaborn  # Porównywanie rozkładów i wizualizacja korelacji między wskaźnikami.
+
+# Statystyka i uczenie maszynowe
+scipy  # Analiza zależności, m.in. obliczanie korelacji rang Spearmana.
+scikit-learn  # Segmentacja gmin, regresja, klasyfikacja i ocena modeli.
+
+# Notebooki i połączenie z PostgreSQL
+# Zapis >=4,<5 oznacza, że dopuszczamy wersje z serii 4.x.
+jupyterlab>=4,<5  # Praca z notebookami w przeglądarce.
+sqlalchemy>=2,<3  # Zarządzanie połączeniami z bazą i wykonywanie zapytań SQL.
+psycopg[binary]>=3,<4  # Sterownik PostgreSQL z gotowymi składnikami binarnymi.
+
+# Testy automatyczne
+pytest  # Sprawdzanie m.in. połączenia z bazą i poprawności obliczeń.

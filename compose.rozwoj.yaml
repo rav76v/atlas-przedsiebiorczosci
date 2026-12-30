@@ -1,0 +1,100 @@
+# Rozszerzenie compose.yaml dla projektu atlas. Profil rozwoj uruchamiamy na potrzeby
+# kontroli danych, testów i próbnego importu do PostgreSQL. Zwykłe make up go pomija.
+# Skrypt rozwoj.py przygotowuje na komputerze wycinek panelu GUS z lat 2012–2023.
+# Dzięki temu kod sprawdzany w kontenerze nie ma dostępu do późniejszych roczników panelu.
+
+services:
+  rozwoj:
+    profiles: [rozwoj]
+    # Używamy lokalnego obrazu JupyterLab. Makefile uruchamia w nim wskazany skrypt Pythona.
+    image: ${COMPOSE_PROJECT_NAME}-jupyter:latest
+    pull_policy: never
+    user: "${DS_UID:-1000}:${DS_GID:-1000}"
+    init: true
+    networks: [kontrola]
+    environment:
+      # Próby SQL kierujemy do osobnej bazy w sieci kontrola.
+      PGHOST: postgres-proba
+      PGUSER: ${POSTGRES_USER}
+      PGDATABASE: ${POSTGRES_DB}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      # Ograniczamy liczbę wątków używanych przez biblioteki obliczeniowe.
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+
+    # Po lewej stronie dwukropka jest ścieżka na komputerze, po prawej w kontenerze.
+    # ro oznacza dostęp tylko do odczytu, z pozwala współdzielić pliki w systemie z SELinux.
+    volumes:
+      # Kod znajduje panel.csv pod zwykłą ścieżką, ale odczytuje wyłącznie wycinek.
+      - ./01_Dane/01_GUS_BDL/work/rozwoj/01_GUS_BDL/processed/bdl-v1:/workspace/01_Dane/01_GUS_BDL/processed/bdl-v1:ro,z
+      - ./01_Dane/01_GUS_BDL/src:/workspace/01_Dane/01_GUS_BDL/src:ro,z
+      - ./01_Dane/01_GUS_BDL/tests:/workspace/01_Dane/01_GUS_BDL/tests:ro,z
+      - ./01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb:/workspace/01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb:ro,z
+      - ./01_Dane/database:/workspace/01_Dane/database:ro,z
+      # Raporty zapisujemy na komputerze, aby pozostały po usunięciu kontenera.
+      - ./01_Dane/01_GUS_BDL/work/raporty:/workspace/raporty:z
+
+      # Wybieramy moduły obliczeniowe bez gotowych przypisań gmin do segmentów z 2024 r.
+      - ./02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/src:/workspace/02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/src:/workspace/02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/src:/workspace/02_Analiza_gospodarki/03_Dynamika_gospodarcza/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/src:/workspace/02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/src:ro,z
+      - ./02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/src:/workspace/02_Analiza_gospodarki/06_Zaleznosci_spoleczno_gospodarcze/01_JDG/src:ro,z
+
+      # Udostępniamy kod, konfigurację, notebooki, testy i wyniki walidacji P001–P003.
+      # Lista konkretnych ścieżek pozwala pominąć zamrożone prognozy i ocenę za 2025 r.
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/results:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/results:ro,z
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/notebooks:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/notebooks:ro,z
+      - ./03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/tests:/workspace/03_Problemy_biznesowe/P001_Prognozowanie_zmiany_liczby_JDG/tests:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/src:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/results:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/results:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/notebooks:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/notebooks:ro,z
+      - ./03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/tests:/workspace/03_Problemy_biznesowe/P003_Ryzyko_spadku_liczby_JDG/tests:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/src:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/results:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/config.yaml:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/notebooks:ro,z
+      - ./03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests:/workspace/03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/tests:ro,z
+
+      # Wspólne funkcje i wyniki walidacji trzech zadań.
+      - ./03_Problemy_biznesowe/wspolne/czas.py:/workspace/03_Problemy_biznesowe/wspolne/czas.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/finalisci.py:/workspace/03_Problemy_biznesowe/wspolne/finalisci.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/pakiety.py:/workspace/03_Problemy_biznesowe/wspolne/pakiety.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/porownanie.py:/workspace/03_Problemy_biznesowe/wspolne/porownanie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/predykcja.py:/workspace/03_Problemy_biznesowe/wspolne/predykcja.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/rozliczenie.py:/workspace/03_Problemy_biznesowe/wspolne/rozliczenie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/wydanie.py:/workspace/03_Problemy_biznesowe/wspolne/wydanie.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/odtworz.py:/workspace/03_Problemy_biznesowe/wspolne/odtworz.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/test_odtworz.py:/workspace/03_Problemy_biznesowe/wspolne/test_odtworz.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/zmiana.py:/workspace/03_Problemy_biznesowe/wspolne/zmiana.py:ro,z
+      - ./03_Problemy_biznesowe/wspolne/tests:/workspace/03_Problemy_biznesowe/wspolne/tests:ro,z
+      - ./03_Problemy_biznesowe/wspolne/results:/workspace/03_Problemy_biznesowe/wspolne/results:ro,z
+
+  # make sql uruchamia tę bazę na czas próby i zatrzymuje ją po zakończeniu.
+  postgres-proba:
+    profiles: [rozwoj]
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    networks: [kontrola]
+    # Pliki bazy są tymczasowe (limit 512 MB). Znikają po zatrzymaniu kontenera.
+    # Główna baza projektu korzysta z osobnego, trwałego wolumenu atlas_pgdata.
+    tmpfs:
+      - /var/lib/postgresql:rw,size=512m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # Przed importem sprawdzamy, czy PostgreSQL przyjmuje już połączenia.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+
+# Obie usługi komunikują się w sieci wewnętrznej bez bezpośredniego dostępu do Internetu.
+networks:
+  kontrola:
+    internal: true

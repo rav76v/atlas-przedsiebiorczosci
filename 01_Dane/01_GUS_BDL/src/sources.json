@@ -1,0 +1,17 @@
+{
+  "3007": {"route":"25/439/3007","filters":["rok","*"]},
+  "2823": {"route":"25/307/2823","filters":["sektor prywatny - osoby fizyczne prowadzące działalność gospodarczą"]},
+  "2824": {"route":"25/309/2824","filters":["sektor prywatny - osoby fizyczne prowadzące działalność gospodarczą"]},
+  "3940": {"route":"25/307/3940","filters":["Osoby fizyczne prowadzące działalność gospodarczą","*"]},
+  "3942": {"route":"25/309/3942","filters":["Osoby fizyczne prowadzące działalność gospodarczą","*"]},
+  "1342": {"route":"3/7/1342","filters":["*","ogółem"]},
+  "1944": {"route":"4/12/1944","filters":["ogółem"]},
+  "1410": {"route":"1/441/1410","filters":["ogółem w ha"]},
+  "1350": {"route":"3/8/1350","filters":["*","ogółem"]},
+  "1873": {"route":"3/534/1873","filters":["*","ogółem"]},
+  "2497": {"route":"40/403/2497","filters":["ogółem"]},
+  "2621": {"route":"27/423/2621","filters":["gminy łącznie z miastami na prawach powiatu","ogółem"]},
+  "2622": {"route":"27/423/2622","filters":["gminy łącznie z miastami na prawach powiatu","razem"]},
+  "2633": {"route":"27/425/2633","filters":["gminy łącznie z miastami na prawach powiatu","wydatki majątkowe inwestycyjne"]},
+  "4280": {"route":"4/481/4280","filters":["grudzień","pracujący","ogółem"]}
+}

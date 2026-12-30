@@ -1,0 +1,178 @@
+{
+  "decyzja": "2024-12-31",
+  "etykiety_do": 2023,
+  "final": {
+    "algorytm": "RandomForestRegressor",
+    "bajty": 507455,
+    "commit": "805d4ea9d62d95bd37fe6e175eecbdc52fc4610a",
+    "glowny": true,
+    "id": "P001/B_las",
+    "imputacja": {
+      "add_indicator": false,
+      "copy": true,
+      "fill_value": null,
+      "keep_empty_features": false,
+      "missing_values": NaN,
+      "strategy": "median"
+    },
+    "konfiguracja": {
+      "boosting": {
+        "learning_rate": 0.08,
+        "loss": "squared_error",
+        "max_depth": 2,
+        "n_estimators": 40
+      },
+      "granice_ludnosci": [
+        5000,
+        20000,
+        100000
+      ],
+      "las": {
+        "max_depth": 10,
+        "max_features": 1.0,
+        "n_estimators": 32,
+        "n_jobs": 1
+      },
+      "liscie": [
+        2,
+        12
+      ],
+      "minimum_poprawy_pct": 10,
+      "prog_powierzchni_pct": 1,
+      "strojenie": [
+        2017,
+        2018
+      ],
+      "walidacja": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "ziarno": 42
+    },
+    "lata_X_trening": [
+      2012,
+      2021
+    ],
+    "lata_panelu": [
+      2012,
+      2023
+    ],
+    "lata_y_trening": [
+      2014,
+      2023
+    ],
+    "mediany": [
+      437.5,
+      47.0,
+      7506.0,
+      4673.0,
+      298.0,
+      11182.0,
+      -9.0,
+      11.0,
+      9.0,
+      7.0,
+      2.6178010471204187,
+      10.394265232974911,
+      7.625482625482626,
+      59.62942937342727,
+      6.157183504306872
+    ],
+    "sekundy": 5.4320553750003455,
+    "trening_sha256": "bfd1ecc2e08d8c8f64774f3b87756969f7ffd334a23329c7bf81e13eadd6f5bd",
+    "typy_trening": [
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64"
+    ],
+    "wersja": "2025-v1",
+    "ziarno": 42
+  },
+  "historia_sha256": "cfd6092a3753a9a804d7444c1c01f2b5e2b5078fe3e0c1996a8b09021c1d36c4",
+  "kandydat": "B_las",
+  "kod_sha256": "f11485e9f12a3fb37467c8716db028aad3bdcf706090290b320c6993f3bd62d1",
+  "kolumny": [
+    "przedsiebiorcy",
+    "rejestracje",
+    "ludnosc",
+    "wiek_prod",
+    "bezrobotni",
+    "powierzchnia_ha",
+    "przyrost_naturalny",
+    "saldo",
+    "ostatnia",
+    "srednia_3",
+    "tempo_pct",
+    "rejestracje_na_100",
+    "wyrejestrowania_na_100",
+    "na_1000",
+    "bezrobotni_na_100_prod"
+  ],
+  "konfiguracja_sha256": {
+    "P001": "cb4eaa496ff148823611955f20a26c9bd06908aecb6d2a9aadeb9f6e74edc7f2",
+    "P002": "f7447c9e45bd3082742d31dbda4a896678d4350aa81aab6a1064c4fa63907740",
+    "P003": "d214173d24932625fc4246ddbc89e633afc6486a0be77afc10770bd93ef997a9"
+  },
+  "model_sha256": "cbdabc7971212254e8b788a23682e84b4f6b36e4d93e8682a37332ea12b7b76d",
+  "n_trening": 24640,
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "parametry": {
+    "bootstrap": true,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 10,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 32,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "problem": "P001",
+  "python": "3.13.18",
+  "reguly": {},
+  "rok_y": 2025,
+  "sklearn": "1.10.0",
+  "typy": [
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64"
+  ],
+  "wydanie": "bdl-v1"
+}

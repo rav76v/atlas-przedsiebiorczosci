@@ -1,0 +1,2478 @@
+teryt,rok,wojewodztwo,powiat,gmina,rodzaj,ludnosc
+0201011,2023,DOLNOŚLĄSKIE,Powiat bolesławiecki,Bolesławiec,miejska,37055
+0201022,2023,DOLNOŚLĄSKIE,Powiat bolesławiecki,Bolesławiec,wiejska,15267
+0201032,2023,DOLNOŚLĄSKIE,Powiat bolesławiecki,Gromadka,wiejska,5003
+0201043,2023,DOLNOŚLĄSKIE,Powiat bolesławiecki,Nowogrodziec,miejsko-wiejska,14622
+0201052,2023,DOLNOŚLĄSKIE,Powiat bolesławiecki,Osiecznica,wiejska,7284
+0201062,2023,DOLNOŚLĄSKIE,Powiat bolesławiecki,Warta Bolesławiecka,wiejska,8411
+0202011,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Bielawa,miejska,28027
+0202021,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Dzierżoniów,miejska,30614
+0202033,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Pieszyce,miejsko-wiejska,8904
+0202041,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Piława Górna,miejska,5904
+0202052,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Dzierżoniów,wiejska,9152
+0202062,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Łagiewniki,wiejska,7118
+0202073,2023,DOLNOŚLĄSKIE,Powiat dzierżoniowski,Niemcza,miejsko-wiejska,5021
+0203011,2023,DOLNOŚLĄSKIE,Powiat głogowski,Głogów,miejska,62049
+0203022,2023,DOLNOŚLĄSKIE,Powiat głogowski,Głogów,wiejska,7207
+0203032,2023,DOLNOŚLĄSKIE,Powiat głogowski,Jerzmanowa,wiejska,5879
+0203042,2023,DOLNOŚLĄSKIE,Powiat głogowski,Kotla,wiejska,4411
+0203052,2023,DOLNOŚLĄSKIE,Powiat głogowski,Pęcław,wiejska,2102
+0203062,2023,DOLNOŚLĄSKIE,Powiat głogowski,Żukowice,wiejska,3395
+0204013,2023,DOLNOŚLĄSKIE,Powiat górowski,Góra,miejsko-wiejska,18458
+0204022,2023,DOLNOŚLĄSKIE,Powiat górowski,Jemielno,wiejska,2719
+0204032,2023,DOLNOŚLĄSKIE,Powiat górowski,Niechlów,wiejska,4513
+0204043,2023,DOLNOŚLĄSKIE,Powiat górowski,Wąsosz,miejsko-wiejska,6769
+0205011,2023,DOLNOŚLĄSKIE,Powiat jaworski,Jawor,miejska,20503
+0205023,2023,DOLNOŚLĄSKIE,Powiat jaworski,Bolków,miejsko-wiejska,9587
+0205032,2023,DOLNOŚLĄSKIE,Powiat jaworski,Męcinka,wiejska,5219
+0205042,2023,DOLNOŚLĄSKIE,Powiat jaworski,Mściwojów,wiejska,3981
+0205052,2023,DOLNOŚLĄSKIE,Powiat jaworski,Paszowice,wiejska,4199
+0205062,2023,DOLNOŚLĄSKIE,Powiat jaworski,Wądroże Wielkie,wiejska,3724
+0206011,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Karpacz,miejska,4208
+0206021,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Kowary,miejska,9745
+0206031,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Piechowice,miejska,5743
+0206041,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Szklarska Poręba,miejska,5776
+0206052,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Janowice Wielkie,wiejska,4045
+0206062,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Jeżów Sudecki,wiejska,7898
+0206072,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Mysłakowice,wiejska,9640
+0206082,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Podgórzyn,wiejska,8115
+0206092,2023,DOLNOŚLĄSKIE,Powiat karkonoski,Stara Kamienica,wiejska,5268
+0207011,2023,DOLNOŚLĄSKIE,Powiat kamiennogórski,Kamienna Góra,miejska,17110
+0207022,2023,DOLNOŚLĄSKIE,Powiat kamiennogórski,Kamienna Góra,wiejska,8838
+0207033,2023,DOLNOŚLĄSKIE,Powiat kamiennogórski,Lubawka,miejsko-wiejska,10143
+0207042,2023,DOLNOŚLĄSKIE,Powiat kamiennogórski,Marciszów,wiejska,4228
+0208011,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Duszniki-Zdrój,miejska,4001
+0208021,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Kłodzko,miejska,24810
+0208031,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Kudowa-Zdrój,miejska,9280
+0208041,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Nowa Ruda,miejska,20421
+0208051,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Polanica-Zdrój,miejska,5937
+0208063,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Bystrzyca Kłodzka,miejsko-wiejska,17207
+0208072,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Kłodzko,wiejska,16480
+0208083,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Lądek-Zdrój,miejsko-wiejska,7468
+0208092,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Lewin Kłodzki,wiejska,1957
+0208103,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Międzylesie,miejsko-wiejska,6756
+0208112,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Nowa Ruda,wiejska,10586
+0208123,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Radków,miejsko-wiejska,8413
+0208133,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Stronie Śląskie,miejsko-wiejska,6758
+0208143,2023,DOLNOŚLĄSKIE,Powiat kłodzki,Szczytna,miejsko-wiejska,6878
+0209011,2023,DOLNOŚLĄSKIE,Powiat legnicki,Chojnów,miejska,12361
+0209022,2023,DOLNOŚLĄSKIE,Powiat legnicki,Chojnów,wiejska,9474
+0209032,2023,DOLNOŚLĄSKIE,Powiat legnicki,Krotoszyce,wiejska,3343
+0209042,2023,DOLNOŚLĄSKIE,Powiat legnicki,Kunice,wiejska,7736
+0209052,2023,DOLNOŚLĄSKIE,Powiat legnicki,Legnickie Pole,wiejska,5334
+0209062,2023,DOLNOŚLĄSKIE,Powiat legnicki,Miłkowice,wiejska,7234
+0209073,2023,DOLNOŚLĄSKIE,Powiat legnicki,Prochowice,miejsko-wiejska,7133
+0209082,2023,DOLNOŚLĄSKIE,Powiat legnicki,Ruja,wiejska,2417
+0210011,2023,DOLNOŚLĄSKIE,Powiat lubański,Lubań,miejska,19545
+0210021,2023,DOLNOŚLĄSKIE,Powiat lubański,Świeradów-Zdrój,miejska,3960
+0210033,2023,DOLNOŚLĄSKIE,Powiat lubański,Leśna,miejsko-wiejska,9261
+0210042,2023,DOLNOŚLĄSKIE,Powiat lubański,Lubań,wiejska,6454
+0210053,2023,DOLNOŚLĄSKIE,Powiat lubański,Olszyna,miejsko-wiejska,6268
+0210062,2023,DOLNOŚLĄSKIE,Powiat lubański,Platerówka,wiejska,1515
+0210072,2023,DOLNOŚLĄSKIE,Powiat lubański,Siekierczyn,wiejska,4407
+0211011,2023,DOLNOŚLĄSKIE,Powiat lubiński,Lubin,miejska,67620
+0211022,2023,DOLNOŚLĄSKIE,Powiat lubiński,Lubin,wiejska,18467
+0211032,2023,DOLNOŚLĄSKIE,Powiat lubiński,Rudna,wiejska,7429
+0211043,2023,DOLNOŚLĄSKIE,Powiat lubiński,Ścinawa,miejsko-wiejska,9356
+0212013,2023,DOLNOŚLĄSKIE,Powiat lwówecki,Gryfów Śląski,miejsko-wiejska,9085
+0212023,2023,DOLNOŚLĄSKIE,Powiat lwówecki,Lubomierz,miejsko-wiejska,5618
+0212033,2023,DOLNOŚLĄSKIE,Powiat lwówecki,Lwówek Śląski,miejsko-wiejska,16087
+0212043,2023,DOLNOŚLĄSKIE,Powiat lwówecki,Mirsk,miejsko-wiejska,8127
+0212053,2023,DOLNOŚLĄSKIE,Powiat lwówecki,Wleń,miejsko-wiejska,3900
+0213012,2023,DOLNOŚLĄSKIE,Powiat milicki,Cieszków,wiejska,4565
+0213022,2023,DOLNOŚLĄSKIE,Powiat milicki,Krośnice,wiejska,7980
+0213033,2023,DOLNOŚLĄSKIE,Powiat milicki,Milicz,miejsko-wiejska,23058
+0214011,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Oleśnica,miejska,35132
+0214023,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Bierutów,miejsko-wiejska,9295
+0214032,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Dobroszyce,wiejska,7265
+0214042,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Dziadowa Kłoda,wiejska,4579
+0214053,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Międzybórz,miejsko-wiejska,5014
+0214062,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Oleśnica,wiejska,16208
+0214073,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Syców,miejsko-wiejska,16502
+0214083,2023,DOLNOŚLĄSKIE,Powiat oleśnicki,Twardogóra,miejsko-wiejska,12521
+0215011,2023,DOLNOŚLĄSKIE,Powiat oławski,Oława,miejska,33166
+0215022,2023,DOLNOŚLĄSKIE,Powiat oławski,Domaniów,wiejska,4914
+0215033,2023,DOLNOŚLĄSKIE,Powiat oławski,Jelcz-Laskowice,miejsko-wiejska,23712
+0215042,2023,DOLNOŚLĄSKIE,Powiat oławski,Oława,wiejska,15636
+0216013,2023,DOLNOŚLĄSKIE,Powiat polkowicki,Chocianów,miejsko-wiejska,12378
+0216022,2023,DOLNOŚLĄSKIE,Powiat polkowicki,Gaworzyce,wiejska,3765
+0216032,2023,DOLNOŚLĄSKIE,Powiat polkowicki,Grębocice,wiejska,5294
+0216043,2023,DOLNOŚLĄSKIE,Powiat polkowicki,Polkowice,miejsko-wiejska,26836
+0216053,2023,DOLNOŚLĄSKIE,Powiat polkowicki,Przemków,miejsko-wiejska,7828
+0216062,2023,DOLNOŚLĄSKIE,Powiat polkowicki,Radwanice,wiejska,5088
+0217012,2023,DOLNOŚLĄSKIE,Powiat strzeliński,Borów,wiejska,5013
+0217022,2023,DOLNOŚLĄSKIE,Powiat strzeliński,Kondratowice,wiejska,3983
+0217032,2023,DOLNOŚLĄSKIE,Powiat strzeliński,Przeworno,wiejska,4504
+0217043,2023,DOLNOŚLĄSKIE,Powiat strzeliński,Strzelin,miejsko-wiejska,21450
+0217053,2023,DOLNOŚLĄSKIE,Powiat strzeliński,Wiązów,miejsko-wiejska,6832
+0218012,2023,DOLNOŚLĄSKIE,Powiat średzki,Kostomłoty,wiejska,7162
+0218022,2023,DOLNOŚLĄSKIE,Powiat średzki,Malczyce,wiejska,5707
+0218033,2023,DOLNOŚLĄSKIE,Powiat średzki,Miękinia,miejsko-wiejska,21613
+0218043,2023,DOLNOŚLĄSKIE,Powiat średzki,Środa Śląska,miejsko-wiejska,19773
+0218052,2023,DOLNOŚLĄSKIE,Powiat średzki,Udanin,wiejska,4823
+0219011,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Świdnica,miejska,52874
+0219021,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Świebodzice,miejska,21805
+0219032,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Dobromierz,wiejska,4904
+0219043,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Jaworzyna Śląska,miejsko-wiejska,10233
+0219052,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Marcinowice,wiejska,6359
+0219063,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Strzegom,miejsko-wiejska,24111
+0219072,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Świdnica,wiejska,17997
+0219083,2023,DOLNOŚLĄSKIE,Powiat świdnicki,Żarów,miejsko-wiejska,12127
+0220013,2023,DOLNOŚLĄSKIE,Powiat trzebnicki,Oborniki Śląskie,miejsko-wiejska,21088
+0220023,2023,DOLNOŚLĄSKIE,Powiat trzebnicki,Prusice,miejsko-wiejska,9303
+0220033,2023,DOLNOŚLĄSKIE,Powiat trzebnicki,Trzebnica,miejsko-wiejska,25135
+0220042,2023,DOLNOŚLĄSKIE,Powiat trzebnicki,Wisznia Mała,wiejska,12112
+0220052,2023,DOLNOŚLĄSKIE,Powiat trzebnicki,Zawonia,wiejska,5866
+0220063,2023,DOLNOŚLĄSKIE,Powiat trzebnicki,Żmigród,miejsko-wiejska,14131
+0221011,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Boguszów-Gorce,miejska,14166
+0221021,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Jedlina-Zdrój,miejska,4623
+0221031,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Szczawno-Zdrój,miejska,5240
+0221042,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Czarny Bór,wiejska,4757
+0221053,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Głuszyca,miejsko-wiejska,8065
+0221063,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Mieroszów,miejsko-wiejska,6202
+0221072,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Stare Bogaczowice,wiejska,4292
+0221082,2023,DOLNOŚLĄSKIE,Powiat wałbrzyski,Walim,wiejska,5311
+0222013,2023,DOLNOŚLĄSKIE,Powiat wołowski,Brzeg Dolny,miejsko-wiejska,16129
+0222022,2023,DOLNOŚLĄSKIE,Powiat wołowski,Wińsko,wiejska,7882
+0222033,2023,DOLNOŚLĄSKIE,Powiat wołowski,Wołów,miejsko-wiejska,21447
+0223012,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Czernica,wiejska,23974
+0223022,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Długołęka,wiejska,43967
+0223032,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Jordanów Śląski,wiejska,3273
+0223043,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Kąty Wrocławskie,miejsko-wiejska,30202
+0223052,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Kobierzyce,wiejska,24977
+0223062,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Mietków,wiejska,3831
+0223073,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Sobótka,miejsko-wiejska,12995
+0223083,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Siechnice,miejsko-wiejska,30214
+0223092,2023,DOLNOŚLĄSKIE,Powiat wrocławski,Żórawina,wiejska,13720
+0224013,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Bardo,miejsko-wiejska,4957
+0224022,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Ciepłowody,wiejska,2840
+0224033,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Kamieniec Ząbkowicki,miejsko-wiejska,7411
+0224042,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Stoszowice,wiejska,5135
+0224053,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Ząbkowice Śląskie,miejsko-wiejska,20643
+0224063,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Ziębice,miejsko-wiejska,15551
+0224073,2023,DOLNOŚLĄSKIE,Powiat ząbkowicki,Złoty Stok,miejsko-wiejska,4025
+0225011,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Zawidów,miejska,3761
+0225021,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Zgorzelec,miejska,28931
+0225033,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Bogatynia,miejsko-wiejska,21280
+0225043,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Pieńsk,miejsko-wiejska,8705
+0225052,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Sulików,wiejska,5806
+0225063,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Węgliniec,miejsko-wiejska,7770
+0225072,2023,DOLNOŚLĄSKIE,Powiat zgorzelecki,Zgorzelec,wiejska,8886
+0226011,2023,DOLNOŚLĄSKIE,Powiat złotoryjski,Wojcieszów,miejska,3431
+0226021,2023,DOLNOŚLĄSKIE,Powiat złotoryjski,Złotoryja,miejska,14168
+0226032,2023,DOLNOŚLĄSKIE,Powiat złotoryjski,Pielgrzymka,wiejska,4229
+0226043,2023,DOLNOŚLĄSKIE,Powiat złotoryjski,Świerzawa,miejsko-wiejska,6997
+0226052,2023,DOLNOŚLĄSKIE,Powiat złotoryjski,Zagrodno,wiejska,4823
+0226062,2023,DOLNOŚLĄSKIE,Powiat złotoryjski,Złotoryja,wiejska,6968
+0261011,2023,DOLNOŚLĄSKIE,Powiat m. Jelenia Góra,Jelenia Góra,miejska,75124
+0262011,2023,DOLNOŚLĄSKIE,Powiat m. Legnica,Legnica,miejska,91948
+0264011,2023,DOLNOŚLĄSKIE,Powiat m. Wrocław,Wrocław,miejska,673743
+0265011,2023,DOLNOŚLĄSKIE,Powiat m. Wałbrzych od 2013,Wałbrzych od 2013,miejska,100294
+0401011,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Aleksandrów Kujawski,miejska,11474
+0401021,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Ciechocinek,miejska,10153
+0401031,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Nieszawa,miejska,1740
+0401042,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Aleksandrów Kujawski,wiejska,12023
+0401052,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Bądkowo,wiejska,4049
+0401062,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Koneck,wiejska,3101
+0401072,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Raciążek,wiejska,3160
+0401082,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Waganiec,wiejska,4415
+0401092,2023,KUJAWSKO-POMORSKIE,Powiat aleksandrowski,Zakrzewo,wiejska,3343
+0402011,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Brodnica,miejska,28190
+0402022,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Bobrowo,wiejska,6040
+0402032,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Brodnica,wiejska,9499
+0402042,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Brzozie,wiejska,3726
+0402053,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Górzno,miejsko-wiejska,3731
+0402062,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Bartniczka,wiejska,4577
+0402073,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Jabłonowo Pomorskie,miejsko-wiejska,8421
+0402082,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Osiek,wiejska,3791
+0402092,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Świedziebnia,wiejska,4884
+0402102,2023,KUJAWSKO-POMORSKIE,Powiat brodnicki,Zbiczno,wiejska,4932
+0403012,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Białe Błota,wiejska,26152
+0403022,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Dąbrowa Chełmińska,wiejska,8618
+0403032,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Dobrcz,wiejska,12754
+0403043,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Koronowo,miejsko-wiejska,23294
+0403052,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Nowa Wieś Wielka,wiejska,10374
+0403062,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Osielsko,wiejska,18489
+0403072,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Sicienko,wiejska,10939
+0403083,2023,KUJAWSKO-POMORSKIE,Powiat bydgoski,Solec Kujawski,miejsko-wiejska,16361
+0404011,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Chełmno,miejska,18052
+0404022,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Chełmno,wiejska,6067
+0404032,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Kijewo Królewskie,wiejska,4297
+0404042,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Lisewo,wiejska,4866
+0404052,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Papowo Biskupie,wiejska,3992
+0404062,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Stolno,wiejska,5176
+0404072,2023,KUJAWSKO-POMORSKIE,Powiat chełmiński,Unisław,wiejska,6673
+0405011,2023,KUJAWSKO-POMORSKIE,Powiat golubsko-dobrzyński,Golub-Dobrzyń,miejska,11261
+0405022,2023,KUJAWSKO-POMORSKIE,Powiat golubsko-dobrzyński,Ciechocin,wiejska,3857
+0405032,2023,KUJAWSKO-POMORSKIE,Powiat golubsko-dobrzyński,Golub-Dobrzyń,wiejska,8866
+0405043,2023,KUJAWSKO-POMORSKIE,Powiat golubsko-dobrzyński,Kowalewo Pomorskie,miejsko-wiejska,11152
+0405052,2023,KUJAWSKO-POMORSKIE,Powiat golubsko-dobrzyński,Radomin,wiejska,3947
+0405062,2023,KUJAWSKO-POMORSKIE,Powiat golubsko-dobrzyński,Zbójno,wiejska,4195
+0406012,2023,KUJAWSKO-POMORSKIE,Powiat grudziądzki,Grudziądz,wiejska,13719
+0406022,2023,KUJAWSKO-POMORSKIE,Powiat grudziądzki,Gruta,wiejska,6004
+0406033,2023,KUJAWSKO-POMORSKIE,Powiat grudziądzki,Łasin,miejsko-wiejska,7322
+0406043,2023,KUJAWSKO-POMORSKIE,Powiat grudziądzki,Radzyń Chełmiński,miejsko-wiejska,4416
+0406052,2023,KUJAWSKO-POMORSKIE,Powiat grudziądzki,Rogóźno,wiejska,3967
+0406062,2023,KUJAWSKO-POMORSKIE,Powiat grudziądzki,Świecie nad Osą,wiejska,3709
+0407011,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Inowrocław,miejska,67378
+0407022,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Dąbrowa Biskupia,wiejska,4903
+0407033,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Gniewkowo,miejsko-wiejska,13581
+0407042,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Inowrocław,wiejska,11990
+0407053,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Janikowo,miejsko-wiejska,12431
+0407063,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Kruszwica,miejsko-wiejska,17827
+0407073,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Pakość,miejsko-wiejska,9165
+0407082,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Rojewo,wiejska,4453
+0407092,2023,KUJAWSKO-POMORSKIE,Powiat inowrocławski,Złotniki Kujawskie,wiejska,8827
+0408011,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Lipno,miejska,13380
+0408022,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Bobrowniki,wiejska,2977
+0408032,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Chrostkowo,wiejska,2783
+0408043,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Dobrzyń nad Wisłą,miejsko-wiejska,7075
+0408052,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Kikół,wiejska,6654
+0408062,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Lipno,wiejska,11547
+0408073,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Skępe,miejsko-wiejska,7060
+0408082,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Tłuchowo,wiejska,4445
+0408092,2023,KUJAWSKO-POMORSKIE,Powiat lipnowski,Wielgie,wiejska,6657
+0409012,2023,KUJAWSKO-POMORSKIE,Powiat mogileński,Dąbrowa,wiejska,4343
+0409022,2023,KUJAWSKO-POMORSKIE,Powiat mogileński,Jeziora Wielkie,wiejska,4555
+0409033,2023,KUJAWSKO-POMORSKIE,Powiat mogileński,Mogilno,miejsko-wiejska,23820
+0409043,2023,KUJAWSKO-POMORSKIE,Powiat mogileński,Strzelno,miejsko-wiejska,10859
+0410013,2023,KUJAWSKO-POMORSKIE,Powiat nakielski,Kcynia,miejsko-wiejska,12161
+0410023,2023,KUJAWSKO-POMORSKIE,Powiat nakielski,Mrocza,miejsko-wiejska,8851
+0410033,2023,KUJAWSKO-POMORSKIE,Powiat nakielski,Nakło nad Notecią,miejsko-wiejska,29774
+0410042,2023,KUJAWSKO-POMORSKIE,Powiat nakielski,Sadki,wiejska,6922
+0410053,2023,KUJAWSKO-POMORSKIE,Powiat nakielski,Szubin,miejsko-wiejska,25166
+0411011,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Radziejów,miejska,5055
+0411022,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Bytoń,wiejska,3322
+0411032,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Dobre,wiejska,4876
+0411042,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Osięciny,wiejska,7180
+0411053,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Piotrków Kujawski,miejsko-wiejska,8623
+0411062,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Radziejów,wiejska,4268
+0411072,2023,KUJAWSKO-POMORSKIE,Powiat radziejowski,Topólka,wiejska,4488
+0412011,2023,KUJAWSKO-POMORSKIE,Powiat rypiński,Rypin,miejska,15379
+0412022,2023,KUJAWSKO-POMORSKIE,Powiat rypiński,Brzuze,wiejska,4850
+0412032,2023,KUJAWSKO-POMORSKIE,Powiat rypiński,Rogowo,wiejska,4600
+0412042,2023,KUJAWSKO-POMORSKIE,Powiat rypiński,Rypin,wiejska,7274
+0412052,2023,KUJAWSKO-POMORSKIE,Powiat rypiński,Skrwilno,wiejska,5395
+0412062,2023,KUJAWSKO-POMORSKIE,Powiat rypiński,Wąpielsk,wiejska,3687
+0413013,2023,KUJAWSKO-POMORSKIE,Powiat sępoleński,Kamień Krajeński,miejsko-wiejska,6496
+0413023,2023,KUJAWSKO-POMORSKIE,Powiat sępoleński,Sępólno Krajeńskie,miejsko-wiejska,15055
+0413032,2023,KUJAWSKO-POMORSKIE,Powiat sępoleński,Sośno,wiejska,4470
+0413043,2023,KUJAWSKO-POMORSKIE,Powiat sępoleński,Więcbork,miejsko-wiejska,12805
+0414012,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Bukowiec,wiejska,4870
+0414022,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Dragacz,wiejska,6837
+0414032,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Drzycim,wiejska,4793
+0414042,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Jeżewo,wiejska,7692
+0414052,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Lniano,wiejska,4062
+0414063,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Nowe,miejsko-wiejska,9638
+0414072,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Osie,wiejska,5386
+0414083,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Pruszcz,miejsko-wiejska,9171
+0414093,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Świecie,miejsko-wiejska,32807
+0414102,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Świekatowo,wiejska,3526
+0414112,2023,KUJAWSKO-POMORSKIE,Powiat świecki,Warlubie,wiejska,6049
+0415011,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Chełmża,miejska,13691
+0415022,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Chełmża,wiejska,9462
+0415032,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Czernikowo,wiejska,8868
+0415042,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Lubicz,wiejska,21250
+0415052,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Łubianka,wiejska,8064
+0415062,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Łysomice,wiejska,10987
+0415072,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Obrowo,wiejska,20645
+0415082,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Wielka Nieszawka,wiejska,5206
+0415092,2023,KUJAWSKO-POMORSKIE,Powiat toruński,Zławieś Wielka,wiejska,16130
+0416012,2023,KUJAWSKO-POMORSKIE,Powiat tucholski,Cekcyn,wiejska,6792
+0416022,2023,KUJAWSKO-POMORSKIE,Powiat tucholski,Gostycyn,wiejska,4887
+0416032,2023,KUJAWSKO-POMORSKIE,Powiat tucholski,Kęsowo,wiejska,4217
+0416042,2023,KUJAWSKO-POMORSKIE,Powiat tucholski,Lubiewo,wiejska,5817
+0416052,2023,KUJAWSKO-POMORSKIE,Powiat tucholski,Śliwice,wiejska,5615
+0416063,2023,KUJAWSKO-POMORSKIE,Powiat tucholski,Tuchola,miejsko-wiejska,19589
+0417011,2023,KUJAWSKO-POMORSKIE,Powiat wąbrzeski,Wąbrzeźno,miejska,12892
+0417022,2023,KUJAWSKO-POMORSKIE,Powiat wąbrzeski,Dębowa Łąka,wiejska,2941
+0417032,2023,KUJAWSKO-POMORSKIE,Powiat wąbrzeski,Książki,wiejska,3766
+0417042,2023,KUJAWSKO-POMORSKIE,Powiat wąbrzeski,Płużnica,wiejska,4498
+0417052,2023,KUJAWSKO-POMORSKIE,Powiat wąbrzeski,Ryńsk,wiejska,8323
+0418011,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Kowal,miejska,3278
+0418022,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Baruchowo,wiejska,3290
+0418032,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Boniewo,wiejska,3169
+0418043,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Brześć Kujawski,miejsko-wiejska,11004
+0418052,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Choceń,wiejska,7605
+0418063,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Chodecz,miejsko-wiejska,5438
+0418072,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Fabianki,wiejska,10243
+0418083,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Izbica Kujawska,miejsko-wiejska,7167
+0418092,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Kowal,wiejska,3858
+0418102,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Lubanie,wiejska,4311
+0418113,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Lubień Kujawski,miejsko-wiejska,6752
+0418123,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Lubraniec,miejsko-wiejska,8643
+0418132,2023,KUJAWSKO-POMORSKIE,Powiat włocławski,Włocławek,wiejska,7393
+0419013,2023,KUJAWSKO-POMORSKIE,Powiat żniński,Barcin,miejsko-wiejska,14143
+0419022,2023,KUJAWSKO-POMORSKIE,Powiat żniński,Gąsawa,wiejska,4930
+0419033,2023,KUJAWSKO-POMORSKIE,Powiat żniński,Janowiec Wielkopolski,miejsko-wiejska,8458
+0419043,2023,KUJAWSKO-POMORSKIE,Powiat żniński,Łabiszyn,miejsko-wiejska,10585
+0419052,2023,KUJAWSKO-POMORSKIE,Powiat żniński,Rogowo,wiejska,6597
+0419063,2023,KUJAWSKO-POMORSKIE,Powiat żniński,Żnin,miejsko-wiejska,22823
+0461011,2023,KUJAWSKO-POMORSKIE,Powiat m. Bydgoszcz,Bydgoszcz,miejska,326434
+0462011,2023,KUJAWSKO-POMORSKIE,Powiat m. Grudziądz,Grudziądz,miejska,88658
+0463011,2023,KUJAWSKO-POMORSKIE,Powiat m. Toruń,Toruń,miejska,194771
+0464011,2023,KUJAWSKO-POMORSKIE,Powiat m. Włocławek,Włocławek,miejska,100807
+0601011,2023,LUBELSKIE,Powiat bialski,Międzyrzec Podlaski,miejska,15389
+0601021,2023,LUBELSKIE,Powiat bialski,Terespol,miejska,5121
+0601032,2023,LUBELSKIE,Powiat bialski,Biała Podlaska,wiejska,15431
+0601042,2023,LUBELSKIE,Powiat bialski,Drelów,wiejska,5072
+0601052,2023,LUBELSKIE,Powiat bialski,Janów Podlaski,wiejska,4864
+0601062,2023,LUBELSKIE,Powiat bialski,Kodeń,wiejska,3243
+0601072,2023,LUBELSKIE,Powiat bialski,Konstantynów,wiejska,3757
+0601082,2023,LUBELSKIE,Powiat bialski,Leśna Podlaska,wiejska,4093
+0601092,2023,LUBELSKIE,Powiat bialski,Łomazy,wiejska,4559
+0601102,2023,LUBELSKIE,Powiat bialski,Międzyrzec Podlaski,wiejska,10248
+0601112,2023,LUBELSKIE,Powiat bialski,Piszczac,wiejska,6700
+0601122,2023,LUBELSKIE,Powiat bialski,Rokitno,wiejska,2713
+0601132,2023,LUBELSKIE,Powiat bialski,Rossosz,wiejska,2056
+0601142,2023,LUBELSKIE,Powiat bialski,Sławatycze,wiejska,2246
+0601152,2023,LUBELSKIE,Powiat bialski,Sosnówka,wiejska,2124
+0601162,2023,LUBELSKIE,Powiat bialski,Terespol,wiejska,5976
+0601172,2023,LUBELSKIE,Powiat bialski,Tuczna,wiejska,2743
+0601182,2023,LUBELSKIE,Powiat bialski,Wisznice,wiejska,4479
+0601192,2023,LUBELSKIE,Powiat bialski,Zalesie,wiejska,4035
+0602011,2023,LUBELSKIE,Powiat biłgorajski,Biłgoraj,miejska,24769
+0602022,2023,LUBELSKIE,Powiat biłgorajski,Aleksandrów,wiejska,3168
+0602032,2023,LUBELSKIE,Powiat biłgorajski,Biłgoraj,wiejska,13520
+0602042,2023,LUBELSKIE,Powiat biłgorajski,Biszcza,wiejska,3693
+0602053,2023,LUBELSKIE,Powiat biłgorajski,Frampol,miejsko-wiejska,5632
+0602063,2023,LUBELSKIE,Powiat biłgorajski,Goraj,miejsko-wiejska,3877
+0602073,2023,LUBELSKIE,Powiat biłgorajski,Józefów,miejsko-wiejska,6353
+0602082,2023,LUBELSKIE,Powiat biłgorajski,Księżpol,wiejska,6703
+0602092,2023,LUBELSKIE,Powiat biłgorajski,Łukowa,wiejska,3943
+0602102,2023,LUBELSKIE,Powiat biłgorajski,Obsza,wiejska,4012
+0602112,2023,LUBELSKIE,Powiat biłgorajski,Potok Górny,wiejska,4997
+0602123,2023,LUBELSKIE,Powiat biłgorajski,Tarnogród,miejsko-wiejska,6195
+0602132,2023,LUBELSKIE,Powiat biłgorajski,Tereszpol,wiejska,3812
+0602142,2023,LUBELSKIE,Powiat biłgorajski,Turobin,wiejska,5484
+0603011,2023,LUBELSKIE,Powiat chełmski,Rejowiec Fabryczny,miejska,4003
+0603022,2023,LUBELSKIE,Powiat chełmski,Białopole,wiejska,2823
+0603032,2023,LUBELSKIE,Powiat chełmski,Chełm,wiejska,15285
+0603042,2023,LUBELSKIE,Powiat chełmski,Dorohusk,wiejska,5814
+0603052,2023,LUBELSKIE,Powiat chełmski,Dubienka,wiejska,2088
+0603062,2023,LUBELSKIE,Powiat chełmski,Kamień,wiejska,4071
+0603072,2023,LUBELSKIE,Powiat chełmski,Leśniowice,wiejska,3282
+0603082,2023,LUBELSKIE,Powiat chełmski,Rejowiec Fabryczny,wiejska,3936
+0603092,2023,LUBELSKIE,Powiat chełmski,Ruda-Huta,wiejska,4090
+0603102,2023,LUBELSKIE,Powiat chełmski,Sawin,wiejska,5115
+0603113,2023,LUBELSKIE,Powiat chełmski,Siedliszcze,miejsko-wiejska,6358
+0603122,2023,LUBELSKIE,Powiat chełmski,Wierzbica,wiejska,4704
+0603132,2023,LUBELSKIE,Powiat chełmski,Wojsławice,wiejska,3409
+0603142,2023,LUBELSKIE,Powiat chełmski,Żmudź,wiejska,2759
+0603153,2023,LUBELSKIE,Powiat chełmski,Rejowiec,miejsko-wiejska,5968
+0604011,2023,LUBELSKIE,Powiat hrubieszowski,Hrubieszów,miejska,15935
+0604022,2023,LUBELSKIE,Powiat hrubieszowski,Dołhobyczów,wiejska,4630
+0604032,2023,LUBELSKIE,Powiat hrubieszowski,Horodło,wiejska,4766
+0604042,2023,LUBELSKIE,Powiat hrubieszowski,Hrubieszów,wiejska,9154
+0604052,2023,LUBELSKIE,Powiat hrubieszowski,Mircze,wiejska,6176
+0604062,2023,LUBELSKIE,Powiat hrubieszowski,Trzeszczany,wiejska,3719
+0604072,2023,LUBELSKIE,Powiat hrubieszowski,Uchanie,wiejska,4044
+0604082,2023,LUBELSKIE,Powiat hrubieszowski,Werbkowice,wiejska,8359
+0605012,2023,LUBELSKIE,Powiat janowski,Batorz,wiejska,3058
+0605022,2023,LUBELSKIE,Powiat janowski,Chrzanów,wiejska,2684
+0605032,2023,LUBELSKIE,Powiat janowski,Dzwola,wiejska,5888
+0605042,2023,LUBELSKIE,Powiat janowski,Godziszów,wiejska,5435
+0605053,2023,LUBELSKIE,Powiat janowski,Janów Lubelski,miejsko-wiejska,14576
+0605063,2023,LUBELSKIE,Powiat janowski,Modliborzyce,miejsko-wiejska,6698
+0605072,2023,LUBELSKIE,Powiat janowski,Potok Wielki,wiejska,4457
+0606011,2023,LUBELSKIE,Powiat krasnostawski,Krasnystaw,miejska,17366
+0606022,2023,LUBELSKIE,Powiat krasnostawski,Fajsławice,wiejska,4437
+0606032,2023,LUBELSKIE,Powiat krasnostawski,Gorzków,wiejska,3197
+0606043,2023,LUBELSKIE,Powiat krasnostawski,Izbica,miejsko-wiejska,7674
+0606052,2023,LUBELSKIE,Powiat krasnostawski,Krasnystaw,wiejska,8103
+0606062,2023,LUBELSKIE,Powiat krasnostawski,Kraśniczyn,wiejska,3433
+0606072,2023,LUBELSKIE,Powiat krasnostawski,Łopiennik Górny,wiejska,3585
+0606092,2023,LUBELSKIE,Powiat krasnostawski,Rudnik,wiejska,2697
+0606102,2023,LUBELSKIE,Powiat krasnostawski,Siennica Różana,wiejska,3750
+0606112,2023,LUBELSKIE,Powiat krasnostawski,Żółkiewka,wiejska,4799
+0607011,2023,LUBELSKIE,Powiat kraśnicki,Kraśnik,miejska,31296
+0607023,2023,LUBELSKIE,Powiat kraśnicki,Annopol,miejsko-wiejska,7969
+0607032,2023,LUBELSKIE,Powiat kraśnicki,Dzierzkowice,wiejska,5229
+0607042,2023,LUBELSKIE,Powiat kraśnicki,Gościeradów,wiejska,6799
+0607052,2023,LUBELSKIE,Powiat kraśnicki,Kraśnik,wiejska,7008
+0607062,2023,LUBELSKIE,Powiat kraśnicki,Szastarka,wiejska,5416
+0607072,2023,LUBELSKIE,Powiat kraśnicki,Trzydnik Duży,wiejska,5915
+0607083,2023,LUBELSKIE,Powiat kraśnicki,Urzędów,miejsko-wiejska,8172
+0607092,2023,LUBELSKIE,Powiat kraśnicki,Wilkołaz,wiejska,5315
+0607102,2023,LUBELSKIE,Powiat kraśnicki,Zakrzówek,wiejska,6096
+0608011,2023,LUBELSKIE,Powiat lubartowski,Lubartów,miejska,19734
+0608022,2023,LUBELSKIE,Powiat lubartowski,Abramów,wiejska,3828
+0608032,2023,LUBELSKIE,Powiat lubartowski,Firlej,wiejska,5642
+0608042,2023,LUBELSKIE,Powiat lubartowski,Jeziorzany,wiejska,2462
+0608053,2023,LUBELSKIE,Powiat lubartowski,Kamionka,miejsko-wiejska,6486
+0608063,2023,LUBELSKIE,Powiat lubartowski,Kock,miejsko-wiejska,5679
+0608072,2023,LUBELSKIE,Powiat lubartowski,Lubartów,wiejska,12137
+0608082,2023,LUBELSKIE,Powiat lubartowski,Michów,wiejska,5439
+0608092,2023,LUBELSKIE,Powiat lubartowski,Niedźwiada,wiejska,6186
+0608103,2023,LUBELSKIE,Powiat lubartowski,Ostrów Lubelski,miejsko-wiejska,4942
+0608112,2023,LUBELSKIE,Powiat lubartowski,Ostrówek,wiejska,3687
+0608122,2023,LUBELSKIE,Powiat lubartowski,Serniki,wiejska,4789
+0608132,2023,LUBELSKIE,Powiat lubartowski,Uścimów,wiejska,2964
+0609013,2023,LUBELSKIE,Powiat lubelski,Bełżyce,miejsko-wiejska,12699
+0609022,2023,LUBELSKIE,Powiat lubelski,Borzechów,wiejska,3734
+0609033,2023,LUBELSKIE,Powiat lubelski,Bychawa,miejsko-wiejska,10863
+0609042,2023,LUBELSKIE,Powiat lubelski,Garbów,wiejska,8964
+0609052,2023,LUBELSKIE,Powiat lubelski,Głusk,wiejska,14879
+0609062,2023,LUBELSKIE,Powiat lubelski,Jabłonna,wiejska,8323
+0609072,2023,LUBELSKIE,Powiat lubelski,Jastków,wiejska,15516
+0609082,2023,LUBELSKIE,Powiat lubelski,Konopnica,wiejska,15968
+0609092,2023,LUBELSKIE,Powiat lubelski,Krzczonów,wiejska,4073
+0609102,2023,LUBELSKIE,Powiat lubelski,Niedrzwica Duża,wiejska,12040
+0609112,2023,LUBELSKIE,Powiat lubelski,Niemce,wiejska,22039
+0609122,2023,LUBELSKIE,Powiat lubelski,Strzyżewice,wiejska,8164
+0609132,2023,LUBELSKIE,Powiat lubelski,Wojciechów,wiejska,6021
+0609142,2023,LUBELSKIE,Powiat lubelski,Wólka,wiejska,14460
+0609152,2023,LUBELSKIE,Powiat lubelski,Wysokie,wiejska,4081
+0609162,2023,LUBELSKIE,Powiat lubelski,Zakrzew,wiejska,2645
+0610012,2023,LUBELSKIE,Powiat łęczyński,Cyców,wiejska,7694
+0610022,2023,LUBELSKIE,Powiat łęczyński,Ludwin,wiejska,5608
+0610033,2023,LUBELSKIE,Powiat łęczyński,Łęczna,miejsko-wiejska,22368
+0610042,2023,LUBELSKIE,Powiat łęczyński,Milejów,wiejska,8577
+0610052,2023,LUBELSKIE,Powiat łęczyński,Puchaczów,wiejska,5530
+0610062,2023,LUBELSKIE,Powiat łęczyński,Spiczyn,wiejska,5944
+0611011,2023,LUBELSKIE,Powiat łukowski,Łuków,miejska,27159
+0611021,2023,LUBELSKIE,Powiat łukowski,Stoczek Łukowski,miejska,2362
+0611032,2023,LUBELSKIE,Powiat łukowski,Adamów,wiejska,5116
+0611042,2023,LUBELSKIE,Powiat łukowski,Krzywda,wiejska,9766
+0611052,2023,LUBELSKIE,Powiat łukowski,Łuków,wiejska,18550
+0611062,2023,LUBELSKIE,Powiat łukowski,Serokomla,wiejska,3677
+0611072,2023,LUBELSKIE,Powiat łukowski,Stanin,wiejska,9199
+0611082,2023,LUBELSKIE,Powiat łukowski,Stoczek Łukowski,wiejska,7202
+0611092,2023,LUBELSKIE,Powiat łukowski,Trzebieszów,wiejska,7081
+0611102,2023,LUBELSKIE,Powiat łukowski,Wojcieszków,wiejska,6483
+0611112,2023,LUBELSKIE,Powiat łukowski,Wola Mysłowska,wiejska,4364
+0612012,2023,LUBELSKIE,Powiat opolski,Chodel,wiejska,6286
+0612023,2023,LUBELSKIE,Powiat opolski,Józefów nad Wisłą,miejsko-wiejska,6021
+0612032,2023,LUBELSKIE,Powiat opolski,Karczmiska,wiejska,5320
+0612042,2023,LUBELSKIE,Powiat opolski,Łaziska,wiejska,4547
+0612053,2023,LUBELSKIE,Powiat opolski,Opole Lubelskie,miejsko-wiejska,16189
+0612063,2023,LUBELSKIE,Powiat opolski,Poniatowa,miejsko-wiejska,13133
+0612072,2023,LUBELSKIE,Powiat opolski,Wilków,wiejska,4154
+0613012,2023,LUBELSKIE,Powiat parczewski,Dębowa Kłoda,wiejska,3584
+0613022,2023,LUBELSKIE,Powiat parczewski,Jabłoń,wiejska,3523
+0613032,2023,LUBELSKIE,Powiat parczewski,Milanów,wiejska,3369
+0613043,2023,LUBELSKIE,Powiat parczewski,Parczew,miejsko-wiejska,13702
+0613052,2023,LUBELSKIE,Powiat parczewski,Podedwórze,wiejska,1497
+0613062,2023,LUBELSKIE,Powiat parczewski,Siemień,wiejska,4281
+0613072,2023,LUBELSKIE,Powiat parczewski,Sosnowica,wiejska,2267
+0614011,2023,LUBELSKIE,Powiat puławski,Puławy,miejska,43860
+0614022,2023,LUBELSKIE,Powiat puławski,Baranów,wiejska,3557
+0614032,2023,LUBELSKIE,Powiat puławski,Janowiec,wiejska,3560
+0614043,2023,LUBELSKIE,Powiat puławski,Kazimierz Dolny,miejsko-wiejska,6289
+0614052,2023,LUBELSKIE,Powiat puławski,Końskowola,wiejska,8376
+0614062,2023,LUBELSKIE,Powiat puławski,Kurów,wiejska,7376
+0614072,2023,LUBELSKIE,Powiat puławski,Markuszów,wiejska,2880
+0614083,2023,LUBELSKIE,Powiat puławski,Nałęczów,miejsko-wiejska,8604
+0614092,2023,LUBELSKIE,Powiat puławski,Puławy,wiejska,12222
+0614102,2023,LUBELSKIE,Powiat puławski,Wąwolnica,wiejska,4205
+0614112,2023,LUBELSKIE,Powiat puławski,Żyrzyn,wiejska,6091
+0615011,2023,LUBELSKIE,Powiat radzyński,Radzyń Podlaski,miejska,14293
+0615022,2023,LUBELSKIE,Powiat radzyński,Borki,wiejska,5734
+0615032,2023,LUBELSKIE,Powiat radzyński,Czemierniki,wiejska,4033
+0615042,2023,LUBELSKIE,Powiat radzyński,Kąkolewnica,wiejska,7547
+0615052,2023,LUBELSKIE,Powiat radzyński,Komarówka Podlaska,wiejska,3809
+0615062,2023,LUBELSKIE,Powiat radzyński,Radzyń Podlaski,wiejska,7899
+0615072,2023,LUBELSKIE,Powiat radzyński,Ulan-Majorat,wiejska,5523
+0615082,2023,LUBELSKIE,Powiat radzyński,Wohyń,wiejska,6183
+0616011,2023,LUBELSKIE,Powiat rycki,Dęblin,miejska,14132
+0616022,2023,LUBELSKIE,Powiat rycki,Kłoczew,wiejska,6815
+0616032,2023,LUBELSKIE,Powiat rycki,Nowodwór,wiejska,3891
+0616043,2023,LUBELSKIE,Powiat rycki,Ryki,miejsko-wiejska,19139
+0616052,2023,LUBELSKIE,Powiat rycki,Stężyca,wiejska,4757
+0616062,2023,LUBELSKIE,Powiat rycki,Ułęż,wiejska,2823
+0617011,2023,LUBELSKIE,Powiat świdnicki,Świdnik,miejska,36680
+0617022,2023,LUBELSKIE,Powiat świdnicki,Mełgiew,wiejska,10785
+0617033,2023,LUBELSKIE,Powiat świdnicki,Piaski,miejsko-wiejska,10201
+0617042,2023,LUBELSKIE,Powiat świdnicki,Rybczewice,wiejska,3179
+0617052,2023,LUBELSKIE,Powiat świdnicki,Trawniki,wiejska,8429
+0618011,2023,LUBELSKIE,Powiat tomaszowski,Tomaszów Lubelski,miejska,17848
+0618022,2023,LUBELSKIE,Powiat tomaszowski,Bełżec,wiejska,3091
+0618032,2023,LUBELSKIE,Powiat tomaszowski,Jarczów,wiejska,3144
+0618042,2023,LUBELSKIE,Powiat tomaszowski,Krynice,wiejska,2974
+0618053,2023,LUBELSKIE,Powiat tomaszowski,Lubycza Królewska,miejsko-wiejska,5552
+0618063,2023,LUBELSKIE,Powiat tomaszowski,Łaszczów,miejsko-wiejska,5465
+0618072,2023,LUBELSKIE,Powiat tomaszowski,Rachanie,wiejska,4603
+0618082,2023,LUBELSKIE,Powiat tomaszowski,Susiec,wiejska,6929
+0618092,2023,LUBELSKIE,Powiat tomaszowski,Tarnawatka,wiejska,3764
+0618102,2023,LUBELSKIE,Powiat tomaszowski,Telatyn,wiejska,3500
+0618112,2023,LUBELSKIE,Powiat tomaszowski,Tomaszów Lubelski,wiejska,11108
+0618123,2023,LUBELSKIE,Powiat tomaszowski,Tyszowce,miejsko-wiejska,5089
+0618132,2023,LUBELSKIE,Powiat tomaszowski,Ulhówek,wiejska,3949
+0619011,2023,LUBELSKIE,Powiat włodawski,Włodawa,miejska,12123
+0619022,2023,LUBELSKIE,Powiat włodawski,Hanna,wiejska,2481
+0619032,2023,LUBELSKIE,Powiat włodawski,Hańsk,wiejska,3384
+0619042,2023,LUBELSKIE,Powiat włodawski,Stary Brus,wiejska,1808
+0619052,2023,LUBELSKIE,Powiat włodawski,Urszulin,wiejska,4073
+0619062,2023,LUBELSKIE,Powiat włodawski,Włodawa,wiejska,5719
+0619072,2023,LUBELSKIE,Powiat włodawski,Wola Uhruska,wiejska,3594
+0619082,2023,LUBELSKIE,Powiat włodawski,Wyryki,wiejska,2217
+0620012,2023,LUBELSKIE,Powiat zamojski,Adamów,wiejska,4414
+0620022,2023,LUBELSKIE,Powiat zamojski,Grabowiec,wiejska,3550
+0620032,2023,LUBELSKIE,Powiat zamojski,Komarów-Osada,wiejska,4422
+0620043,2023,LUBELSKIE,Powiat zamojski,Krasnobród,miejsko-wiejska,6687
+0620052,2023,LUBELSKIE,Powiat zamojski,Łabunie,wiejska,5881
+0620062,2023,LUBELSKIE,Powiat zamojski,Miączyn,wiejska,5010
+0620072,2023,LUBELSKIE,Powiat zamojski,Nielisz,wiejska,5065
+0620082,2023,LUBELSKIE,Powiat zamojski,Radecznica,wiejska,5065
+0620092,2023,LUBELSKIE,Powiat zamojski,Sitno,wiejska,6529
+0620102,2023,LUBELSKIE,Powiat zamojski,Skierbieszów,wiejska,4715
+0620112,2023,LUBELSKIE,Powiat zamojski,Stary Zamość,wiejska,4803
+0620122,2023,LUBELSKIE,Powiat zamojski,Sułów,wiejska,4039
+0620133,2023,LUBELSKIE,Powiat zamojski,Szczebrzeszyn,miejsko-wiejska,10528
+0620142,2023,LUBELSKIE,Powiat zamojski,Zamość,wiejska,23953
+0620153,2023,LUBELSKIE,Powiat zamojski,Zwierzyniec,miejsko-wiejska,6092
+0661011,2023,LUBELSKIE,Powiat m. Biała Podlaska,Biała Podlaska,miejska,54453
+0662011,2023,LUBELSKIE,Powiat m. Chełm,Chełm,miejska,57214
+0663011,2023,LUBELSKIE,Powiat m. Lublin,Lublin,miejska,329565
+0664011,2023,LUBELSKIE,Powiat m. Zamość,Zamość,miejska,58231
+0801011,2023,LUBUSKIE,Powiat gorzowski,Kostrzyn nad Odrą,miejska,17591
+0801022,2023,LUBUSKIE,Powiat gorzowski,Bogdaniec,wiejska,7184
+0801032,2023,LUBUSKIE,Powiat gorzowski,Deszczno,wiejska,10916
+0801042,2023,LUBUSKIE,Powiat gorzowski,Kłodawa,wiejska,9335
+0801052,2023,LUBUSKIE,Powiat gorzowski,Lubiszyn,wiejska,7156
+0801062,2023,LUBUSKIE,Powiat gorzowski,Santok,wiejska,9570
+0801073,2023,LUBUSKIE,Powiat gorzowski,Witnica,miejsko-wiejska,12145
+0802011,2023,LUBUSKIE,Powiat krośnieński,Gubin,miejska,15606
+0802022,2023,LUBUSKIE,Powiat krośnieński,Bobrowice,wiejska,3033
+0802032,2023,LUBUSKIE,Powiat krośnieński,Bytnica,wiejska,2286
+0802042,2023,LUBUSKIE,Powiat krośnieński,Dąbie,wiejska,4920
+0802052,2023,LUBUSKIE,Powiat krośnieński,Gubin,wiejska,7207
+0802063,2023,LUBUSKIE,Powiat krośnieński,Krosno Odrzańskie,miejsko-wiejska,16942
+0802072,2023,LUBUSKIE,Powiat krośnieński,Maszewo,wiejska,2723
+0803012,2023,LUBUSKIE,Powiat międzyrzecki,Bledzew,wiejska,3894
+0803023,2023,LUBUSKIE,Powiat międzyrzecki,Międzyrzecz,miejsko-wiejska,23698
+0803032,2023,LUBUSKIE,Powiat międzyrzecki,Przytoczna,wiejska,5331
+0803042,2023,LUBUSKIE,Powiat międzyrzecki,Pszczew,wiejska,4173
+0803053,2023,LUBUSKIE,Powiat międzyrzecki,Skwierzyna,miejsko-wiejska,11513
+0803063,2023,LUBUSKIE,Powiat międzyrzecki,Trzciel,miejsko-wiejska,6230
+0804011,2023,LUBUSKIE,Powiat nowosolski,Nowa Sól,miejska,36040
+0804023,2023,LUBUSKIE,Powiat nowosolski,Bytom Odrzański,miejsko-wiejska,5089
+0804032,2023,LUBUSKIE,Powiat nowosolski,Kolsko,wiejska,3208
+0804043,2023,LUBUSKIE,Powiat nowosolski,Kożuchów,miejsko-wiejska,15223
+0804052,2023,LUBUSKIE,Powiat nowosolski,Nowa Sól,wiejska,7328
+0804063,2023,LUBUSKIE,Powiat nowosolski,Nowe Miasteczko,miejsko-wiejska,5025
+0804073,2023,LUBUSKIE,Powiat nowosolski,Otyń,miejsko-wiejska,7049
+0804082,2023,LUBUSKIE,Powiat nowosolski,Siedlisko,wiejska,3319
+0805013,2023,LUBUSKIE,Powiat słubicki,Cybinka,miejsko-wiejska,6150
+0805022,2023,LUBUSKIE,Powiat słubicki,Górzyca,wiejska,4063
+0805033,2023,LUBUSKIE,Powiat słubicki,Ośno Lubuskie,miejsko-wiejska,6167
+0805043,2023,LUBUSKIE,Powiat słubicki,Rzepin,miejsko-wiejska,9437
+0805053,2023,LUBUSKIE,Powiat słubicki,Słubice,miejsko-wiejska,20037
+0806013,2023,LUBUSKIE,Powiat strzelecko-drezdenecki,Dobiegniew,miejsko-wiejska,6159
+0806023,2023,LUBUSKIE,Powiat strzelecko-drezdenecki,Drezdenko,miejsko-wiejska,16315
+0806032,2023,LUBUSKIE,Powiat strzelecko-drezdenecki,Stare Kurowo,wiejska,3922
+0806043,2023,LUBUSKIE,Powiat strzelecko-drezdenecki,Strzelce Krajeńskie,miejsko-wiejska,16129
+0806052,2023,LUBUSKIE,Powiat strzelecko-drezdenecki,Zwierzyn,wiejska,4133
+0807012,2023,LUBUSKIE,Powiat sulęciński,Krzeszyce,wiejska,4583
+0807023,2023,LUBUSKIE,Powiat sulęciński,Lubniewice,miejsko-wiejska,3041
+0807032,2023,LUBUSKIE,Powiat sulęciński,Słońsk,wiejska,4613
+0807043,2023,LUBUSKIE,Powiat sulęciński,Sulęcin,miejsko-wiejska,15028
+0807053,2023,LUBUSKIE,Powiat sulęciński,Torzym,miejsko-wiejska,6230
+0808012,2023,LUBUSKIE,Powiat świebodziński,Lubrza,wiejska,3581
+0808022,2023,LUBUSKIE,Powiat świebodziński,Łagów,wiejska,4727
+0808032,2023,LUBUSKIE,Powiat świebodziński,Skąpe,wiejska,5014
+0808042,2023,LUBUSKIE,Powiat świebodziński,Szczaniec,wiejska,3646
+0808053,2023,LUBUSKIE,Powiat świebodziński,Świebodzin,miejsko-wiejska,28909
+0808063,2023,LUBUSKIE,Powiat świebodziński,Zbąszynek,miejsko-wiejska,8084
+0809013,2023,LUBUSKIE,Powiat zielonogórski,Babimost,miejsko-wiejska,6062
+0809022,2023,LUBUSKIE,Powiat zielonogórski,Bojadła,wiejska,3165
+0809033,2023,LUBUSKIE,Powiat zielonogórski,Czerwieńsk,miejsko-wiejska,10131
+0809043,2023,LUBUSKIE,Powiat zielonogórski,Kargowa,miejsko-wiejska,5923
+0809053,2023,LUBUSKIE,Powiat zielonogórski,Nowogród Bobrzański,miejsko-wiejska,8998
+0809063,2023,LUBUSKIE,Powiat zielonogórski,Sulechów,miejsko-wiejska,25982
+0809072,2023,LUBUSKIE,Powiat zielonogórski,Świdnica,wiejska,6916
+0809082,2023,LUBUSKIE,Powiat zielonogórski,Trzebiechów,wiejska,3159
+0809092,2023,LUBUSKIE,Powiat zielonogórski,Zabór,wiejska,4741
+0810011,2023,LUBUSKIE,Powiat żagański,Gozdnica,miejska,2726
+0810021,2023,LUBUSKIE,Powiat żagański,Żagań,miejska,23462
+0810032,2023,LUBUSKIE,Powiat żagański,Brzeźnica,wiejska,3461
+0810043,2023,LUBUSKIE,Powiat żagański,Iłowa,miejsko-wiejska,6351
+0810053,2023,LUBUSKIE,Powiat żagański,Małomice,miejsko-wiejska,5143
+0810062,2023,LUBUSKIE,Powiat żagański,Niegosławice,wiejska,4250
+0810073,2023,LUBUSKIE,Powiat żagański,Szprotawa,miejsko-wiejska,18973
+0810082,2023,LUBUSKIE,Powiat żagański,Wymiarki,wiejska,2079
+0810092,2023,LUBUSKIE,Powiat żagański,Żagań,wiejska,7159
+0811011,2023,LUBUSKIE,Powiat żarski,Łęknica,miejska,2238
+0811021,2023,LUBUSKIE,Powiat żarski,Żary,miejska,34837
+0811032,2023,LUBUSKIE,Powiat żarski,Brody,wiejska,3129
+0811043,2023,LUBUSKIE,Powiat żarski,Jasień,miejsko-wiejska,6695
+0811052,2023,LUBUSKIE,Powiat żarski,Lipinki Łużyckie,wiejska,3241
+0811063,2023,LUBUSKIE,Powiat żarski,Lubsko,miejsko-wiejska,17243
+0811072,2023,LUBUSKIE,Powiat żarski,Przewóz,wiejska,3001
+0811082,2023,LUBUSKIE,Powiat żarski,Trzebiel,wiejska,5463
+0811092,2023,LUBUSKIE,Powiat żarski,Tuplice,wiejska,2888
+0811102,2023,LUBUSKIE,Powiat żarski,Żary,wiejska,12475
+0812013,2023,LUBUSKIE,Powiat wschowski,Sława,miejsko-wiejska,12420
+0812023,2023,LUBUSKIE,Powiat wschowski,Szlichtyngowa,miejsko-wiejska,4818
+0812033,2023,LUBUSKIE,Powiat wschowski,Wschowa,miejsko-wiejska,20013
+0861011,2023,LUBUSKIE,Powiat m. Gorzów Wielkopolski,Gorzów Wielkopolski,miejska,115247
+0862011,2023,LUBUSKIE,Powiat m. Zielona Góra,Zielona Góra,miejska,138932
+1001011,2023,ŁÓDZKIE,Powiat bełchatowski,Bełchatów,miejska,52331
+1001022,2023,ŁÓDZKIE,Powiat bełchatowski,Bełchatów,wiejska,13105
+1001032,2023,ŁÓDZKIE,Powiat bełchatowski,Drużbice,wiejska,5280
+1001042,2023,ŁÓDZKIE,Powiat bełchatowski,Kleszczów,wiejska,6287
+1001052,2023,ŁÓDZKIE,Powiat bełchatowski,Kluki,wiejska,4318
+1001062,2023,ŁÓDZKIE,Powiat bełchatowski,Rusiec,wiejska,4770
+1001072,2023,ŁÓDZKIE,Powiat bełchatowski,Szczerców,wiejska,8159
+1001083,2023,ŁÓDZKIE,Powiat bełchatowski,Zelów,miejsko-wiejska,14349
+1002011,2023,ŁÓDZKIE,Powiat kutnowski,Kutno,miejska,40723
+1002022,2023,ŁÓDZKIE,Powiat kutnowski,Bedlno,wiejska,5075
+1002033,2023,ŁÓDZKIE,Powiat kutnowski,Dąbrowice,miejsko-wiejska,1783
+1002043,2023,ŁÓDZKIE,Powiat kutnowski,Krośniewice,miejsko-wiejska,7720
+1002052,2023,ŁÓDZKIE,Powiat kutnowski,Krzyżanów,wiejska,4005
+1002062,2023,ŁÓDZKIE,Powiat kutnowski,Kutno,wiejska,8968
+1002072,2023,ŁÓDZKIE,Powiat kutnowski,Łanięta,wiejska,2186
+1002082,2023,ŁÓDZKIE,Powiat kutnowski,Nowe Ostrowy,wiejska,3200
+1002092,2023,ŁÓDZKIE,Powiat kutnowski,Oporów,wiejska,2415
+1002102,2023,ŁÓDZKIE,Powiat kutnowski,Strzelce,wiejska,3720
+1002113,2023,ŁÓDZKIE,Powiat kutnowski,Żychlin,miejsko-wiejska,10876
+1003012,2023,ŁÓDZKIE,Powiat łaski,Buczek,wiejska,5041
+1003023,2023,ŁÓDZKIE,Powiat łaski,Łask,miejsko-wiejska,26898
+1003032,2023,ŁÓDZKIE,Powiat łaski,Sędziejowice,wiejska,6203
+1003042,2023,ŁÓDZKIE,Powiat łaski,Widawa,wiejska,6863
+1003052,2023,ŁÓDZKIE,Powiat łaski,Wodzierady,wiejska,3737
+1004011,2023,ŁÓDZKIE,Powiat łęczycki,Łęczyca,miejska,13065
+1004022,2023,ŁÓDZKIE,Powiat łęczycki,Daszyna,wiejska,3629
+1004032,2023,ŁÓDZKIE,Powiat łęczycki,Góra Świętej Małgorzaty,wiejska,4251
+1004042,2023,ŁÓDZKIE,Powiat łęczycki,Grabów,wiejska,5298
+1004052,2023,ŁÓDZKIE,Powiat łęczycki,Łęczyca,wiejska,8184
+1004063,2023,ŁÓDZKIE,Powiat łęczycki,Piątek,miejsko-wiejska,5576
+1004072,2023,ŁÓDZKIE,Powiat łęczycki,Świnice Warckie,wiejska,3640
+1004082,2023,ŁÓDZKIE,Powiat łęczycki,Witonia,wiejska,3023
+1005011,2023,ŁÓDZKIE,Powiat łowicki,Łowicz,miejska,25972
+1005022,2023,ŁÓDZKIE,Powiat łowicki,Bielawy,wiejska,5009
+1005032,2023,ŁÓDZKIE,Powiat łowicki,Chąśno,wiejska,2887
+1005042,2023,ŁÓDZKIE,Powiat łowicki,Domaniewice,wiejska,4524
+1005052,2023,ŁÓDZKIE,Powiat łowicki,Kiernozia,wiejska,3074
+1005062,2023,ŁÓDZKIE,Powiat łowicki,Kocierzew Południowy,wiejska,3981
+1005072,2023,ŁÓDZKIE,Powiat łowicki,Łowicz,wiejska,7730
+1005082,2023,ŁÓDZKIE,Powiat łowicki,Łyszkowice,wiejska,6423
+1005092,2023,ŁÓDZKIE,Powiat łowicki,Nieborów,wiejska,9220
+1005102,2023,ŁÓDZKIE,Powiat łowicki,Zduny,wiejska,5189
+1006022,2023,ŁÓDZKIE,Powiat łódzki wschodni,Andrespol,wiejska,14752
+1006032,2023,ŁÓDZKIE,Powiat łódzki wschodni,Brójce,wiejska,7285
+1006073,2023,ŁÓDZKIE,Powiat łódzki wschodni,Koluszki,miejsko-wiejska,22799
+1006082,2023,ŁÓDZKIE,Powiat łódzki wschodni,Nowosolna,wiejska,5710
+1006103,2023,ŁÓDZKIE,Powiat łódzki wschodni,Rzgów,miejsko-wiejska,11347
+1006113,2023,ŁÓDZKIE,Powiat łódzki wschodni,Tuszyn,miejsko-wiejska,12813
+1007012,2023,ŁÓDZKIE,Powiat opoczyński,Białaczów,wiejska,5498
+1007023,2023,ŁÓDZKIE,Powiat opoczyński,Drzewica,miejsko-wiejska,9789
+1007032,2023,ŁÓDZKIE,Powiat opoczyński,Mniszków,wiejska,4723
+1007043,2023,ŁÓDZKIE,Powiat opoczyński,Opoczno,miejsko-wiejska,31676
+1007052,2023,ŁÓDZKIE,Powiat opoczyński,Paradyż,wiejska,4181
+1007062,2023,ŁÓDZKIE,Powiat opoczyński,Poświętne,wiejska,2897
+1007072,2023,ŁÓDZKIE,Powiat opoczyński,Sławno,wiejska,7468
+1007082,2023,ŁÓDZKIE,Powiat opoczyński,Żarnów,wiejska,5544
+1008011,2023,ŁÓDZKIE,Powiat pabianicki,Konstantynów Łódzki,miejska,19231
+1008021,2023,ŁÓDZKIE,Powiat pabianicki,Pabianice,miejska,60598
+1008032,2023,ŁÓDZKIE,Powiat pabianicki,Dłutów,wiejska,4969
+1008042,2023,ŁÓDZKIE,Powiat pabianicki,Dobroń,wiejska,8121
+1008052,2023,ŁÓDZKIE,Powiat pabianicki,Ksawerów,wiejska,7665
+1008063,2023,ŁÓDZKIE,Powiat pabianicki,Lutomiersk,miejsko-wiejska,9482
+1008072,2023,ŁÓDZKIE,Powiat pabianicki,Pabianice,wiejska,9000
+1009013,2023,ŁÓDZKIE,Powiat pajęczański,Działoszyn,miejsko-wiejska,11475
+1009022,2023,ŁÓDZKIE,Powiat pajęczański,Kiełczygłów,wiejska,3772
+1009032,2023,ŁÓDZKIE,Powiat pajęczański,Nowa Brzeźnica,wiejska,4332
+1009043,2023,ŁÓDZKIE,Powiat pajęczański,Pajęczno,miejsko-wiejska,11080
+1009052,2023,ŁÓDZKIE,Powiat pajęczański,Rząśnia,wiejska,4919
+1009062,2023,ŁÓDZKIE,Powiat pajęczański,Siemkowice,wiejska,4439
+1009072,2023,ŁÓDZKIE,Powiat pajęczański,Strzelce Wielkie,wiejska,4161
+1009082,2023,ŁÓDZKIE,Powiat pajęczański,Sulmierzyce,wiejska,4397
+1010012,2023,ŁÓDZKIE,Powiat piotrkowski,Aleksandrów,wiejska,4244
+1010022,2023,ŁÓDZKIE,Powiat piotrkowski,Czarnocin,wiejska,4016
+1010032,2023,ŁÓDZKIE,Powiat piotrkowski,Gorzkowice,wiejska,8205
+1010042,2023,ŁÓDZKIE,Powiat piotrkowski,Grabica,wiejska,6056
+1010052,2023,ŁÓDZKIE,Powiat piotrkowski,Łęki Szlacheckie,wiejska,3180
+1010062,2023,ŁÓDZKIE,Powiat piotrkowski,Moszczenica,wiejska,12562
+1010072,2023,ŁÓDZKIE,Powiat piotrkowski,Ręczno,wiejska,3330
+1010083,2023,ŁÓDZKIE,Powiat piotrkowski,Rozprza,miejsko-wiejska,12186
+1010093,2023,ŁÓDZKIE,Powiat piotrkowski,Sulejów,miejsko-wiejska,16582
+1010102,2023,ŁÓDZKIE,Powiat piotrkowski,Wola Krzysztoporska,wiejska,11918
+1010113,2023,ŁÓDZKIE,Powiat piotrkowski,Wolbórz,miejsko-wiejska,7842
+1011012,2023,ŁÓDZKIE,Powiat poddębicki,Dalików,wiejska,4018
+1011022,2023,ŁÓDZKIE,Powiat poddębicki,Pęczniew,wiejska,3353
+1011033,2023,ŁÓDZKIE,Powiat poddębicki,Poddębice,miejsko-wiejska,14524
+1011043,2023,ŁÓDZKIE,Powiat poddębicki,Uniejów,miejsko-wiejska,6733
+1011052,2023,ŁÓDZKIE,Powiat poddębicki,Wartkowice,wiejska,6059
+1011062,2023,ŁÓDZKIE,Powiat poddębicki,Zadzim,wiejska,4669
+1012011,2023,ŁÓDZKIE,Powiat radomszczański,Radomsko,miejska,42973
+1012022,2023,ŁÓDZKIE,Powiat radomszczański,Dobryszyce,wiejska,4596
+1012032,2023,ŁÓDZKIE,Powiat radomszczański,Gidle,wiejska,5737
+1012042,2023,ŁÓDZKIE,Powiat radomszczański,Gomunice,wiejska,5641
+1012053,2023,ŁÓDZKIE,Powiat radomszczański,Kamieńsk,miejsko-wiejska,5539
+1012062,2023,ŁÓDZKIE,Powiat radomszczański,Kobiele Wielkie,wiejska,4240
+1012072,2023,ŁÓDZKIE,Powiat radomszczański,Kodrąb,wiejska,4265
+1012082,2023,ŁÓDZKIE,Powiat radomszczański,Lgota Wielka,wiejska,4145
+1012092,2023,ŁÓDZKIE,Powiat radomszczański,Ładzice,wiejska,4597
+1012102,2023,ŁÓDZKIE,Powiat radomszczański,Masłowice,wiejska,3875
+1012113,2023,ŁÓDZKIE,Powiat radomszczański,Przedbórz,miejsko-wiejska,6569
+1012122,2023,ŁÓDZKIE,Powiat radomszczański,Radomsko,wiejska,5419
+1012132,2023,ŁÓDZKIE,Powiat radomszczański,Wielgomłyny,wiejska,4287
+1012142,2023,ŁÓDZKIE,Powiat radomszczański,Żytno,wiejska,4788
+1013011,2023,ŁÓDZKIE,Powiat rawski,Rawa Mazowiecka,miejska,15941
+1013023,2023,ŁÓDZKIE,Powiat rawski,Biała Rawska,miejsko-wiejska,10781
+1013032,2023,ŁÓDZKIE,Powiat rawski,Cielądz,wiejska,3923
+1013042,2023,ŁÓDZKIE,Powiat rawski,Rawa Mazowiecka,wiejska,8623
+1013052,2023,ŁÓDZKIE,Powiat rawski,Regnów,wiejska,1702
+1013062,2023,ŁÓDZKIE,Powiat rawski,Sadkowice,wiejska,5112
+1014011,2023,ŁÓDZKIE,Powiat sieradzki,Sieradz,miejska,38729
+1014023,2023,ŁÓDZKIE,Powiat sieradzki,Błaszki,miejsko-wiejska,13938
+1014032,2023,ŁÓDZKIE,Powiat sieradzki,Brąszewice,wiejska,4316
+1014042,2023,ŁÓDZKIE,Powiat sieradzki,Brzeźnio,wiejska,6160
+1014052,2023,ŁÓDZKIE,Powiat sieradzki,Burzenin,wiejska,5255
+1014062,2023,ŁÓDZKIE,Powiat sieradzki,Goszczanów,wiejska,5059
+1014072,2023,ŁÓDZKIE,Powiat sieradzki,Klonowa,wiejska,2741
+1014082,2023,ŁÓDZKIE,Powiat sieradzki,Sieradz,wiejska,10801
+1014093,2023,ŁÓDZKIE,Powiat sieradzki,Warta,miejsko-wiejska,11798
+1014102,2023,ŁÓDZKIE,Powiat sieradzki,Wróblew,wiejska,5897
+1014113,2023,ŁÓDZKIE,Powiat sieradzki,Złoczew,miejsko-wiejska,6783
+1015013,2023,ŁÓDZKIE,Powiat skierniewicki,Bolimów,miejsko-wiejska,3889
+1015022,2023,ŁÓDZKIE,Powiat skierniewicki,Głuchów,wiejska,5478
+1015032,2023,ŁÓDZKIE,Powiat skierniewicki,Godzianów,wiejska,2542
+1015042,2023,ŁÓDZKIE,Powiat skierniewicki,Kowiesy,wiejska,2774
+1015052,2023,ŁÓDZKIE,Powiat skierniewicki,Lipce Reymontowskie,wiejska,3097
+1015062,2023,ŁÓDZKIE,Powiat skierniewicki,Maków,wiejska,5977
+1015072,2023,ŁÓDZKIE,Powiat skierniewicki,Nowy Kawęczyn,wiejska,3398
+1015082,2023,ŁÓDZKIE,Powiat skierniewicki,Skierniewice,wiejska,8147
+1015092,2023,ŁÓDZKIE,Powiat skierniewicki,Słupia,wiejska,2485
+1016011,2023,ŁÓDZKIE,Powiat tomaszowski,Tomaszów Mazowiecki,miejska,57438
+1016022,2023,ŁÓDZKIE,Powiat tomaszowski,Będków,wiejska,3142
+1016032,2023,ŁÓDZKIE,Powiat tomaszowski,Budziszewice,wiejska,2077
+1016042,2023,ŁÓDZKIE,Powiat tomaszowski,Czerniewice,wiejska,4809
+1016052,2023,ŁÓDZKIE,Powiat tomaszowski,Inowłódz,wiejska,3652
+1016062,2023,ŁÓDZKIE,Powiat tomaszowski,Lubochnia,wiejska,7163
+1016072,2023,ŁÓDZKIE,Powiat tomaszowski,Rokiciny,wiejska,6120
+1016082,2023,ŁÓDZKIE,Powiat tomaszowski,Rzeczyca,wiejska,4374
+1016092,2023,ŁÓDZKIE,Powiat tomaszowski,Tomaszów Mazowiecki,wiejska,11405
+1016103,2023,ŁÓDZKIE,Powiat tomaszowski,Ujazd,miejsko-wiejska,7349
+1016112,2023,ŁÓDZKIE,Powiat tomaszowski,Żelechlinek,wiejska,3105
+1017012,2023,ŁÓDZKIE,Powiat wieluński,Biała,wiejska,5299
+1017022,2023,ŁÓDZKIE,Powiat wieluński,Czarnożyły,wiejska,4370
+1017032,2023,ŁÓDZKIE,Powiat wieluński,Konopnica,wiejska,3533
+1017042,2023,ŁÓDZKIE,Powiat wieluński,Mokrsko,wiejska,5052
+1017052,2023,ŁÓDZKIE,Powiat wieluński,Osjaków,wiejska,4637
+1017062,2023,ŁÓDZKIE,Powiat wieluński,Ostrówek,wiejska,4375
+1017072,2023,ŁÓDZKIE,Powiat wieluński,Pątnów,wiejska,6191
+1017082,2023,ŁÓDZKIE,Powiat wieluński,Skomlin,wiejska,3201
+1017093,2023,ŁÓDZKIE,Powiat wieluński,Wieluń,miejsko-wiejska,29525
+1017102,2023,ŁÓDZKIE,Powiat wieluński,Wierzchlas,wiejska,6403
+1018012,2023,ŁÓDZKIE,Powiat wieruszowski,Bolesławiec,wiejska,3869
+1018022,2023,ŁÓDZKIE,Powiat wieruszowski,Czastary,wiejska,3875
+1018032,2023,ŁÓDZKIE,Powiat wieruszowski,Galewice,wiejska,6125
+1018043,2023,ŁÓDZKIE,Powiat wieruszowski,Lututów,miejsko-wiejska,4549
+1018052,2023,ŁÓDZKIE,Powiat wieruszowski,Łubnice,wiejska,3852
+1018062,2023,ŁÓDZKIE,Powiat wieruszowski,Sokolniki,wiejska,5103
+1018073,2023,ŁÓDZKIE,Powiat wieruszowski,Wieruszów,miejsko-wiejska,14079
+1019011,2023,ŁÓDZKIE,Powiat zduńskowolski,Zduńska Wola,miejska,38402
+1019023,2023,ŁÓDZKIE,Powiat zduńskowolski,Szadek,miejsko-wiejska,7055
+1019032,2023,ŁÓDZKIE,Powiat zduńskowolski,Zapolice,wiejska,5508
+1019042,2023,ŁÓDZKIE,Powiat zduńskowolski,Zduńska Wola,wiejska,12361
+1020011,2023,ŁÓDZKIE,Powiat zgierski,Głowno,miejska,13116
+1020021,2023,ŁÓDZKIE,Powiat zgierski,Ozorków,miejska,18064
+1020031,2023,ŁÓDZKIE,Powiat zgierski,Zgierz,miejska,53543
+1020043,2023,ŁÓDZKIE,Powiat zgierski,Aleksandrów Łódzki,miejsko-wiejska,35110
+1020052,2023,ŁÓDZKIE,Powiat zgierski,Głowno,wiejska,4627
+1020062,2023,ŁÓDZKIE,Powiat zgierski,Ozorków,wiejska,7248
+1020072,2023,ŁÓDZKIE,Powiat zgierski,Parzęczew,wiejska,5284
+1020083,2023,ŁÓDZKIE,Powiat zgierski,Stryków,miejsko-wiejska,13011
+1020092,2023,ŁÓDZKIE,Powiat zgierski,Zgierz,wiejska,16337
+1021011,2023,ŁÓDZKIE,Powiat brzeziński,Brzeziny,miejska,11949
+1021022,2023,ŁÓDZKIE,Powiat brzeziński,Brzeziny,wiejska,6128
+1021032,2023,ŁÓDZKIE,Powiat brzeziński,Dmosin,wiejska,4365
+1021043,2023,ŁÓDZKIE,Powiat brzeziński,Jeżów,miejsko-wiejska,3142
+1021052,2023,ŁÓDZKIE,Powiat brzeziński,Rogów,wiejska,4575
+1061011,2023,ŁÓDZKIE,Powiat m. Łódź,Łódź,miejska,652015
+1062011,2023,ŁÓDZKIE,Powiat m. Piotrków Trybunalski,Piotrków Trybunalski,miejska,66519
+1063011,2023,ŁÓDZKIE,Powiat m. Skierniewice,Skierniewice,miejska,45184
+1201011,2023,MAŁOPOLSKIE,Powiat bocheński,Bochnia,miejska,28441
+1201022,2023,MAŁOPOLSKIE,Powiat bocheński,Bochnia,wiejska,20824
+1201032,2023,MAŁOPOLSKIE,Powiat bocheński,Drwinia,wiejska,6430
+1201042,2023,MAŁOPOLSKIE,Powiat bocheński,Lipnica Murowana,wiejska,5527
+1201052,2023,MAŁOPOLSKIE,Powiat bocheński,Łapanów,wiejska,8613
+1201063,2023,MAŁOPOLSKIE,Powiat bocheński,Nowy Wiśnicz,miejsko-wiejska,14418
+1201072,2023,MAŁOPOLSKIE,Powiat bocheński,Rzezawa,wiejska,11448
+1201082,2023,MAŁOPOLSKIE,Powiat bocheński,Trzciana,wiejska,5716
+1201092,2023,MAŁOPOLSKIE,Powiat bocheński,Żegocina,wiejska,5529
+1202012,2023,MAŁOPOLSKIE,Powiat brzeski,Borzęcin,wiejska,8108
+1202023,2023,MAŁOPOLSKIE,Powiat brzeski,Brzesko,miejsko-wiejska,35479
+1202033,2023,MAŁOPOLSKIE,Powiat brzeski,Czchów,miejsko-wiejska,9721
+1202042,2023,MAŁOPOLSKIE,Powiat brzeski,Dębno,wiejska,14502
+1202052,2023,MAŁOPOLSKIE,Powiat brzeski,Gnojnik,wiejska,8113
+1202062,2023,MAŁOPOLSKIE,Powiat brzeski,Iwkowa,wiejska,6623
+1202072,2023,MAŁOPOLSKIE,Powiat brzeski,Szczurowa,wiejska,9124
+1203013,2023,MAŁOPOLSKIE,Powiat chrzanowski,Alwernia,miejsko-wiejska,12354
+1203022,2023,MAŁOPOLSKIE,Powiat chrzanowski,Babice,wiejska,8985
+1203033,2023,MAŁOPOLSKIE,Powiat chrzanowski,Chrzanów,miejsko-wiejska,43941
+1203043,2023,MAŁOPOLSKIE,Powiat chrzanowski,Libiąż,miejsko-wiejska,21083
+1203053,2023,MAŁOPOLSKIE,Powiat chrzanowski,Trzebinia,miejsko-wiejska,32321
+1204012,2023,MAŁOPOLSKIE,Powiat dąbrowski,Bolesław,wiejska,2628
+1204023,2023,MAŁOPOLSKIE,Powiat dąbrowski,Dąbrowa Tarnowska,miejsko-wiejska,20926
+1204032,2023,MAŁOPOLSKIE,Powiat dąbrowski,Gręboszów,wiejska,3162
+1204042,2023,MAŁOPOLSKIE,Powiat dąbrowski,Mędrzechów,wiejska,3285
+1204052,2023,MAŁOPOLSKIE,Powiat dąbrowski,Olesno,wiejska,7634
+1204062,2023,MAŁOPOLSKIE,Powiat dąbrowski,Radgoszcz,wiejska,7465
+1204073,2023,MAŁOPOLSKIE,Powiat dąbrowski,Szczucin,miejsko-wiejska,12450
+1205011,2023,MAŁOPOLSKIE,Powiat gorlicki,Gorlice,miejska,25523
+1205023,2023,MAŁOPOLSKIE,Powiat gorlicki,Biecz,miejsko-wiejska,16101
+1205033,2023,MAŁOPOLSKIE,Powiat gorlicki,Bobowa,miejsko-wiejska,9612
+1205042,2023,MAŁOPOLSKIE,Powiat gorlicki,Gorlice,wiejska,16946
+1205052,2023,MAŁOPOLSKIE,Powiat gorlicki,Lipinki,wiejska,6683
+1205062,2023,MAŁOPOLSKIE,Powiat gorlicki,Łużna,wiejska,8340
+1205072,2023,MAŁOPOLSKIE,Powiat gorlicki,Moszczenica,wiejska,4903
+1205082,2023,MAŁOPOLSKIE,Powiat gorlicki,Ropa,wiejska,5492
+1205092,2023,MAŁOPOLSKIE,Powiat gorlicki,Sękowa,wiejska,4938
+1205102,2023,MAŁOPOLSKIE,Powiat gorlicki,Uście Gorlickie,wiejska,6784
+1206012,2023,MAŁOPOLSKIE,Powiat krakowski,Czernichów,wiejska,15436
+1206022,2023,MAŁOPOLSKIE,Powiat krakowski,Igołomia-Wawrzeńczyce,wiejska,7839
+1206032,2023,MAŁOPOLSKIE,Powiat krakowski,Iwanowice,wiejska,9822
+1206042,2023,MAŁOPOLSKIE,Powiat krakowski,Jerzmanowice-Przeginia,wiejska,11189
+1206052,2023,MAŁOPOLSKIE,Powiat krakowski,Kocmyrzów-Luborzyca,wiejska,18243
+1206063,2023,MAŁOPOLSKIE,Powiat krakowski,Krzeszowice,miejsko-wiejska,31866
+1206072,2023,MAŁOPOLSKIE,Powiat krakowski,Liszki,wiejska,18591
+1206082,2023,MAŁOPOLSKIE,Powiat krakowski,Michałowice,wiejska,13379
+1206092,2023,MAŁOPOLSKIE,Powiat krakowski,Mogilany,wiejska,16286
+1206103,2023,MAŁOPOLSKIE,Powiat krakowski,Skała,miejsko-wiejska,10954
+1206113,2023,MAŁOPOLSKIE,Powiat krakowski,Skawina,miejsko-wiejska,44002
+1206123,2023,MAŁOPOLSKIE,Powiat krakowski,Słomniki,miejsko-wiejska,13675
+1206132,2023,MAŁOPOLSKIE,Powiat krakowski,Sułoszowa,wiejska,5672
+1206143,2023,MAŁOPOLSKIE,Powiat krakowski,Świątniki Górne,miejsko-wiejska,11124
+1206152,2023,MAŁOPOLSKIE,Powiat krakowski,Wielka Wieś,wiejska,16916
+1206162,2023,MAŁOPOLSKIE,Powiat krakowski,Zabierzów,wiejska,29602
+1206172,2023,MAŁOPOLSKIE,Powiat krakowski,Zielonki,wiejska,27751
+1207011,2023,MAŁOPOLSKIE,Powiat limanowski,Limanowa,miejska,14430
+1207021,2023,MAŁOPOLSKIE,Powiat limanowski,Mszana Dolna,miejska,7826
+1207032,2023,MAŁOPOLSKIE,Powiat limanowski,Dobra,wiejska,10105
+1207042,2023,MAŁOPOLSKIE,Powiat limanowski,Jodłownik,wiejska,8769
+1207052,2023,MAŁOPOLSKIE,Powiat limanowski,Kamienica,wiejska,7794
+1207062,2023,MAŁOPOLSKIE,Powiat limanowski,Laskowa,wiejska,8179
+1207072,2023,MAŁOPOLSKIE,Powiat limanowski,Limanowa,wiejska,26052
+1207082,2023,MAŁOPOLSKIE,Powiat limanowski,Łukowica,wiejska,10171
+1207092,2023,MAŁOPOLSKIE,Powiat limanowski,Mszana Dolna,wiejska,17638
+1207102,2023,MAŁOPOLSKIE,Powiat limanowski,Niedźwiedź,wiejska,7307
+1207112,2023,MAŁOPOLSKIE,Powiat limanowski,Słopnice,wiejska,7010
+1207122,2023,MAŁOPOLSKIE,Powiat limanowski,Tymbark,wiejska,6373
+1208012,2023,MAŁOPOLSKIE,Powiat miechowski,Charsznica,wiejska,7081
+1208022,2023,MAŁOPOLSKIE,Powiat miechowski,Gołcza,wiejska,5918
+1208032,2023,MAŁOPOLSKIE,Powiat miechowski,Kozłów,wiejska,4422
+1208043,2023,MAŁOPOLSKIE,Powiat miechowski,Książ Wielki,miejsko-wiejska,4827
+1208053,2023,MAŁOPOLSKIE,Powiat miechowski,Miechów,miejsko-wiejska,18686
+1208062,2023,MAŁOPOLSKIE,Powiat miechowski,Racławice,wiejska,2422
+1208072,2023,MAŁOPOLSKIE,Powiat miechowski,Słaboszów,wiejska,3311
+1209013,2023,MAŁOPOLSKIE,Powiat myślenicki,Dobczyce,miejsko-wiejska,15530
+1209022,2023,MAŁOPOLSKIE,Powiat myślenicki,Lubień,wiejska,10094
+1209033,2023,MAŁOPOLSKIE,Powiat myślenicki,Myślenice,miejsko-wiejska,45541
+1209042,2023,MAŁOPOLSKIE,Powiat myślenicki,Pcim,wiejska,11093
+1209052,2023,MAŁOPOLSKIE,Powiat myślenicki,Raciechowice,wiejska,6429
+1209062,2023,MAŁOPOLSKIE,Powiat myślenicki,Siepraw,wiejska,9638
+1209073,2023,MAŁOPOLSKIE,Powiat myślenicki,Sułkowice,miejsko-wiejska,15192
+1209082,2023,MAŁOPOLSKIE,Powiat myślenicki,Tokarnia,wiejska,8799
+1209092,2023,MAŁOPOLSKIE,Powiat myślenicki,Wiśniowa,wiejska,7527
+1210011,2023,MAŁOPOLSKIE,Powiat nowosądecki,Grybów,miejska,5947
+1210022,2023,MAŁOPOLSKIE,Powiat nowosądecki,Chełmiec,wiejska,29725
+1210032,2023,MAŁOPOLSKIE,Powiat nowosądecki,Gródek nad Dunajcem,wiejska,8923
+1210042,2023,MAŁOPOLSKIE,Powiat nowosądecki,Grybów,wiejska,25343
+1210052,2023,MAŁOPOLSKIE,Powiat nowosądecki,Kamionka Wielka,wiejska,10482
+1210062,2023,MAŁOPOLSKIE,Powiat nowosądecki,Korzenna,wiejska,14432
+1210073,2023,MAŁOPOLSKIE,Powiat nowosądecki,Krynica-Zdrój,miejsko-wiejska,15615
+1210082,2023,MAŁOPOLSKIE,Powiat nowosądecki,Łabowa,wiejska,6019
+1210092,2023,MAŁOPOLSKIE,Powiat nowosądecki,Łącko,wiejska,16666
+1210102,2023,MAŁOPOLSKIE,Powiat nowosądecki,Łososina Dolna,wiejska,11211
+1210113,2023,MAŁOPOLSKIE,Powiat nowosądecki,Muszyna,miejsko-wiejska,11085
+1210122,2023,MAŁOPOLSKIE,Powiat nowosądecki,Nawojowa,wiejska,8862
+1210133,2023,MAŁOPOLSKIE,Powiat nowosądecki,Piwniczna-Zdrój,miejsko-wiejska,9941
+1210142,2023,MAŁOPOLSKIE,Powiat nowosądecki,Podegrodzie,wiejska,13583
+1210152,2023,MAŁOPOLSKIE,Powiat nowosądecki,Rytro,wiejska,3667
+1210163,2023,MAŁOPOLSKIE,Powiat nowosądecki,Stary Sącz,miejsko-wiejska,23533
+1211011,2023,MAŁOPOLSKIE,Powiat nowotarski,Nowy Targ,miejska,33065
+1211023,2023,MAŁOPOLSKIE,Powiat nowotarski,Szczawnica,miejsko-wiejska,6646
+1211033,2023,MAŁOPOLSKIE,Powiat nowotarski,Czarny Dunajec,miejsko-wiejska,22176
+1211042,2023,MAŁOPOLSKIE,Powiat nowotarski,Czorsztyn,wiejska,7600
+1211052,2023,MAŁOPOLSKIE,Powiat nowotarski,Jabłonka,wiejska,19154
+1211062,2023,MAŁOPOLSKIE,Powiat nowotarski,Krościenko nad Dunajcem,wiejska,6639
+1211072,2023,MAŁOPOLSKIE,Powiat nowotarski,Lipnica Wielka,wiejska,6053
+1211082,2023,MAŁOPOLSKIE,Powiat nowotarski,Łapsze Niżne,wiejska,9252
+1211092,2023,MAŁOPOLSKIE,Powiat nowotarski,Nowy Targ,wiejska,24063
+1211102,2023,MAŁOPOLSKIE,Powiat nowotarski,Ochotnica Dolna,wiejska,8489
+1211112,2023,MAŁOPOLSKIE,Powiat nowotarski,Raba Wyżna,wiejska,14448
+1211123,2023,MAŁOPOLSKIE,Powiat nowotarski,Rabka-Zdrój,miejsko-wiejska,16546
+1211132,2023,MAŁOPOLSKIE,Powiat nowotarski,Spytkowice,wiejska,4705
+1211142,2023,MAŁOPOLSKIE,Powiat nowotarski,Szaflary,wiejska,11271
+1212011,2023,MAŁOPOLSKIE,Powiat olkuski,Bukowno,miejska,9467
+1212032,2023,MAŁOPOLSKIE,Powiat olkuski,Bolesław,wiejska,7566
+1212042,2023,MAŁOPOLSKIE,Powiat olkuski,Klucze,wiejska,14439
+1212053,2023,MAŁOPOLSKIE,Powiat olkuski,Olkusz,miejsko-wiejska,45630
+1212062,2023,MAŁOPOLSKIE,Powiat olkuski,Trzyciąż,wiejska,6914
+1212073,2023,MAŁOPOLSKIE,Powiat olkuski,Wolbrom,miejsko-wiejska,21884
+1213011,2023,MAŁOPOLSKIE,Powiat oświęcimski,Oświęcim,miejska,35577
+1213023,2023,MAŁOPOLSKIE,Powiat oświęcimski,Brzeszcze,miejsko-wiejska,20365
+1213033,2023,MAŁOPOLSKIE,Powiat oświęcimski,Chełmek,miejsko-wiejska,12306
+1213043,2023,MAŁOPOLSKIE,Powiat oświęcimski,Kęty,miejsko-wiejska,33267
+1213052,2023,MAŁOPOLSKIE,Powiat oświęcimski,Osiek,wiejska,8129
+1213062,2023,MAŁOPOLSKIE,Powiat oświęcimski,Oświęcim,wiejska,18987
+1213072,2023,MAŁOPOLSKIE,Powiat oświęcimski,Polanka Wielka,wiejska,4310
+1213082,2023,MAŁOPOLSKIE,Powiat oświęcimski,Przeciszów,wiejska,6355
+1213093,2023,MAŁOPOLSKIE,Powiat oświęcimski,Zator,miejsko-wiejska,9119
+1214012,2023,MAŁOPOLSKIE,Powiat proszowicki,Koniusza,wiejska,9085
+1214023,2023,MAŁOPOLSKIE,Powiat proszowicki,Koszyce,miejsko-wiejska,5224
+1214033,2023,MAŁOPOLSKIE,Powiat proszowicki,Nowe Brzesko,miejsko-wiejska,5610
+1214042,2023,MAŁOPOLSKIE,Powiat proszowicki,Pałecznica,wiejska,3446
+1214053,2023,MAŁOPOLSKIE,Powiat proszowicki,Proszowice,miejsko-wiejska,15470
+1214062,2023,MAŁOPOLSKIE,Powiat proszowicki,Radziemice,wiejska,3170
+1215011,2023,MAŁOPOLSKIE,Powiat suski,Jordanów,miejska,5403
+1215021,2023,MAŁOPOLSKIE,Powiat suski,Sucha Beskidzka,miejska,8868
+1215032,2023,MAŁOPOLSKIE,Powiat suski,Budzów,wiejska,8834
+1215042,2023,MAŁOPOLSKIE,Powiat suski,Bystra-Sidzina,wiejska,6798
+1215052,2023,MAŁOPOLSKIE,Powiat suski,Jordanów,wiejska,11190
+1215063,2023,MAŁOPOLSKIE,Powiat suski,Maków Podhalański,miejsko-wiejska,15742
+1215072,2023,MAŁOPOLSKIE,Powiat suski,Stryszawa,wiejska,11886
+1215082,2023,MAŁOPOLSKIE,Powiat suski,Zawoja,wiejska,8776
+1215092,2023,MAŁOPOLSKIE,Powiat suski,Zembrzyce,wiejska,5389
+1216013,2023,MAŁOPOLSKIE,Powiat tarnowski,Ciężkowice,miejsko-wiejska,10985
+1216022,2023,MAŁOPOLSKIE,Powiat tarnowski,Gromnik,wiejska,8746
+1216032,2023,MAŁOPOLSKIE,Powiat tarnowski,Lisia Góra,wiejska,15619
+1216042,2023,MAŁOPOLSKIE,Powiat tarnowski,Pleśna,wiejska,11740
+1216053,2023,MAŁOPOLSKIE,Powiat tarnowski,Radłów,miejsko-wiejska,9386
+1216063,2023,MAŁOPOLSKIE,Powiat tarnowski,Ryglice,miejsko-wiejska,11205
+1216072,2023,MAŁOPOLSKIE,Powiat tarnowski,Rzepiennik Strzyżewski,wiejska,6509
+1216082,2023,MAŁOPOLSKIE,Powiat tarnowski,Skrzyszów,wiejska,14168
+1216092,2023,MAŁOPOLSKIE,Powiat tarnowski,Tarnów,wiejska,26417
+1216103,2023,MAŁOPOLSKIE,Powiat tarnowski,Tuchów,miejsko-wiejska,16985
+1216112,2023,MAŁOPOLSKIE,Powiat tarnowski,Wierzchosławice,wiejska,10525
+1216122,2023,MAŁOPOLSKIE,Powiat tarnowski,Wietrzychowice,wiejska,3724
+1216133,2023,MAŁOPOLSKIE,Powiat tarnowski,Wojnicz,miejsko-wiejska,13071
+1216143,2023,MAŁOPOLSKIE,Powiat tarnowski,Zakliczyn,miejsko-wiejska,12356
+1216153,2023,MAŁOPOLSKIE,Powiat tarnowski,Żabno,miejsko-wiejska,18397
+1216162,2023,MAŁOPOLSKIE,Powiat tarnowski,Szerzyny,wiejska,7502
+1217011,2023,MAŁOPOLSKIE,Powiat tatrzański,Zakopane,miejska,25204
+1217022,2023,MAŁOPOLSKIE,Powiat tatrzański,Biały Dunajec,wiejska,6832
+1217032,2023,MAŁOPOLSKIE,Powiat tatrzański,Bukowina Tatrzańska,wiejska,13565
+1217042,2023,MAŁOPOLSKIE,Powiat tatrzański,Kościelisko,wiejska,9076
+1217052,2023,MAŁOPOLSKIE,Powiat tatrzański,Poronin,wiejska,11801
+1218013,2023,MAŁOPOLSKIE,Powiat wadowicki,Andrychów,miejsko-wiejska,41946
+1218022,2023,MAŁOPOLSKIE,Powiat wadowicki,Brzeźnica,wiejska,10833
+1218033,2023,MAŁOPOLSKIE,Powiat wadowicki,Kalwaria Zebrzydowska,miejsko-wiejska,19889
+1218042,2023,MAŁOPOLSKIE,Powiat wadowicki,Lanckorona,wiejska,6267
+1218052,2023,MAŁOPOLSKIE,Powiat wadowicki,Mucharz,wiejska,4175
+1218062,2023,MAŁOPOLSKIE,Powiat wadowicki,Spytkowice,wiejska,10098
+1218072,2023,MAŁOPOLSKIE,Powiat wadowicki,Stryszów,wiejska,6786
+1218082,2023,MAŁOPOLSKIE,Powiat wadowicki,Tomice,wiejska,8241
+1218093,2023,MAŁOPOLSKIE,Powiat wadowicki,Wadowice,miejsko-wiejska,36475
+1218102,2023,MAŁOPOLSKIE,Powiat wadowicki,Wieprz,wiejska,12763
+1219012,2023,MAŁOPOLSKIE,Powiat wielicki,Biskupice,wiejska,11735
+1219022,2023,MAŁOPOLSKIE,Powiat wielicki,Gdów,wiejska,18642
+1219032,2023,MAŁOPOLSKIE,Powiat wielicki,Kłaj,wiejska,11174
+1219043,2023,MAŁOPOLSKIE,Powiat wielicki,Niepołomice,miejsko-wiejska,33173
+1219053,2023,MAŁOPOLSKIE,Powiat wielicki,Wieliczka,miejsko-wiejska,68904
+1261011,2023,MAŁOPOLSKIE,Powiat m. Kraków,Kraków,miejska,806201
+1262011,2023,MAŁOPOLSKIE,Powiat m. Nowy Sącz,Nowy Sącz,miejska,80358
+1263011,2023,MAŁOPOLSKIE,Powiat m. Tarnów,Tarnów,miejska,103129
+1401013,2023,MAZOWIECKIE,Powiat białobrzeski,Białobrzegi,miejsko-wiejska,9766
+1401022,2023,MAZOWIECKIE,Powiat białobrzeski,Promna,wiejska,5439
+1401032,2023,MAZOWIECKIE,Powiat białobrzeski,Radzanów,wiejska,3798
+1401042,2023,MAZOWIECKIE,Powiat białobrzeski,Stara Błotnica,wiejska,5446
+1401052,2023,MAZOWIECKIE,Powiat białobrzeski,Stromiec,wiejska,5398
+1401063,2023,MAZOWIECKIE,Powiat białobrzeski,Wyśmierzyce,miejsko-wiejska,2673
+1402011,2023,MAZOWIECKIE,Powiat ciechanowski,Ciechanów,miejska,41740
+1402022,2023,MAZOWIECKIE,Powiat ciechanowski,Ciechanów,wiejska,7526
+1402033,2023,MAZOWIECKIE,Powiat ciechanowski,Glinojeck,miejsko-wiejska,7124
+1402042,2023,MAZOWIECKIE,Powiat ciechanowski,Gołymin-Ośrodek,wiejska,3493
+1402052,2023,MAZOWIECKIE,Powiat ciechanowski,Grudusk,wiejska,3299
+1402062,2023,MAZOWIECKIE,Powiat ciechanowski,Ojrzeń,wiejska,4091
+1402072,2023,MAZOWIECKIE,Powiat ciechanowski,Opinogóra Górna,wiejska,5846
+1402082,2023,MAZOWIECKIE,Powiat ciechanowski,Regimin,wiejska,4711
+1402092,2023,MAZOWIECKIE,Powiat ciechanowski,Sońsk,wiejska,7337
+1403011,2023,MAZOWIECKIE,Powiat garwoliński,Garwolin,miejska,17268
+1403021,2023,MAZOWIECKIE,Powiat garwoliński,Łaskarzew,miejska,4489
+1403032,2023,MAZOWIECKIE,Powiat garwoliński,Borowie,wiejska,4905
+1403042,2023,MAZOWIECKIE,Powiat garwoliński,Garwolin,wiejska,13500
+1403052,2023,MAZOWIECKIE,Powiat garwoliński,Górzno,wiejska,6695
+1403062,2023,MAZOWIECKIE,Powiat garwoliński,Łaskarzew,wiejska,5238
+1403072,2023,MAZOWIECKIE,Powiat garwoliński,Maciejowice,wiejska,6358
+1403082,2023,MAZOWIECKIE,Powiat garwoliński,Miastków Kościelny,wiejska,4636
+1403092,2023,MAZOWIECKIE,Powiat garwoliński,Parysów,wiejska,4104
+1403103,2023,MAZOWIECKIE,Powiat garwoliński,Pilawa,miejsko-wiejska,10553
+1403112,2023,MAZOWIECKIE,Powiat garwoliński,Sobolew,wiejska,7809
+1403122,2023,MAZOWIECKIE,Powiat garwoliński,Trojanów,wiejska,7093
+1403132,2023,MAZOWIECKIE,Powiat garwoliński,Wilga,wiejska,5088
+1403143,2023,MAZOWIECKIE,Powiat garwoliński,Żelechów,miejsko-wiejska,7774
+1404011,2023,MAZOWIECKIE,Powiat gostyniński,Gostynin,miejska,16986
+1404022,2023,MAZOWIECKIE,Powiat gostyniński,Gostynin,wiejska,11750
+1404032,2023,MAZOWIECKIE,Powiat gostyniński,Pacyna,wiejska,3238
+1404043,2023,MAZOWIECKIE,Powiat gostyniński,Sanniki,miejsko-wiejska,5606
+1404052,2023,MAZOWIECKIE,Powiat gostyniński,Szczawin Kościelny,wiejska,4658
+1405011,2023,MAZOWIECKIE,Powiat grodziski,Milanówek,miejska,16424
+1405021,2023,MAZOWIECKIE,Powiat grodziski,Podkowa Leśna,miejska,3799
+1405032,2023,MAZOWIECKIE,Powiat grodziski,Baranów,wiejska,5431
+1405043,2023,MAZOWIECKIE,Powiat grodziski,Grodzisk Mazowiecki,miejsko-wiejska,55453
+1405052,2023,MAZOWIECKIE,Powiat grodziski,Jaktorów,wiejska,13504
+1405062,2023,MAZOWIECKIE,Powiat grodziski,Żabia Wola,wiejska,11096
+1406012,2023,MAZOWIECKIE,Powiat grójecki,Belsk Duży,wiejska,6175
+1406022,2023,MAZOWIECKIE,Powiat grójecki,Błędów,wiejska,7034
+1406032,2023,MAZOWIECKIE,Powiat grójecki,Chynów,wiejska,10179
+1406042,2023,MAZOWIECKIE,Powiat grójecki,Goszczyn,wiejska,2834
+1406053,2023,MAZOWIECKIE,Powiat grójecki,Grójec,miejsko-wiejska,26225
+1406062,2023,MAZOWIECKIE,Powiat grójecki,Jasieniec,wiejska,5349
+1406073,2023,MAZOWIECKIE,Powiat grójecki,Mogielnica,miejsko-wiejska,8156
+1406083,2023,MAZOWIECKIE,Powiat grójecki,Nowe Miasto nad Pilicą,miejsko-wiejska,7110
+1406092,2023,MAZOWIECKIE,Powiat grójecki,Pniewy,wiejska,4846
+1406113,2023,MAZOWIECKIE,Powiat grójecki,Warka,miejsko-wiejska,19121
+1407012,2023,MAZOWIECKIE,Powiat kozienicki,Garbatka-Letnisko,wiejska,4776
+1407022,2023,MAZOWIECKIE,Powiat kozienicki,Głowaczów,wiejska,6700
+1407032,2023,MAZOWIECKIE,Powiat kozienicki,Gniewoszów,wiejska,3769
+1407042,2023,MAZOWIECKIE,Powiat kozienicki,Grabów nad Pilicą,wiejska,4036
+1407053,2023,MAZOWIECKIE,Powiat kozienicki,Kozienice,miejsko-wiejska,27747
+1407062,2023,MAZOWIECKIE,Powiat kozienicki,Magnuszew,wiejska,6393
+1407072,2023,MAZOWIECKIE,Powiat kozienicki,Sieciechów,wiejska,3732
+1408011,2023,MAZOWIECKIE,Powiat legionowski,Legionowo,miejska,52630
+1408022,2023,MAZOWIECKIE,Powiat legionowski,Jabłonna,wiejska,23356
+1408032,2023,MAZOWIECKIE,Powiat legionowski,Nieporęt,wiejska,17249
+1408043,2023,MAZOWIECKIE,Powiat legionowski,Serock,miejsko-wiejska,17705
+1408052,2023,MAZOWIECKIE,Powiat legionowski,Wieliszew,wiejska,20907
+1409012,2023,MAZOWIECKIE,Powiat lipski,Chotcza,wiejska,2188
+1409022,2023,MAZOWIECKIE,Powiat lipski,Ciepielów,wiejska,5187
+1409033,2023,MAZOWIECKIE,Powiat lipski,Lipsko,miejsko-wiejska,10051
+1409042,2023,MAZOWIECKIE,Powiat lipski,Rzeczniów,wiejska,4051
+1409052,2023,MAZOWIECKIE,Powiat lipski,Sienno,wiejska,5517
+1409063,2023,MAZOWIECKIE,Powiat lipski,Solec nad Wisłą,miejsko-wiejska,4567
+1410012,2023,MAZOWIECKIE,Powiat łosicki,Huszlew,wiejska,2631
+1410023,2023,MAZOWIECKIE,Powiat łosicki,Łosice,miejsko-wiejska,10411
+1410032,2023,MAZOWIECKIE,Powiat łosicki,Olszanka,wiejska,2734
+1410042,2023,MAZOWIECKIE,Powiat łosicki,Platerów,wiejska,4368
+1410052,2023,MAZOWIECKIE,Powiat łosicki,Sarnaki,wiejska,4091
+1410062,2023,MAZOWIECKIE,Powiat łosicki,Stara Kornica,wiejska,4393
+1411011,2023,MAZOWIECKIE,Powiat makowski,Maków Mazowiecki,miejska,8939
+1411022,2023,MAZOWIECKIE,Powiat makowski,Czerwonka,wiejska,2539
+1411032,2023,MAZOWIECKIE,Powiat makowski,Karniewo,wiejska,4830
+1411042,2023,MAZOWIECKIE,Powiat makowski,Krasnosielc,wiejska,5873
+1411052,2023,MAZOWIECKIE,Powiat makowski,Młynarze,wiejska,1607
+1411062,2023,MAZOWIECKIE,Powiat makowski,Płoniawy-Bramura,wiejska,4859
+1411073,2023,MAZOWIECKIE,Powiat makowski,Różan,miejsko-wiejska,4229
+1411082,2023,MAZOWIECKIE,Powiat makowski,Rzewnie,wiejska,2419
+1411092,2023,MAZOWIECKIE,Powiat makowski,Sypniewo,wiejska,2912
+1411102,2023,MAZOWIECKIE,Powiat makowski,Szelków,wiejska,3529
+1412011,2023,MAZOWIECKIE,Powiat miński,Mińsk Mazowiecki,miejska,39837
+1412043,2023,MAZOWIECKIE,Powiat miński,Cegłów,miejsko-wiejska,6073
+1412052,2023,MAZOWIECKIE,Powiat miński,Dębe Wielkie,wiejska,11863
+1412062,2023,MAZOWIECKIE,Powiat miński,Dobre,wiejska,5844
+1412073,2023,MAZOWIECKIE,Powiat miński,Halinów,miejsko-wiejska,18245
+1412082,2023,MAZOWIECKIE,Powiat miński,Jakubów,wiejska,5096
+1412093,2023,MAZOWIECKIE,Powiat miński,Kałuszyn,miejsko-wiejska,5517
+1412103,2023,MAZOWIECKIE,Powiat miński,Latowicz,miejsko-wiejska,5135
+1412112,2023,MAZOWIECKIE,Powiat miński,Mińsk Mazowiecki,wiejska,16996
+1412123,2023,MAZOWIECKIE,Powiat miński,Mrozy,miejsko-wiejska,8647
+1412132,2023,MAZOWIECKIE,Powiat miński,Siennica,wiejska,7663
+1412142,2023,MAZOWIECKIE,Powiat miński,Stanisławów,wiejska,7044
+1412151,2023,MAZOWIECKIE,Powiat miński,Sulejówek,miejska,21428
+1413011,2023,MAZOWIECKIE,Powiat mławski,Mława,miejska,30802
+1413022,2023,MAZOWIECKIE,Powiat mławski,Dzierzgowo,wiejska,2741
+1413032,2023,MAZOWIECKIE,Powiat mławski,Lipowiec Kościelny,wiejska,4463
+1413042,2023,MAZOWIECKIE,Powiat mławski,Radzanów,wiejska,2908
+1413052,2023,MAZOWIECKIE,Powiat mławski,Strzegowo,wiejska,7008
+1413062,2023,MAZOWIECKIE,Powiat mławski,Stupsk,wiejska,4439
+1413072,2023,MAZOWIECKIE,Powiat mławski,Szreńsk,wiejska,3786
+1413082,2023,MAZOWIECKIE,Powiat mławski,Szydłowo,wiejska,4194
+1413092,2023,MAZOWIECKIE,Powiat mławski,Wieczfnia Kościelna,wiejska,3630
+1413102,2023,MAZOWIECKIE,Powiat mławski,Wiśniewo,wiejska,5103
+1414011,2023,MAZOWIECKIE,Powiat nowodworski,Nowy Dwór Mazowiecki,miejska,28548
+1414022,2023,MAZOWIECKIE,Powiat nowodworski,Czosnów,wiejska,11052
+1414032,2023,MAZOWIECKIE,Powiat nowodworski,Leoncin,wiejska,5590
+1414043,2023,MAZOWIECKIE,Powiat nowodworski,Nasielsk,miejsko-wiejska,19249
+1414052,2023,MAZOWIECKIE,Powiat nowodworski,Pomiechówek,wiejska,9263
+1414063,2023,MAZOWIECKIE,Powiat nowodworski,Zakroczym,miejsko-wiejska,5869
+1415012,2023,MAZOWIECKIE,Powiat ostrołęcki,Baranowo,wiejska,5963
+1415022,2023,MAZOWIECKIE,Powiat ostrołęcki,Czarnia,wiejska,2217
+1415032,2023,MAZOWIECKIE,Powiat ostrołęcki,Czerwin,wiejska,4723
+1415042,2023,MAZOWIECKIE,Powiat ostrołęcki,Goworowo,wiejska,7818
+1415052,2023,MAZOWIECKIE,Powiat ostrołęcki,Kadzidło,wiejska,10989
+1415062,2023,MAZOWIECKIE,Powiat ostrołęcki,Lelis,wiejska,9952
+1415072,2023,MAZOWIECKIE,Powiat ostrołęcki,Łyse,wiejska,8164
+1415083,2023,MAZOWIECKIE,Powiat ostrołęcki,Myszyniec,miejsko-wiejska,9975
+1415092,2023,MAZOWIECKIE,Powiat ostrołęcki,Olszewo-Borki,wiejska,11026
+1415102,2023,MAZOWIECKIE,Powiat ostrołęcki,Rzekuń,wiejska,12157
+1415112,2023,MAZOWIECKIE,Powiat ostrołęcki,Troszyn,wiejska,4510
+1416011,2023,MAZOWIECKIE,Powiat ostrowski,Ostrów Mazowiecka,miejska,21530
+1416022,2023,MAZOWIECKIE,Powiat ostrowski,Andrzejewo,wiejska,3774
+1416032,2023,MAZOWIECKIE,Powiat ostrowski,Boguty-Pianki,wiejska,2368
+1416043,2023,MAZOWIECKIE,Powiat ostrowski,Brok,miejsko-wiejska,2565
+1416052,2023,MAZOWIECKIE,Powiat ostrowski,Małkinia Górna,wiejska,10787
+1416062,2023,MAZOWIECKIE,Powiat ostrowski,Nur,wiejska,2467
+1416072,2023,MAZOWIECKIE,Powiat ostrowski,Ostrów Mazowiecka,wiejska,12636
+1416082,2023,MAZOWIECKIE,Powiat ostrowski,Stary Lubotyń,wiejska,3582
+1416092,2023,MAZOWIECKIE,Powiat ostrowski,Szulborze Wielkie,wiejska,1501
+1416102,2023,MAZOWIECKIE,Powiat ostrowski,Wąsewo,wiejska,3952
+1416112,2023,MAZOWIECKIE,Powiat ostrowski,Zaręby Kościelne,wiejska,3250
+1417011,2023,MAZOWIECKIE,Powiat otwocki,Józefów,miejska,21217
+1417021,2023,MAZOWIECKIE,Powiat otwocki,Otwock,miejska,43895
+1417032,2023,MAZOWIECKIE,Powiat otwocki,Celestynów,wiejska,11648
+1417043,2023,MAZOWIECKIE,Powiat otwocki,Karczew,miejsko-wiejska,15826
+1417052,2023,MAZOWIECKIE,Powiat otwocki,Kołbiel,wiejska,8299
+1417062,2023,MAZOWIECKIE,Powiat otwocki,Osieck,wiejska,3659
+1417072,2023,MAZOWIECKIE,Powiat otwocki,Sobienie-Jeziory,wiejska,6233
+1417082,2023,MAZOWIECKIE,Powiat otwocki,Wiązowna,wiejska,16002
+1418013,2023,MAZOWIECKIE,Powiat piaseczyński,Góra Kalwaria,miejsko-wiejska,28395
+1418023,2023,MAZOWIECKIE,Powiat piaseczyński,Konstancin-Jeziorna,miejsko-wiejska,25088
+1418032,2023,MAZOWIECKIE,Powiat piaseczyński,Lesznowola,wiejska,38479
+1418043,2023,MAZOWIECKIE,Powiat piaseczyński,Piaseczno,miejsko-wiejska,97293
+1418052,2023,MAZOWIECKIE,Powiat piaseczyński,Prażmów,wiejska,13370
+1418063,2023,MAZOWIECKIE,Powiat piaseczyński,Tarczyn,miejsko-wiejska,12463
+1419012,2023,MAZOWIECKIE,Powiat płocki,Bielsk,wiejska,8873
+1419023,2023,MAZOWIECKIE,Powiat płocki,Bodzanów,miejsko-wiejska,7751
+1419032,2023,MAZOWIECKIE,Powiat płocki,Brudzeń Duży,wiejska,8251
+1419042,2023,MAZOWIECKIE,Powiat płocki,Bulkowo,wiejska,5193
+1419053,2023,MAZOWIECKIE,Powiat płocki,Drobin,miejsko-wiejska,7289
+1419063,2023,MAZOWIECKIE,Powiat płocki,Gąbin,miejsko-wiejska,11151
+1419072,2023,MAZOWIECKIE,Powiat płocki,Łąck,wiejska,5364
+1419082,2023,MAZOWIECKIE,Powiat płocki,Mała Wieś,wiejska,5631
+1419092,2023,MAZOWIECKIE,Powiat płocki,Nowy Duninów,wiejska,3934
+1419102,2023,MAZOWIECKIE,Powiat płocki,Radzanowo,wiejska,8705
+1419112,2023,MAZOWIECKIE,Powiat płocki,Słubice,wiejska,4118
+1419122,2023,MAZOWIECKIE,Powiat płocki,Słupno,wiejska,9051
+1419132,2023,MAZOWIECKIE,Powiat płocki,Stara Biała,wiejska,12265
+1419142,2023,MAZOWIECKIE,Powiat płocki,Staroźreby,wiejska,6767
+1419153,2023,MAZOWIECKIE,Powiat płocki,Wyszogród,miejsko-wiejska,5188
+1420011,2023,MAZOWIECKIE,Powiat płoński,Płońsk,miejska,21530
+1420021,2023,MAZOWIECKIE,Powiat płoński,Raciąż,miejska,3966
+1420032,2023,MAZOWIECKIE,Powiat płoński,Baboszewo,wiejska,7414
+1420043,2023,MAZOWIECKIE,Powiat płoński,Czerwińsk nad Wisłą,miejsko-wiejska,7144
+1420052,2023,MAZOWIECKIE,Powiat płoński,Dzierzążnia,wiejska,3346
+1420062,2023,MAZOWIECKIE,Powiat płoński,Joniec,wiejska,2781
+1420072,2023,MAZOWIECKIE,Powiat płoński,Naruszewo,wiejska,5876
+1420083,2023,MAZOWIECKIE,Powiat płoński,Nowe Miasto,miejsko-wiejska,4547
+1420092,2023,MAZOWIECKIE,Powiat płoński,Płońsk,wiejska,8454
+1420102,2023,MAZOWIECKIE,Powiat płoński,Raciąż,wiejska,7837
+1420113,2023,MAZOWIECKIE,Powiat płoński,Sochocin,miejsko-wiejska,5617
+1420122,2023,MAZOWIECKIE,Powiat płoński,Załuski,wiejska,5494
+1421011,2023,MAZOWIECKIE,Powiat pruszkowski,Piastów,miejska,22932
+1421021,2023,MAZOWIECKIE,Powiat pruszkowski,Pruszków,miejska,65461
+1421033,2023,MAZOWIECKIE,Powiat pruszkowski,Brwinów,miejsko-wiejska,29999
+1421042,2023,MAZOWIECKIE,Powiat pruszkowski,Michałowice,wiejska,19436
+1421052,2023,MAZOWIECKIE,Powiat pruszkowski,Nadarzyn,wiejska,18306
+1421062,2023,MAZOWIECKIE,Powiat pruszkowski,Raszyn,wiejska,23533
+1422011,2023,MAZOWIECKIE,Powiat przasnyski,Przasnysz,miejska,16357
+1422023,2023,MAZOWIECKIE,Powiat przasnyski,Chorzele,miejsko-wiejska,9232
+1422032,2023,MAZOWIECKIE,Powiat przasnyski,Czernice Borowe,wiejska,3491
+1422042,2023,MAZOWIECKIE,Powiat przasnyski,Jednorożec,wiejska,6607
+1422052,2023,MAZOWIECKIE,Powiat przasnyski,Krasne,wiejska,3270
+1422062,2023,MAZOWIECKIE,Powiat przasnyski,Krzynowłoga Mała,wiejska,3235
+1422072,2023,MAZOWIECKIE,Powiat przasnyski,Przasnysz,wiejska,6845
+1423012,2023,MAZOWIECKIE,Powiat przysuski,Borkowice,wiejska,3984
+1423022,2023,MAZOWIECKIE,Powiat przysuski,Gielniów,wiejska,4294
+1423032,2023,MAZOWIECKIE,Powiat przysuski,Klwów,wiejska,3096
+1423042,2023,MAZOWIECKIE,Powiat przysuski,Odrzywół,wiejska,3392
+1423052,2023,MAZOWIECKIE,Powiat przysuski,Potworów,wiejska,3980
+1423063,2023,MAZOWIECKIE,Powiat przysuski,Przysucha,miejsko-wiejska,10828
+1423072,2023,MAZOWIECKIE,Powiat przysuski,Rusinów,wiejska,3973
+1423082,2023,MAZOWIECKIE,Powiat przysuski,Wieniawa,wiejska,5074
+1424012,2023,MAZOWIECKIE,Powiat pułtuski,Gzy,wiejska,3553
+1424022,2023,MAZOWIECKIE,Powiat pułtuski,Obryte,wiejska,4305
+1424032,2023,MAZOWIECKIE,Powiat pułtuski,Pokrzywnica,wiejska,5138
+1424043,2023,MAZOWIECKIE,Powiat pułtuski,Pułtusk,miejsko-wiejska,24130
+1424052,2023,MAZOWIECKIE,Powiat pułtuski,Świercze,wiejska,4476
+1424062,2023,MAZOWIECKIE,Powiat pułtuski,Winnica,wiejska,4002
+1424072,2023,MAZOWIECKIE,Powiat pułtuski,Zatory,wiejska,4707
+1425011,2023,MAZOWIECKIE,Powiat radomski,Pionki,miejska,16089
+1425022,2023,MAZOWIECKIE,Powiat radomski,Gózd,wiejska,9423
+1425033,2023,MAZOWIECKIE,Powiat radomski,Iłża,miejsko-wiejska,13576
+1425042,2023,MAZOWIECKIE,Powiat radomski,Jastrzębia,wiejska,7132
+1425052,2023,MAZOWIECKIE,Powiat radomski,Jedlińsk,wiejska,14574
+1425063,2023,MAZOWIECKIE,Powiat radomski,Jedlnia-Letnisko,miejsko-wiejska,13618
+1425072,2023,MAZOWIECKIE,Powiat radomski,Kowala,wiejska,12489
+1425082,2023,MAZOWIECKIE,Powiat radomski,Pionki,wiejska,9642
+1425092,2023,MAZOWIECKIE,Powiat radomski,Przytyk,wiejska,7030
+1425103,2023,MAZOWIECKIE,Powiat radomski,Skaryszew,miejsko-wiejska,15540
+1425112,2023,MAZOWIECKIE,Powiat radomski,Wierzbica,wiejska,9185
+1425122,2023,MAZOWIECKIE,Powiat radomski,Wolanów,wiejska,9014
+1425132,2023,MAZOWIECKIE,Powiat radomski,Zakrzew,wiejska,14019
+1426012,2023,MAZOWIECKIE,Powiat siedlecki,Domanice,wiejska,2470
+1426022,2023,MAZOWIECKIE,Powiat siedlecki,Korczew,wiejska,2334
+1426032,2023,MAZOWIECKIE,Powiat siedlecki,Kotuń,wiejska,8128
+1426042,2023,MAZOWIECKIE,Powiat siedlecki,Mokobody,wiejska,4787
+1426053,2023,MAZOWIECKIE,Powiat siedlecki,Mordy,miejsko-wiejska,5334
+1426062,2023,MAZOWIECKIE,Powiat siedlecki,Paprotnia,wiejska,2367
+1426072,2023,MAZOWIECKIE,Powiat siedlecki,Przesmyki,wiejska,2767
+1426082,2023,MAZOWIECKIE,Powiat siedlecki,Siedlce,wiejska,19657
+1426092,2023,MAZOWIECKIE,Powiat siedlecki,Skórzec,wiejska,8231
+1426102,2023,MAZOWIECKIE,Powiat siedlecki,Suchożebry,wiejska,4706
+1426112,2023,MAZOWIECKIE,Powiat siedlecki,Wiśniew,wiejska,5735
+1426122,2023,MAZOWIECKIE,Powiat siedlecki,Wodynie,wiejska,4129
+1426132,2023,MAZOWIECKIE,Powiat siedlecki,Zbuczyn,wiejska,9796
+1427011,2023,MAZOWIECKIE,Powiat sierpecki,Sierpc,miejska,16941
+1427022,2023,MAZOWIECKIE,Powiat sierpecki,Gozdowo,wiejska,5662
+1427032,2023,MAZOWIECKIE,Powiat sierpecki,Mochowo,wiejska,5526
+1427042,2023,MAZOWIECKIE,Powiat sierpecki,Rościszewo,wiejska,3743
+1427052,2023,MAZOWIECKIE,Powiat sierpecki,Sierpc,wiejska,6583
+1427062,2023,MAZOWIECKIE,Powiat sierpecki,Szczutowo,wiejska,3982
+1427072,2023,MAZOWIECKIE,Powiat sierpecki,Zawidz,wiejska,5822
+1428011,2023,MAZOWIECKIE,Powiat sochaczewski,Sochaczew,miejska,33456
+1428022,2023,MAZOWIECKIE,Powiat sochaczewski,Brochów,wiejska,4419
+1428032,2023,MAZOWIECKIE,Powiat sochaczewski,Iłów,wiejska,5857
+1428042,2023,MAZOWIECKIE,Powiat sochaczewski,Młodzieszyn,wiejska,5589
+1428052,2023,MAZOWIECKIE,Powiat sochaczewski,Nowa Sucha,wiejska,6853
+1428062,2023,MAZOWIECKIE,Powiat sochaczewski,Rybno,wiejska,3423
+1428072,2023,MAZOWIECKIE,Powiat sochaczewski,Sochaczew,wiejska,11993
+1428082,2023,MAZOWIECKIE,Powiat sochaczewski,Teresin,wiejska,11584
+1429011,2023,MAZOWIECKIE,Powiat sokołowski,Sokołów Podlaski,miejska,18361
+1429022,2023,MAZOWIECKIE,Powiat sokołowski,Bielany,wiejska,3470
+1429032,2023,MAZOWIECKIE,Powiat sokołowski,Ceranów,wiejska,1812
+1429042,2023,MAZOWIECKIE,Powiat sokołowski,Jabłonna Lacka,wiejska,4065
+1429053,2023,MAZOWIECKIE,Powiat sokołowski,Kosów Lacki,miejsko-wiejska,5334
+1429062,2023,MAZOWIECKIE,Powiat sokołowski,Repki,wiejska,4612
+1429072,2023,MAZOWIECKIE,Powiat sokołowski,Sabnie,wiejska,3253
+1429082,2023,MAZOWIECKIE,Powiat sokołowski,Sokołów Podlaski,wiejska,5772
+1429092,2023,MAZOWIECKIE,Powiat sokołowski,Sterdyń,wiejska,3385
+1430012,2023,MAZOWIECKIE,Powiat szydłowiecki,Chlewiska,wiejska,5505
+1430023,2023,MAZOWIECKIE,Powiat szydłowiecki,Jastrząb,miejsko-wiejska,5127
+1430032,2023,MAZOWIECKIE,Powiat szydłowiecki,Mirów,wiejska,3738
+1430042,2023,MAZOWIECKIE,Powiat szydłowiecki,Orońsko,wiejska,5918
+1430053,2023,MAZOWIECKIE,Powiat szydłowiecki,Szydłowiec,miejsko-wiejska,17212
+1432013,2023,MAZOWIECKIE,Powiat warszawski zachodni,Błonie,miejsko-wiejska,22419
+1432022,2023,MAZOWIECKIE,Powiat warszawski zachodni,Izabelin,wiejska,10791
+1432032,2023,MAZOWIECKIE,Powiat warszawski zachodni,Kampinos,wiejska,4472
+1432042,2023,MAZOWIECKIE,Powiat warszawski zachodni,Leszno,wiejska,11072
+1432053,2023,MAZOWIECKIE,Powiat warszawski zachodni,Łomianki,miejsko-wiejska,31887
+1432063,2023,MAZOWIECKIE,Powiat warszawski zachodni,Ożarów Mazowiecki,miejsko-wiejska,31534
+1432072,2023,MAZOWIECKIE,Powiat warszawski zachodni,Stare Babice,wiejska,23041
+1433011,2023,MAZOWIECKIE,Powiat węgrowski,Węgrów,miejska,11844
+1433022,2023,MAZOWIECKIE,Powiat węgrowski,Grębków,wiejska,4240
+1433032,2023,MAZOWIECKIE,Powiat węgrowski,Korytnica,wiejska,5509
+1433042,2023,MAZOWIECKIE,Powiat węgrowski,Liw,wiejska,7056
+1433053,2023,MAZOWIECKIE,Powiat węgrowski,Łochów,miejsko-wiejska,17260
+1433062,2023,MAZOWIECKIE,Powiat węgrowski,Miedzna,wiejska,3576
+1433072,2023,MAZOWIECKIE,Powiat węgrowski,Sadowne,wiejska,5516
+1433082,2023,MAZOWIECKIE,Powiat węgrowski,Stoczek,wiejska,4478
+1433092,2023,MAZOWIECKIE,Powiat węgrowski,Wierzbno,wiejska,2429
+1434011,2023,MAZOWIECKIE,Powiat wołomiński,Kobyłka,miejska,28339
+1434021,2023,MAZOWIECKIE,Powiat wołomiński,Marki,miejska,45365
+1434031,2023,MAZOWIECKIE,Powiat wołomiński,Ząbki,miejska,45347
+1434041,2023,MAZOWIECKIE,Powiat wołomiński,Zielonka,miejska,18143
+1434052,2023,MAZOWIECKIE,Powiat wołomiński,Dąbrówka,wiejska,8651
+1434063,2023,MAZOWIECKIE,Powiat wołomiński,Jadów,miejsko-wiejska,7056
+1434072,2023,MAZOWIECKIE,Powiat wołomiński,Klembów,wiejska,11356
+1434082,2023,MAZOWIECKIE,Powiat wołomiński,Poświętne,wiejska,6491
+1434093,2023,MAZOWIECKIE,Powiat wołomiński,Radzymin,miejsko-wiejska,31286
+1434102,2023,MAZOWIECKIE,Powiat wołomiński,Strachówka,wiejska,2594
+1434113,2023,MAZOWIECKIE,Powiat wołomiński,Tłuszcz,miejsko-wiejska,20186
+1434123,2023,MAZOWIECKIE,Powiat wołomiński,Wołomin,miejsko-wiejska,51057
+1435012,2023,MAZOWIECKIE,Powiat wyszkowski,Brańszczyk,wiejska,8082
+1435022,2023,MAZOWIECKIE,Powiat wyszkowski,Długosiodło,wiejska,7414
+1435032,2023,MAZOWIECKIE,Powiat wyszkowski,Rząśnik,wiejska,6818
+1435042,2023,MAZOWIECKIE,Powiat wyszkowski,Somianka,wiejska,5613
+1435053,2023,MAZOWIECKIE,Powiat wyszkowski,Wyszków,miejsko-wiejska,39331
+1435062,2023,MAZOWIECKIE,Powiat wyszkowski,Zabrodzie,wiejska,6183
+1436012,2023,MAZOWIECKIE,Powiat zwoleński,Kazanów,wiejska,4247
+1436022,2023,MAZOWIECKIE,Powiat zwoleński,Policzna,wiejska,5104
+1436032,2023,MAZOWIECKIE,Powiat zwoleński,Przyłęk,wiejska,5758
+1436042,2023,MAZOWIECKIE,Powiat zwoleński,Tczów,wiejska,4792
+1436053,2023,MAZOWIECKIE,Powiat zwoleński,Zwoleń,miejsko-wiejska,14387
+1437013,2023,MAZOWIECKIE,Powiat żuromiński,Bieżuń,miejsko-wiejska,4539
+1437022,2023,MAZOWIECKIE,Powiat żuromiński,Kuczbork-Osada,wiejska,4259
+1437033,2023,MAZOWIECKIE,Powiat żuromiński,Lubowidz,miejsko-wiejska,6264
+1437042,2023,MAZOWIECKIE,Powiat żuromiński,Lutocin,wiejska,3963
+1437052,2023,MAZOWIECKIE,Powiat żuromiński,Siemiątkowo,wiejska,3166
+1437063,2023,MAZOWIECKIE,Powiat żuromiński,Żuromin,miejsko-wiejska,13295
+1438011,2023,MAZOWIECKIE,Powiat żyrardowski,Żyrardów,miejska,38594
+1438023,2023,MAZOWIECKIE,Powiat żyrardowski,Mszczonów,miejsko-wiejska,11311
+1438032,2023,MAZOWIECKIE,Powiat żyrardowski,Puszcza Mariańska,wiejska,8833
+1438042,2023,MAZOWIECKIE,Powiat żyrardowski,Radziejowice,wiejska,6455
+1438053,2023,MAZOWIECKIE,Powiat żyrardowski,Wiskitki,miejsko-wiejska,9960
+1461011,2023,MAZOWIECKIE,Powiat m. Ostrołęka,Ostrołęka,miejska,48229
+1462011,2023,MAZOWIECKIE,Powiat m. Płock,Płock,miejska,111190
+1463011,2023,MAZOWIECKIE,Powiat m. Radom,Radom,miejska,196005
+1464011,2023,MAZOWIECKIE,Powiat m. Siedlce,Siedlce,miejska,75297
+1465011,2023,MAZOWIECKIE,Powiat m. st. Warszawa,M.st.Warszawa od 2002,miejska,1861599
+1601011,2023,OPOLSKIE,Powiat brzeski,Brzeg,miejska,33403
+1601022,2023,OPOLSKIE,Powiat brzeski,Skarbimierz,wiejska,8733
+1601033,2023,OPOLSKIE,Powiat brzeski,Grodków,miejsko-wiejska,17927
+1601043,2023,OPOLSKIE,Powiat brzeski,Lewin Brzeski,miejsko-wiejska,12425
+1601052,2023,OPOLSKIE,Powiat brzeski,Lubsza,wiejska,8936
+1601062,2023,OPOLSKIE,Powiat brzeski,Olszanka,wiejska,4725
+1602013,2023,OPOLSKIE,Powiat głubczycki,Baborów,miejsko-wiejska,5673
+1602022,2023,OPOLSKIE,Powiat głubczycki,Branice,wiejska,6192
+1602033,2023,OPOLSKIE,Powiat głubczycki,Głubczyce,miejsko-wiejska,20847
+1602043,2023,OPOLSKIE,Powiat głubczycki,Kietrz,miejsko-wiejska,9896
+1603011,2023,OPOLSKIE,Powiat kędzierzyńsko-kozielski,Kędzierzyn-Koźle,miejska,54387
+1603022,2023,OPOLSKIE,Powiat kędzierzyńsko-kozielski,Bierawa,wiejska,7536
+1603032,2023,OPOLSKIE,Powiat kędzierzyńsko-kozielski,Cisek,wiejska,5331
+1603042,2023,OPOLSKIE,Powiat kędzierzyńsko-kozielski,Pawłowiczki,wiejska,7021
+1603052,2023,OPOLSKIE,Powiat kędzierzyńsko-kozielski,Polska Cerekiew,wiejska,3745
+1603062,2023,OPOLSKIE,Powiat kędzierzyńsko-kozielski,Reńska Wieś,wiejska,8141
+1604013,2023,OPOLSKIE,Powiat kluczborski,Byczyna,miejsko-wiejska,8577
+1604023,2023,OPOLSKIE,Powiat kluczborski,Kluczbork,miejsko-wiejska,34121
+1604032,2023,OPOLSKIE,Powiat kluczborski,Lasowice Wielkie,wiejska,6348
+1604043,2023,OPOLSKIE,Powiat kluczborski,Wołczyn,miejsko-wiejska,12190
+1605013,2023,OPOLSKIE,Powiat krapkowicki,Gogolin,miejsko-wiejska,11658
+1605023,2023,OPOLSKIE,Powiat krapkowicki,Krapkowice,miejsko-wiejska,21519
+1605032,2023,OPOLSKIE,Powiat krapkowicki,Strzeleczki,wiejska,7220
+1605042,2023,OPOLSKIE,Powiat krapkowicki,Walce,wiejska,5152
+1605053,2023,OPOLSKIE,Powiat krapkowicki,Zdzieszowice,miejsko-wiejska,14098
+1606012,2023,OPOLSKIE,Powiat namysłowski,Domaszowice,wiejska,3473
+1606023,2023,OPOLSKIE,Powiat namysłowski,Namysłów,miejsko-wiejska,26297
+1606032,2023,OPOLSKIE,Powiat namysłowski,Pokój,wiejska,5021
+1606042,2023,OPOLSKIE,Powiat namysłowski,Świerczów,wiejska,3059
+1606052,2023,OPOLSKIE,Powiat namysłowski,Wilków,wiejska,4183
+1607013,2023,OPOLSKIE,Powiat nyski,Głuchołazy,miejsko-wiejska,22292
+1607022,2023,OPOLSKIE,Powiat nyski,Kamiennik,wiejska,3143
+1607033,2023,OPOLSKIE,Powiat nyski,Korfantów,miejsko-wiejska,8364
+1607042,2023,OPOLSKIE,Powiat nyski,Łambinowice,wiejska,7161
+1607053,2023,OPOLSKIE,Powiat nyski,Nysa,miejsko-wiejska,53736
+1607063,2023,OPOLSKIE,Powiat nyski,Otmuchów,miejsko-wiejska,12734
+1607073,2023,OPOLSKIE,Powiat nyski,Paczków,miejsko-wiejska,11407
+1607082,2023,OPOLSKIE,Powiat nyski,Pakosławice,wiejska,3289
+1607092,2023,OPOLSKIE,Powiat nyski,Skoroszyce,wiejska,5866
+1608013,2023,OPOLSKIE,Powiat oleski,Dobrodzień,miejsko-wiejska,9144
+1608023,2023,OPOLSKIE,Powiat oleski,Gorzów Śląski,miejsko-wiejska,6922
+1608033,2023,OPOLSKIE,Powiat oleski,Olesno,miejsko-wiejska,17214
+1608043,2023,OPOLSKIE,Powiat oleski,Praszka,miejsko-wiejska,12863
+1608052,2023,OPOLSKIE,Powiat oleski,Radłów,wiejska,4047
+1608062,2023,OPOLSKIE,Powiat oleski,Rudniki,wiejska,7649
+1608072,2023,OPOLSKIE,Powiat oleski,Zębowice,wiejska,3442
+1609012,2023,OPOLSKIE,Powiat opolski,Chrząstowice,wiejska,7161
+1609022,2023,OPOLSKIE,Powiat opolski,Dąbrowa,wiejska,8203
+1609032,2023,OPOLSKIE,Powiat opolski,Dobrzeń Wielki,wiejska,9117
+1609042,2023,OPOLSKIE,Powiat opolski,Komprachcice,wiejska,9357
+1609052,2023,OPOLSKIE,Powiat opolski,Łubniany,wiejska,10107
+1609062,2023,OPOLSKIE,Powiat opolski,Murów,wiejska,5026
+1609073,2023,OPOLSKIE,Powiat opolski,Niemodlin,miejsko-wiejska,12557
+1609083,2023,OPOLSKIE,Powiat opolski,Ozimek,miejsko-wiejska,18486
+1609092,2023,OPOLSKIE,Powiat opolski,Popielów,wiejska,7630
+1609103,2023,OPOLSKIE,Powiat opolski,Prószków,miejsko-wiejska,8954
+1609112,2023,OPOLSKIE,Powiat opolski,Tarnów Opolski,wiejska,9397
+1609123,2023,OPOLSKIE,Powiat opolski,Tułowice,miejsko-wiejska,4916
+1609132,2023,OPOLSKIE,Powiat opolski,Turawa,wiejska,9930
+1610013,2023,OPOLSKIE,Powiat prudnicki,Biała,miejsko-wiejska,9853
+1610023,2023,OPOLSKIE,Powiat prudnicki,Głogówek,miejsko-wiejska,12574
+1610032,2023,OPOLSKIE,Powiat prudnicki,Lubrza,wiejska,4154
+1610043,2023,OPOLSKIE,Powiat prudnicki,Prudnik,miejsko-wiejska,24862
+1611012,2023,OPOLSKIE,Powiat strzelecki,Izbicko,wiejska,5283
+1611022,2023,OPOLSKIE,Powiat strzelecki,Jemielnica,wiejska,7041
+1611033,2023,OPOLSKIE,Powiat strzelecki,Kolonowskie,miejsko-wiejska,5709
+1611043,2023,OPOLSKIE,Powiat strzelecki,Leśnica,miejsko-wiejska,7394
+1611053,2023,OPOLSKIE,Powiat strzelecki,Strzelce Opolskie,miejsko-wiejska,29018
+1611063,2023,OPOLSKIE,Powiat strzelecki,Ujazd,miejsko-wiejska,6366
+1611073,2023,OPOLSKIE,Powiat strzelecki,Zawadzkie,miejsko-wiejska,10446
+1661011,2023,OPOLSKIE,Powiat m. Opole,Opole,miejska,126077
+1801032,2023,PODKARPACKIE,Powiat bieszczadzki,Czarna,wiejska,2351
+1801052,2023,PODKARPACKIE,Powiat bieszczadzki,Lutowiska,wiejska,1959
+1801083,2023,PODKARPACKIE,Powiat bieszczadzki,Ustrzyki Dolne,miejsko-wiejska,16291
+1802013,2023,PODKARPACKIE,Powiat brzozowski,Brzozów,miejsko-wiejska,25875
+1802022,2023,PODKARPACKIE,Powiat brzozowski,Domaradz,wiejska,5792
+1802032,2023,PODKARPACKIE,Powiat brzozowski,Dydnia,wiejska,7520
+1802042,2023,PODKARPACKIE,Powiat brzozowski,Haczów,wiejska,8967
+1802052,2023,PODKARPACKIE,Powiat brzozowski,Jasienica Rosielna,wiejska,7554
+1802062,2023,PODKARPACKIE,Powiat brzozowski,Nozdrzec,wiejska,7495
+1803011,2023,PODKARPACKIE,Powiat dębicki,Dębica,miejska,42986
+1803023,2023,PODKARPACKIE,Powiat dębicki,Brzostek,miejsko-wiejska,12669
+1803032,2023,PODKARPACKIE,Powiat dębicki,Czarna,wiejska,13340
+1803042,2023,PODKARPACKIE,Powiat dębicki,Dębica,wiejska,25685
+1803052,2023,PODKARPACKIE,Powiat dębicki,Jodłowa,wiejska,5239
+1803063,2023,PODKARPACKIE,Powiat dębicki,Pilzno,miejsko-wiejska,18247
+1803072,2023,PODKARPACKIE,Powiat dębicki,Żyraków,wiejska,14449
+1804011,2023,PODKARPACKIE,Powiat jarosławski,Jarosław,miejska,35298
+1804021,2023,PODKARPACKIE,Powiat jarosławski,Radymno,miejska,4935
+1804032,2023,PODKARPACKIE,Powiat jarosławski,Chłopice,wiejska,5267
+1804042,2023,PODKARPACKIE,Powiat jarosławski,Jarosław,wiejska,13125
+1804052,2023,PODKARPACKIE,Powiat jarosławski,Laszki,wiejska,6572
+1804062,2023,PODKARPACKIE,Powiat jarosławski,Pawłosiów,wiejska,8411
+1804073,2023,PODKARPACKIE,Powiat jarosławski,Pruchnik,miejsko-wiejska,9260
+1804082,2023,PODKARPACKIE,Powiat jarosławski,Radymno,wiejska,10913
+1804092,2023,PODKARPACKIE,Powiat jarosławski,Rokietnica,wiejska,4142
+1804102,2023,PODKARPACKIE,Powiat jarosławski,Roźwienica,wiejska,6147
+1804112,2023,PODKARPACKIE,Powiat jarosławski,Wiązownica,wiejska,11795
+1805011,2023,PODKARPACKIE,Powiat jasielski,Jasło,miejska,32727
+1805022,2023,PODKARPACKIE,Powiat jasielski,Brzyska,wiejska,6336
+1805032,2023,PODKARPACKIE,Powiat jasielski,Dębowiec,wiejska,8771
+1805042,2023,PODKARPACKIE,Powiat jasielski,Jasło,wiejska,15934
+1805053,2023,PODKARPACKIE,Powiat jasielski,Kołaczyce,miejsko-wiejska,8590
+1805062,2023,PODKARPACKIE,Powiat jasielski,Krempna,wiejska,1697
+1805072,2023,PODKARPACKIE,Powiat jasielski,Nowy Żmigród,wiejska,8631
+1805082,2023,PODKARPACKIE,Powiat jasielski,Osiek Jasielski,wiejska,5164
+1805092,2023,PODKARPACKIE,Powiat jasielski,Skołyszyn,wiejska,11971
+1805112,2023,PODKARPACKIE,Powiat jasielski,Tarnowiec,wiejska,8998
+1806012,2023,PODKARPACKIE,Powiat kolbuszowski,Cmolas,wiejska,7995
+1806023,2023,PODKARPACKIE,Powiat kolbuszowski,Kolbuszowa,miejsko-wiejska,24208
+1806032,2023,PODKARPACKIE,Powiat kolbuszowski,Majdan Królewski,wiejska,9577
+1806042,2023,PODKARPACKIE,Powiat kolbuszowski,Niwiska,wiejska,6201
+1806052,2023,PODKARPACKIE,Powiat kolbuszowski,Raniżów,wiejska,6915
+1806062,2023,PODKARPACKIE,Powiat kolbuszowski,Dzikowiec,wiejska,6264
+1807012,2023,PODKARPACKIE,Powiat krośnieński,Chorkówka,wiejska,13469
+1807023,2023,PODKARPACKIE,Powiat krośnieński,Dukla,miejsko-wiejska,13847
+1807033,2023,PODKARPACKIE,Powiat krośnieński,Iwonicz-Zdrój,miejsko-wiejska,10223
+1807043,2023,PODKARPACKIE,Powiat krośnieński,Jedlicze,miejsko-wiejska,14910
+1807052,2023,PODKARPACKIE,Powiat krośnieński,Korczyna,wiejska,11098
+1807062,2023,PODKARPACKIE,Powiat krośnieński,Krościenko Wyżne,wiejska,5347
+1807072,2023,PODKARPACKIE,Powiat krośnieński,Miejsce Piastowe,wiejska,13301
+1807083,2023,PODKARPACKIE,Powiat krośnieński,Rymanów,miejsko-wiejska,15202
+1807092,2023,PODKARPACKIE,Powiat krośnieński,Wojaszówka,wiejska,9190
+1807102,2023,PODKARPACKIE,Powiat krośnieński,Jaśliska,wiejska,2072
+1808011,2023,PODKARPACKIE,Powiat leżajski,Leżajsk,miejska,12697
+1808022,2023,PODKARPACKIE,Powiat leżajski,Grodzisko Dolne,wiejska,7718
+1808032,2023,PODKARPACKIE,Powiat leżajski,Kuryłówka,wiejska,5520
+1808042,2023,PODKARPACKIE,Powiat leżajski,Leżajsk,wiejska,19829
+1808053,2023,PODKARPACKIE,Powiat leżajski,Nowa Sarzyna,miejsko-wiejska,20934
+1809011,2023,PODKARPACKIE,Powiat lubaczowski,Lubaczów,miejska,11313
+1809023,2023,PODKARPACKIE,Powiat lubaczowski,Cieszanów,miejsko-wiejska,6738
+1809032,2023,PODKARPACKIE,Powiat lubaczowski,Horyniec-Zdrój,wiejska,4333
+1809042,2023,PODKARPACKIE,Powiat lubaczowski,Lubaczów,wiejska,8928
+1809053,2023,PODKARPACKIE,Powiat lubaczowski,Narol,miejsko-wiejska,7530
+1809063,2023,PODKARPACKIE,Powiat lubaczowski,Oleszyce,miejsko-wiejska,6083
+1809072,2023,PODKARPACKIE,Powiat lubaczowski,Stary Dzików,wiejska,3993
+1809082,2023,PODKARPACKIE,Powiat lubaczowski,Wielkie Oczy,wiejska,3647
+1810011,2023,PODKARPACKIE,Powiat łańcucki,Łańcut,miejska,17703
+1810022,2023,PODKARPACKIE,Powiat łańcucki,Białobrzegi,wiejska,8689
+1810032,2023,PODKARPACKIE,Powiat łańcucki,Czarna,wiejska,12105
+1810042,2023,PODKARPACKIE,Powiat łańcucki,Łańcut,wiejska,21770
+1810052,2023,PODKARPACKIE,Powiat łańcucki,Markowa,wiejska,6352
+1810062,2023,PODKARPACKIE,Powiat łańcucki,Rakszawa,wiejska,7235
+1810072,2023,PODKARPACKIE,Powiat łańcucki,Żołynia,wiejska,6990
+1811011,2023,PODKARPACKIE,Powiat mielecki,Mielec,miejska,56972
+1811022,2023,PODKARPACKIE,Powiat mielecki,Borowa,wiejska,5256
+1811032,2023,PODKARPACKIE,Powiat mielecki,Czermin,wiejska,7056
+1811042,2023,PODKARPACKIE,Powiat mielecki,Gawłuszowice,wiejska,2743
+1811052,2023,PODKARPACKIE,Powiat mielecki,Mielec,wiejska,13646
+1811062,2023,PODKARPACKIE,Powiat mielecki,Padew Narodowa,wiejska,5132
+1811073,2023,PODKARPACKIE,Powiat mielecki,Przecław,miejsko-wiejska,12006
+1811083,2023,PODKARPACKIE,Powiat mielecki,Radomyśl Wielki,miejsko-wiejska,14240
+1811092,2023,PODKARPACKIE,Powiat mielecki,Tuszów Narodowy,wiejska,8304
+1811102,2023,PODKARPACKIE,Powiat mielecki,Wadowice Górne,wiejska,7628
+1812012,2023,PODKARPACKIE,Powiat niżański,Harasiuki,wiejska,5727
+1812022,2023,PODKARPACKIE,Powiat niżański,Jarocin,wiejska,5059
+1812032,2023,PODKARPACKIE,Powiat niżański,Jeżowe,wiejska,9907
+1812042,2023,PODKARPACKIE,Powiat niżański,Krzeszów,wiejska,4096
+1812053,2023,PODKARPACKIE,Powiat niżański,Nisko,miejsko-wiejska,21253
+1812063,2023,PODKARPACKIE,Powiat niżański,Rudnik nad Sanem,miejsko-wiejska,9827
+1812073,2023,PODKARPACKIE,Powiat niżański,Ulanów,miejsko-wiejska,7864
+1813012,2023,PODKARPACKIE,Powiat przemyski,Bircza,wiejska,5912
+1813023,2023,PODKARPACKIE,Powiat przemyski,Dubiecko,miejsko-wiejska,8778
+1813032,2023,PODKARPACKIE,Powiat przemyski,Fredropol,wiejska,5187
+1813042,2023,PODKARPACKIE,Powiat przemyski,Krasiczyn,wiejska,5121
+1813052,2023,PODKARPACKIE,Powiat przemyski,Krzywcza,wiejska,4497
+1813062,2023,PODKARPACKIE,Powiat przemyski,Medyka,wiejska,6245
+1813072,2023,PODKARPACKIE,Powiat przemyski,Orły,wiejska,8497
+1813082,2023,PODKARPACKIE,Powiat przemyski,Przemyśl,wiejska,10691
+1813092,2023,PODKARPACKIE,Powiat przemyski,Stubno,wiejska,3668
+1813102,2023,PODKARPACKIE,Powiat przemyski,Żurawica,wiejska,12535
+1814011,2023,PODKARPACKIE,Powiat przeworski,Przeworsk,miejska,14523
+1814022,2023,PODKARPACKIE,Powiat przeworski,Adamówka,wiejska,4011
+1814032,2023,PODKARPACKIE,Powiat przeworski,Gać,wiejska,4510
+1814042,2023,PODKARPACKIE,Powiat przeworski,Jawornik Polski,wiejska,4209
+1814053,2023,PODKARPACKIE,Powiat przeworski,Kańczuga,miejsko-wiejska,11667
+1814062,2023,PODKARPACKIE,Powiat przeworski,Przeworsk,wiejska,14617
+1814073,2023,PODKARPACKIE,Powiat przeworski,Sieniawa,miejsko-wiejska,6744
+1814082,2023,PODKARPACKIE,Powiat przeworski,Tryńcza,wiejska,8516
+1814092,2023,PODKARPACKIE,Powiat przeworski,Zarzecze,wiejska,6942
+1815012,2023,PODKARPACKIE,Powiat ropczycko-sędziszowski,Iwierzyce,wiejska,7793
+1815022,2023,PODKARPACKIE,Powiat ropczycko-sędziszowski,Ostrów,wiejska,7493
+1815033,2023,PODKARPACKIE,Powiat ropczycko-sędziszowski,Ropczyce,miejsko-wiejska,27193
+1815043,2023,PODKARPACKIE,Powiat ropczycko-sędziszowski,Sędziszów Małopolski,miejsko-wiejska,23806
+1815052,2023,PODKARPACKIE,Powiat ropczycko-sędziszowski,Wielopole Skrzyńskie,wiejska,7742
+1816011,2023,PODKARPACKIE,Powiat rzeszowski,Dynów,miejska,5997
+1816023,2023,PODKARPACKIE,Powiat rzeszowski,Błażowa,miejsko-wiejska,10819
+1816033,2023,PODKARPACKIE,Powiat rzeszowski,Boguchwała,miejsko-wiejska,22042
+1816042,2023,PODKARPACKIE,Powiat rzeszowski,Chmielnik,wiejska,7387
+1816052,2023,PODKARPACKIE,Powiat rzeszowski,Dynów,wiejska,6605
+1816063,2023,PODKARPACKIE,Powiat rzeszowski,Głogów Małopolski,miejsko-wiejska,19720
+1816072,2023,PODKARPACKIE,Powiat rzeszowski,Hyżne,wiejska,6980
+1816082,2023,PODKARPACKIE,Powiat rzeszowski,Kamień,wiejska,6829
+1816092,2023,PODKARPACKIE,Powiat rzeszowski,Krasne,wiejska,13007
+1816102,2023,PODKARPACKIE,Powiat rzeszowski,Lubenia,wiejska,6556
+1816113,2023,PODKARPACKIE,Powiat rzeszowski,Sokołów Małopolski,miejsko-wiejska,17331
+1816122,2023,PODKARPACKIE,Powiat rzeszowski,Świlcza,wiejska,16729
+1816132,2023,PODKARPACKIE,Powiat rzeszowski,Trzebownisko,wiejska,24253
+1816143,2023,PODKARPACKIE,Powiat rzeszowski,Tyczyn,miejsko-wiejska,11522
+1817011,2023,PODKARPACKIE,Powiat sanocki,Sanok,miejska,34345
+1817022,2023,PODKARPACKIE,Powiat sanocki,Besko,wiejska,4365
+1817032,2023,PODKARPACKIE,Powiat sanocki,Bukowsko,wiejska,5293
+1817042,2023,PODKARPACKIE,Powiat sanocki,Komańcza,wiejska,4119
+1817052,2023,PODKARPACKIE,Powiat sanocki,Sanok,wiejska,18125
+1817062,2023,PODKARPACKIE,Powiat sanocki,Tyrawa Wołoska,wiejska,1924
+1817073,2023,PODKARPACKIE,Powiat sanocki,Zagórz,miejsko-wiejska,12651
+1817082,2023,PODKARPACKIE,Powiat sanocki,Zarszyn,wiejska,8921
+1818011,2023,PODKARPACKIE,Powiat stalowowolski,Stalowa Wola,miejska,55127
+1818022,2023,PODKARPACKIE,Powiat stalowowolski,Bojanów,wiejska,7604
+1818032,2023,PODKARPACKIE,Powiat stalowowolski,Pysznica,wiejska,11934
+1818042,2023,PODKARPACKIE,Powiat stalowowolski,Radomyśl nad Sanem,wiejska,7233
+1818053,2023,PODKARPACKIE,Powiat stalowowolski,Zaklików,miejsko-wiejska,8009
+1818062,2023,PODKARPACKIE,Powiat stalowowolski,Zaleszany,wiejska,10984
+1819012,2023,PODKARPACKIE,Powiat strzyżowski,Czudec,wiejska,11578
+1819022,2023,PODKARPACKIE,Powiat strzyżowski,Frysztak,wiejska,10055
+1819032,2023,PODKARPACKIE,Powiat strzyżowski,Niebylec,wiejska,10245
+1819043,2023,PODKARPACKIE,Powiat strzyżowski,Strzyżów,miejsko-wiejska,19749
+1819052,2023,PODKARPACKIE,Powiat strzyżowski,Wiśniowa,wiejska,7574
+1820013,2023,PODKARPACKIE,Powiat tarnobrzeski,Baranów Sandomierski,miejsko-wiejska,11307
+1820022,2023,PODKARPACKIE,Powiat tarnobrzeski,Gorzyce,wiejska,12639
+1820032,2023,PODKARPACKIE,Powiat tarnobrzeski,Grębów,wiejska,9952
+1820043,2023,PODKARPACKIE,Powiat tarnobrzeski,Nowa Dęba,miejsko-wiejska,17037
+1821012,2023,PODKARPACKIE,Powiat leski,Baligród,wiejska,3043
+1821022,2023,PODKARPACKIE,Powiat leski,Cisna,wiejska,1689
+1821033,2023,PODKARPACKIE,Powiat leski,Lesko,miejsko-wiejska,10805
+1821042,2023,PODKARPACKIE,Powiat leski,Olszanica,wiejska,4661
+1821052,2023,PODKARPACKIE,Powiat leski,Solina,wiejska,5199
+1861011,2023,PODKARPACKIE,Powiat m. Krosno,Krosno,miejska,44060
+1862011,2023,PODKARPACKIE,Powiat m. Przemyśl,Przemyśl,miejska,56050
+1863011,2023,PODKARPACKIE,Powiat m. Rzeszów,Rzeszów,miejska,197268
+1864011,2023,PODKARPACKIE,Powiat m. Tarnobrzeg,Tarnobrzeg,miejska,43712
+2001011,2023,PODLASKIE,Powiat augustowski,Augustów,miejska,28995
+2001022,2023,PODLASKIE,Powiat augustowski,Augustów,wiejska,6410
+2001032,2023,PODLASKIE,Powiat augustowski,Bargłów Kościelny,wiejska,4998
+2001043,2023,PODLASKIE,Powiat augustowski,Lipsk,miejsko-wiejska,4373
+2001052,2023,PODLASKIE,Powiat augustowski,Nowinka,wiejska,2878
+2001062,2023,PODLASKIE,Powiat augustowski,Płaska,wiejska,2281
+2001072,2023,PODLASKIE,Powiat augustowski,Sztabin,wiejska,4514
+2002013,2023,PODLASKIE,Powiat białostocki,Choroszcz,miejsko-wiejska,18083
+2002023,2023,PODLASKIE,Powiat białostocki,Czarna Białostocka,miejsko-wiejska,10643
+2002032,2023,PODLASKIE,Powiat białostocki,Dobrzyniewo Duże,wiejska,10380
+2002042,2023,PODLASKIE,Powiat białostocki,Gródek,wiejska,4856
+2002052,2023,PODLASKIE,Powiat białostocki,Juchnowiec Kościelny,wiejska,18506
+2002063,2023,PODLASKIE,Powiat białostocki,Łapy,miejsko-wiejska,20285
+2002073,2023,PODLASKIE,Powiat białostocki,Michałowo,miejsko-wiejska,5860
+2002082,2023,PODLASKIE,Powiat białostocki,Poświętne,wiejska,3067
+2002093,2023,PODLASKIE,Powiat białostocki,Supraśl,miejsko-wiejska,18155
+2002103,2023,PODLASKIE,Powiat białostocki,Suraż,miejsko-wiejska,1907
+2002112,2023,PODLASKIE,Powiat białostocki,Turośń Kościelna,wiejska,7060
+2002123,2023,PODLASKIE,Powiat białostocki,Tykocin,miejsko-wiejska,5658
+2002133,2023,PODLASKIE,Powiat białostocki,Wasilków,miejsko-wiejska,20956
+2002143,2023,PODLASKIE,Powiat białostocki,Zabłudów,miejsko-wiejska,10021
+2002152,2023,PODLASKIE,Powiat białostocki,Zawady,wiejska,2459
+2003011,2023,PODLASKIE,Powiat bielski,Bielsk Podlaski,miejska,23823
+2003021,2023,PODLASKIE,Powiat bielski,Brańsk,miejska,3494
+2003032,2023,PODLASKIE,Powiat bielski,Bielsk Podlaski,wiejska,6391
+2003042,2023,PODLASKIE,Powiat bielski,Boćki,wiejska,3800
+2003052,2023,PODLASKIE,Powiat bielski,Brańsk,wiejska,5169
+2003062,2023,PODLASKIE,Powiat bielski,Orla,wiejska,2403
+2003072,2023,PODLASKIE,Powiat bielski,Rudka,wiejska,1646
+2003082,2023,PODLASKIE,Powiat bielski,Wyszki,wiejska,3870
+2004011,2023,PODLASKIE,Powiat grajewski,Grajewo,miejska,20899
+2004022,2023,PODLASKIE,Powiat grajewski,Grajewo,wiejska,5450
+2004032,2023,PODLASKIE,Powiat grajewski,Radziłów,wiejska,4295
+2004043,2023,PODLASKIE,Powiat grajewski,Rajgród,miejsko-wiejska,4579
+2004053,2023,PODLASKIE,Powiat grajewski,Szczuczyn,miejsko-wiejska,5704
+2004062,2023,PODLASKIE,Powiat grajewski,Wąsosz,wiejska,3295
+2005011,2023,PODLASKIE,Powiat hajnowski,Hajnówka,miejska,18976
+2005022,2023,PODLASKIE,Powiat hajnowski,Białowieża,wiejska,2048
+2005032,2023,PODLASKIE,Powiat hajnowski,Czeremcha,wiejska,2667
+2005042,2023,PODLASKIE,Powiat hajnowski,Czyże,wiejska,1754
+2005052,2023,PODLASKIE,Powiat hajnowski,Dubicze Cerkiewne,wiejska,1309
+2005062,2023,PODLASKIE,Powiat hajnowski,Hajnówka,wiejska,3637
+2005073,2023,PODLASKIE,Powiat hajnowski,Kleszczele,miejsko-wiejska,2095
+2005082,2023,PODLASKIE,Powiat hajnowski,Narew,wiejska,3217
+2005092,2023,PODLASKIE,Powiat hajnowski,Narewka,wiejska,3114
+2006011,2023,PODLASKIE,Powiat kolneński,Kolno,miejska,9839
+2006022,2023,PODLASKIE,Powiat kolneński,Grabowo,wiejska,3224
+2006032,2023,PODLASKIE,Powiat kolneński,Kolno,wiejska,7914
+2006042,2023,PODLASKIE,Powiat kolneński,Mały Płock,wiejska,4404
+2006053,2023,PODLASKIE,Powiat kolneński,Stawiski,miejsko-wiejska,5532
+2006062,2023,PODLASKIE,Powiat kolneński,Turośl,wiejska,4789
+2007013,2023,PODLASKIE,Powiat łomżyński,Jedwabne,miejsko-wiejska,4877
+2007022,2023,PODLASKIE,Powiat łomżyński,Łomża,wiejska,12124
+2007032,2023,PODLASKIE,Powiat łomżyński,Miastkowo,wiejska,3986
+2007043,2023,PODLASKIE,Powiat łomżyński,Nowogród,miejsko-wiejska,3858
+2007052,2023,PODLASKIE,Powiat łomżyński,Piątnica,wiejska,10265
+2007062,2023,PODLASKIE,Powiat łomżyński,Przytuły,wiejska,1919
+2007072,2023,PODLASKIE,Powiat łomżyński,Śniadowo,wiejska,5031
+2007082,2023,PODLASKIE,Powiat łomżyński,Wizna,wiejska,3617
+2007092,2023,PODLASKIE,Powiat łomżyński,Zbójna,wiejska,3931
+2008013,2023,PODLASKIE,Powiat moniecki,Goniądz,miejsko-wiejska,4588
+2008022,2023,PODLASKIE,Powiat moniecki,Jasionówka,wiejska,2449
+2008032,2023,PODLASKIE,Powiat moniecki,Jaświły,wiejska,4272
+2008043,2023,PODLASKIE,Powiat moniecki,Knyszyn,miejsko-wiejska,4460
+2008052,2023,PODLASKIE,Powiat moniecki,Krypno,wiejska,3715
+2008063,2023,PODLASKIE,Powiat moniecki,Mońki,miejsko-wiejska,13958
+2008072,2023,PODLASKIE,Powiat moniecki,Trzcianne,wiejska,3916
+2009011,2023,PODLASKIE,Powiat sejneński,Sejny,miejska,4889
+2009022,2023,PODLASKIE,Powiat sejneński,Giby,wiejska,2465
+2009032,2023,PODLASKIE,Powiat sejneński,Krasnopol,wiejska,3535
+2009042,2023,PODLASKIE,Powiat sejneński,Puńsk,wiejska,3953
+2009052,2023,PODLASKIE,Powiat sejneński,Sejny,wiejska,3803
+2010011,2023,PODLASKIE,Powiat siemiatycki,Siemiatycze,miejska,13391
+2010023,2023,PODLASKIE,Powiat siemiatycki,Drohiczyn,miejsko-wiejska,5676
+2010032,2023,PODLASKIE,Powiat siemiatycki,Dziadkowice,wiejska,2508
+2010042,2023,PODLASKIE,Powiat siemiatycki,Grodzisk,wiejska,3760
+2010052,2023,PODLASKIE,Powiat siemiatycki,Mielnik,wiejska,2036
+2010062,2023,PODLASKIE,Powiat siemiatycki,Milejczyce,wiejska,1600
+2010072,2023,PODLASKIE,Powiat siemiatycki,Nurzec-Stacja,wiejska,3452
+2010082,2023,PODLASKIE,Powiat siemiatycki,Perlejewo,wiejska,2493
+2010092,2023,PODLASKIE,Powiat siemiatycki,Siemiatycze,wiejska,5720
+2011013,2023,PODLASKIE,Powiat sokólski,Dąbrowa Białostocka,miejsko-wiejska,10072
+2011022,2023,PODLASKIE,Powiat sokólski,Janów,wiejska,3719
+2011032,2023,PODLASKIE,Powiat sokólski,Korycin,wiejska,3046
+2011043,2023,PODLASKIE,Powiat sokólski,Krynki,miejsko-wiejska,2688
+2011052,2023,PODLASKIE,Powiat sokólski,Kuźnica,wiejska,3634
+2011062,2023,PODLASKIE,Powiat sokólski,Nowy Dwór,wiejska,2175
+2011072,2023,PODLASKIE,Powiat sokólski,Sidra,wiejska,3036
+2011083,2023,PODLASKIE,Powiat sokólski,Sokółka,miejsko-wiejska,23866
+2011093,2023,PODLASKIE,Powiat sokólski,Suchowola,miejsko-wiejska,6283
+2011102,2023,PODLASKIE,Powiat sokólski,Szudziałowo,wiejska,2727
+2012012,2023,PODLASKIE,Powiat suwalski,Bakałarzewo,wiejska,2966
+2012022,2023,PODLASKIE,Powiat suwalski,Filipów,wiejska,4052
+2012032,2023,PODLASKIE,Powiat suwalski,Jeleniewo,wiejska,3107
+2012042,2023,PODLASKIE,Powiat suwalski,Przerośl,wiejska,2745
+2012052,2023,PODLASKIE,Powiat suwalski,Raczki,wiejska,5664
+2012062,2023,PODLASKIE,Powiat suwalski,Rutka-Tartak,wiejska,2209
+2012072,2023,PODLASKIE,Powiat suwalski,Suwałki,wiejska,8082
+2012082,2023,PODLASKIE,Powiat suwalski,Szypliszki,wiejska,3851
+2012092,2023,PODLASKIE,Powiat suwalski,Wiżajny,wiejska,1959
+2013011,2023,PODLASKIE,Powiat wysokomazowiecki,Wysokie Mazowieckie,miejska,9017
+2013023,2023,PODLASKIE,Powiat wysokomazowiecki,Ciechanowiec,miejsko-wiejska,7970
+2013033,2023,PODLASKIE,Powiat wysokomazowiecki,Czyżew,miejsko-wiejska,5983
+2013042,2023,PODLASKIE,Powiat wysokomazowiecki,Klukowo,wiejska,3941
+2013052,2023,PODLASKIE,Powiat wysokomazowiecki,Kobylin-Borzymy,wiejska,2938
+2013062,2023,PODLASKIE,Powiat wysokomazowiecki,Kulesze Kościelne,wiejska,2916
+2013072,2023,PODLASKIE,Powiat wysokomazowiecki,Nowe Piekuty,wiejska,3557
+2013082,2023,PODLASKIE,Powiat wysokomazowiecki,Sokoły,wiejska,5209
+2013093,2023,PODLASKIE,Powiat wysokomazowiecki,Szepietowo,miejsko-wiejska,6397
+2013102,2023,PODLASKIE,Powiat wysokomazowiecki,Wysokie Mazowieckie,wiejska,5478
+2014011,2023,PODLASKIE,Powiat zambrowski,Zambrów,miejska,20848
+2014022,2023,PODLASKIE,Powiat zambrowski,Kołaki Kościelne,wiejska,2150
+2014032,2023,PODLASKIE,Powiat zambrowski,Rutki,wiejska,5075
+2014042,2023,PODLASKIE,Powiat zambrowski,Szumowo,wiejska,4543
+2014052,2023,PODLASKIE,Powiat zambrowski,Zambrów,wiejska,8754
+2061011,2023,PODLASKIE,Powiat m. Białystok,Białystok,miejska,291688
+2062011,2023,PODLASKIE,Powiat m. Łomża,Łomża,miejska,59711
+2063011,2023,PODLASKIE,Powiat m. Suwałki,Suwałki,miejska,68231
+2201012,2023,POMORSKIE,Powiat bytowski,Borzytuchom,wiejska,3517
+2201023,2023,POMORSKIE,Powiat bytowski,Bytów,miejsko-wiejska,25050
+2201032,2023,POMORSKIE,Powiat bytowski,Czarna Dąbrówka,wiejska,5687
+2201042,2023,POMORSKIE,Powiat bytowski,Kołczygłowy,wiejska,4089
+2201052,2023,POMORSKIE,Powiat bytowski,Lipnica,wiejska,5165
+2201063,2023,POMORSKIE,Powiat bytowski,Miastko,miejsko-wiejska,17834
+2201072,2023,POMORSKIE,Powiat bytowski,Parchowo,wiejska,3820
+2201082,2023,POMORSKIE,Powiat bytowski,Studzienice,wiejska,3633
+2201092,2023,POMORSKIE,Powiat bytowski,Trzebielino,wiejska,3521
+2201102,2023,POMORSKIE,Powiat bytowski,Tuchomie,wiejska,4186
+2202011,2023,POMORSKIE,Powiat chojnicki,Chojnice,miejska,38729
+2202023,2023,POMORSKIE,Powiat chojnicki,Brusy,miejsko-wiejska,14263
+2202032,2023,POMORSKIE,Powiat chojnicki,Chojnice,wiejska,19511
+2202043,2023,POMORSKIE,Powiat chojnicki,Czersk,miejsko-wiejska,21261
+2202052,2023,POMORSKIE,Powiat chojnicki,Konarzyny,wiejska,2260
+2203011,2023,POMORSKIE,Powiat człuchowski,Człuchów,miejska,13031
+2203023,2023,POMORSKIE,Powiat człuchowski,Czarne,miejsko-wiejska,8516
+2203032,2023,POMORSKIE,Powiat człuchowski,Człuchów,wiejska,10812
+2203043,2023,POMORSKIE,Powiat człuchowski,Debrzno,miejsko-wiejska,8482
+2203052,2023,POMORSKIE,Powiat człuchowski,Koczała,wiejska,3123
+2203062,2023,POMORSKIE,Powiat człuchowski,Przechlewo,wiejska,5842
+2203072,2023,POMORSKIE,Powiat człuchowski,Rzeczenica,wiejska,3329
+2204011,2023,POMORSKIE,Powiat gdański,Pruszcz Gdański,miejska,32171
+2204022,2023,POMORSKIE,Powiat gdański,Cedry Wielkie,wiejska,6794
+2204032,2023,POMORSKIE,Powiat gdański,Kolbudy,wiejska,21203
+2204042,2023,POMORSKIE,Powiat gdański,Pruszcz Gdański,wiejska,37948
+2204052,2023,POMORSKIE,Powiat gdański,Przywidz,wiejska,6159
+2204062,2023,POMORSKIE,Powiat gdański,Pszczółki,wiejska,11171
+2204072,2023,POMORSKIE,Powiat gdański,Suchy Dąb,wiejska,4217
+2204082,2023,POMORSKIE,Powiat gdański,Trąbki Wielkie,wiejska,12065
+2205012,2023,POMORSKIE,Powiat kartuski,Chmielno,wiejska,7813
+2205023,2023,POMORSKIE,Powiat kartuski,Kartuzy,miejsko-wiejska,34351
+2205032,2023,POMORSKIE,Powiat kartuski,Przodkowo,wiejska,11343
+2205042,2023,POMORSKIE,Powiat kartuski,Sierakowice,wiejska,20946
+2205052,2023,POMORSKIE,Powiat kartuski,Somonino,wiejska,11310
+2205062,2023,POMORSKIE,Powiat kartuski,Stężyca,wiejska,11364
+2205072,2023,POMORSKIE,Powiat kartuski,Sulęczyno,wiejska,5704
+2205083,2023,POMORSKIE,Powiat kartuski,Żukowo,miejsko-wiejska,50982
+2206011,2023,POMORSKIE,Powiat kościerski,Kościerzyna,miejska,23296
+2206022,2023,POMORSKIE,Powiat kościerski,Dziemiany,wiejska,4435
+2206032,2023,POMORSKIE,Powiat kościerski,Karsin,wiejska,6119
+2206042,2023,POMORSKIE,Powiat kościerski,Kościerzyna,wiejska,16136
+2206052,2023,POMORSKIE,Powiat kościerski,Liniewo,wiejska,4478
+2206062,2023,POMORSKIE,Powiat kościerski,Lipusz,wiejska,3757
+2206072,2023,POMORSKIE,Powiat kościerski,Nowa Karczma,wiejska,7242
+2206082,2023,POMORSKIE,Powiat kościerski,Stara Kiszewa,wiejska,6739
+2207011,2023,POMORSKIE,Powiat kwidzyński,Kwidzyn,miejska,36854
+2207022,2023,POMORSKIE,Powiat kwidzyński,Gardeja,wiejska,8071
+2207032,2023,POMORSKIE,Powiat kwidzyński,Kwidzyn,wiejska,11405
+2207043,2023,POMORSKIE,Powiat kwidzyński,Prabuty,miejsko-wiejska,12232
+2207052,2023,POMORSKIE,Powiat kwidzyński,Ryjewo,wiejska,5621
+2207062,2023,POMORSKIE,Powiat kwidzyński,Sadlinki,wiejska,5963
+2208011,2023,POMORSKIE,Powiat lęborski,Lębork,miejska,34000
+2208021,2023,POMORSKIE,Powiat lęborski,Łeba,miejska,3024
+2208032,2023,POMORSKIE,Powiat lęborski,Cewice,wiejska,7447
+2208042,2023,POMORSKIE,Powiat lęborski,Nowa Wieś Lęborska,wiejska,13674
+2208052,2023,POMORSKIE,Powiat lęborski,Wicko,wiejska,5532
+2209011,2023,POMORSKIE,Powiat malborski,Malbork,miejska,36709
+2209032,2023,POMORSKIE,Powiat malborski,Lichnowy,wiejska,4214
+2209042,2023,POMORSKIE,Powiat malborski,Malbork,wiejska,5096
+2209062,2023,POMORSKIE,Powiat malborski,Miłoradz,wiejska,3232
+2209073,2023,POMORSKIE,Powiat malborski,Nowy Staw,miejsko-wiejska,7058
+2209082,2023,POMORSKIE,Powiat malborski,Stare Pole,wiejska,4338
+2210011,2023,POMORSKIE,Powiat nowodworski,Krynica Morska,miejska,1165
+2210023,2023,POMORSKIE,Powiat nowodworski,Nowy Dwór Gdański,miejsko-wiejska,16885
+2210032,2023,POMORSKIE,Powiat nowodworski,Ostaszewo,wiejska,2927
+2210042,2023,POMORSKIE,Powiat nowodworski,Stegna,wiejska,9246
+2210052,2023,POMORSKIE,Powiat nowodworski,Sztutowo,wiejska,3403
+2211011,2023,POMORSKIE,Powiat pucki,Hel,miejska,2786
+2211023,2023,POMORSKIE,Powiat pucki,Jastarnia,miejsko-wiejska,3484
+2211031,2023,POMORSKIE,Powiat pucki,Puck,miejska,10463
+2211043,2023,POMORSKIE,Powiat pucki,Władysławowo,miejsko-wiejska,14298
+2211052,2023,POMORSKIE,Powiat pucki,Kosakowo,wiejska,21436
+2211062,2023,POMORSKIE,Powiat pucki,Krokowa,wiejska,10502
+2211072,2023,POMORSKIE,Powiat pucki,Puck,wiejska,28695
+2212011,2023,POMORSKIE,Powiat słupski,Ustka,miejska,13722
+2212022,2023,POMORSKIE,Powiat słupski,Damnica,wiejska,5613
+2212032,2023,POMORSKIE,Powiat słupski,Dębnica Kaszubska,wiejska,8984
+2212042,2023,POMORSKIE,Powiat słupski,Główczyce,wiejska,8264
+2212053,2023,POMORSKIE,Powiat słupski,Kępice,miejsko-wiejska,8173
+2212062,2023,POMORSKIE,Powiat słupski,Kobylnica,wiejska,14374
+2212072,2023,POMORSKIE,Powiat słupski,Potęgowo,wiejska,6484
+2212082,2023,POMORSKIE,Powiat słupski,Redzikowo,wiejska,19571
+2212092,2023,POMORSKIE,Powiat słupski,Smołdzino,wiejska,3082
+2212102,2023,POMORSKIE,Powiat słupski,Ustka,wiejska,8026
+2213013,2023,POMORSKIE,Powiat starogardzki,Czarna Woda,miejsko-wiejska,3012
+2213021,2023,POMORSKIE,Powiat starogardzki,Skórcz,miejska,3439
+2213031,2023,POMORSKIE,Powiat starogardzki,Starogard Gdański,miejska,45295
+2213042,2023,POMORSKIE,Powiat starogardzki,Bobowo,wiejska,3162
+2213052,2023,POMORSKIE,Powiat starogardzki,Kaliska,wiejska,5311
+2213062,2023,POMORSKIE,Powiat starogardzki,Lubichowo,wiejska,6886
+2213072,2023,POMORSKIE,Powiat starogardzki,Osieczna,wiejska,2690
+2213082,2023,POMORSKIE,Powiat starogardzki,Osiek,wiejska,2251
+2213093,2023,POMORSKIE,Powiat starogardzki,Skarszewy,miejsko-wiejska,14485
+2213102,2023,POMORSKIE,Powiat starogardzki,Skórcz,wiejska,4301
+2213112,2023,POMORSKIE,Powiat starogardzki,Smętowo Graniczne,wiejska,4824
+2213122,2023,POMORSKIE,Powiat starogardzki,Starogard Gdański,wiejska,17258
+2213132,2023,POMORSKIE,Powiat starogardzki,Zblewo,wiejska,12211
+2214011,2023,POMORSKIE,Powiat tczewski,Tczew,miejska,56936
+2214023,2023,POMORSKIE,Powiat tczewski,Gniew,miejsko-wiejska,14325
+2214032,2023,POMORSKIE,Powiat tczewski,Morzeszczyn,wiejska,3330
+2214043,2023,POMORSKIE,Powiat tczewski,Pelplin,miejsko-wiejska,15041
+2214052,2023,POMORSKIE,Powiat tczewski,Subkowy,wiejska,5345
+2214062,2023,POMORSKIE,Powiat tczewski,Tczew,wiejska,16260
+2215011,2023,POMORSKIE,Powiat wejherowski,Reda,miejska,28704
+2215021,2023,POMORSKIE,Powiat wejherowski,Rumia,miejska,53316
+2215031,2023,POMORSKIE,Powiat wejherowski,Wejherowo,miejska,46097
+2215042,2023,POMORSKIE,Powiat wejherowski,Choczewo,wiejska,4949
+2215052,2023,POMORSKIE,Powiat wejherowski,Gniewino,wiejska,7405
+2215062,2023,POMORSKIE,Powiat wejherowski,Linia,wiejska,6441
+2215072,2023,POMORSKIE,Powiat wejherowski,Luzino,wiejska,17963
+2215082,2023,POMORSKIE,Powiat wejherowski,Łęczyce,wiejska,11990
+2215092,2023,POMORSKIE,Powiat wejherowski,Szemud,wiejska,21622
+2215102,2023,POMORSKIE,Powiat wejherowski,Wejherowo,wiejska,30959
+2216013,2023,POMORSKIE,Powiat sztumski,Dzierzgoń,miejsko-wiejska,8665
+2216022,2023,POMORSKIE,Powiat sztumski,Mikołajki Pomorskie,wiejska,3341
+2216032,2023,POMORSKIE,Powiat sztumski,Stary Dzierzgoń,wiejska,3433
+2216042,2023,POMORSKIE,Powiat sztumski,Stary Targ,wiejska,5891
+2216053,2023,POMORSKIE,Powiat sztumski,Sztum,miejsko-wiejska,17011
+2261011,2023,POMORSKIE,Powiat m. Gdańsk,Gdańsk,miejska,487371
+2262011,2023,POMORSKIE,Powiat m. Gdynia,Gdynia,miejska,241189
+2263011,2023,POMORSKIE,Powiat m. Słupsk,Słupsk,miejska,85504
+2264011,2023,POMORSKIE,Powiat m. Sopot,Sopot,miejska,31903
+2401011,2023,ŚLĄSKIE,Powiat będziński,Będzin,miejska,53848
+2401021,2023,ŚLĄSKIE,Powiat będziński,Czeladź,miejska,29876
+2401031,2023,ŚLĄSKIE,Powiat będziński,Wojkowice,miejska,8477
+2401042,2023,ŚLĄSKIE,Powiat będziński,Bobrowniki,wiejska,12563
+2401052,2023,ŚLĄSKIE,Powiat będziński,Mierzęcice,wiejska,7985
+2401062,2023,ŚLĄSKIE,Powiat będziński,Psary,wiejska,12327
+2401073,2023,ŚLĄSKIE,Powiat będziński,Siewierz,miejsko-wiejska,12767
+2401081,2023,ŚLĄSKIE,Powiat będziński,Sławków,miejska,6842
+2402011,2023,ŚLĄSKIE,Powiat bielski,Szczyrk,miejska,5283
+2402022,2023,ŚLĄSKIE,Powiat bielski,Bestwina,wiejska,12203
+2402032,2023,ŚLĄSKIE,Powiat bielski,Buczkowice,wiejska,11171
+2402043,2023,ŚLĄSKIE,Powiat bielski,Czechowice-Dziedzice,miejsko-wiejska,44414
+2402052,2023,ŚLĄSKIE,Powiat bielski,Jasienica,wiejska,25237
+2402062,2023,ŚLĄSKIE,Powiat bielski,Jaworze,wiejska,7415
+2402072,2023,ŚLĄSKIE,Powiat bielski,Kozy,wiejska,13169
+2402082,2023,ŚLĄSKIE,Powiat bielski,Porąbka,wiejska,15441
+2402093,2023,ŚLĄSKIE,Powiat bielski,Wilamowice,miejsko-wiejska,18222
+2402102,2023,ŚLĄSKIE,Powiat bielski,Wilkowice,wiejska,13269
+2403011,2023,ŚLĄSKIE,Powiat cieszyński,Cieszyn,miejska,32947
+2403021,2023,ŚLĄSKIE,Powiat cieszyński,Ustroń,miejska,15853
+2403031,2023,ŚLĄSKIE,Powiat cieszyński,Wisła,miejska,10637
+2403042,2023,ŚLĄSKIE,Powiat cieszyński,Brenna,wiejska,11761
+2403052,2023,ŚLĄSKIE,Powiat cieszyński,Chybie,wiejska,9619
+2403062,2023,ŚLĄSKIE,Powiat cieszyński,Dębowiec,wiejska,5782
+2403072,2023,ŚLĄSKIE,Powiat cieszyński,Goleszów,wiejska,13130
+2403082,2023,ŚLĄSKIE,Powiat cieszyński,Hażlach,wiejska,10741
+2403092,2023,ŚLĄSKIE,Powiat cieszyński,Istebna,wiejska,12204
+2403103,2023,ŚLĄSKIE,Powiat cieszyński,Skoczów,miejsko-wiejska,26187
+2403113,2023,ŚLĄSKIE,Powiat cieszyński,Strumień,miejsko-wiejska,13233
+2403122,2023,ŚLĄSKIE,Powiat cieszyński,Zebrzydowice,wiejska,12700
+2404013,2023,ŚLĄSKIE,Powiat częstochowski,Blachownia,miejsko-wiejska,12433
+2404022,2023,ŚLĄSKIE,Powiat częstochowski,Dąbrowa Zielona,wiejska,3626
+2404032,2023,ŚLĄSKIE,Powiat częstochowski,Janów,wiejska,5845
+2404042,2023,ŚLĄSKIE,Powiat częstochowski,Kamienica Polska,wiejska,5373
+2404052,2023,ŚLĄSKIE,Powiat częstochowski,Kłomnice,wiejska,12886
+2404063,2023,ŚLĄSKIE,Powiat częstochowski,Koniecpol,miejsko-wiejska,8651
+2404072,2023,ŚLĄSKIE,Powiat częstochowski,Konopiska,wiejska,10822
+2404082,2023,ŚLĄSKIE,Powiat częstochowski,Kruszyna,wiejska,4659
+2404092,2023,ŚLĄSKIE,Powiat częstochowski,Lelów,wiejska,4517
+2404102,2023,ŚLĄSKIE,Powiat częstochowski,Mstów,wiejska,10846
+2404112,2023,ŚLĄSKIE,Powiat częstochowski,Mykanów,wiejska,15345
+2404123,2023,ŚLĄSKIE,Powiat częstochowski,Olsztyn,miejsko-wiejska,8253
+2404132,2023,ŚLĄSKIE,Powiat częstochowski,Poczesna,wiejska,12414
+2404142,2023,ŚLĄSKIE,Powiat częstochowski,Przyrów,wiejska,3539
+2404152,2023,ŚLĄSKIE,Powiat częstochowski,Rędziny,wiejska,9465
+2404162,2023,ŚLĄSKIE,Powiat częstochowski,Starcza,wiejska,2895
+2405011,2023,ŚLĄSKIE,Powiat gliwicki,Knurów,miejska,35619
+2405021,2023,ŚLĄSKIE,Powiat gliwicki,Pyskowice,miejska,17236
+2405032,2023,ŚLĄSKIE,Powiat gliwicki,Gierałtowice,wiejska,12671
+2405042,2023,ŚLĄSKIE,Powiat gliwicki,Pilchowice,wiejska,12715
+2405052,2023,ŚLĄSKIE,Powiat gliwicki,Rudziniec,wiejska,10828
+2405063,2023,ŚLĄSKIE,Powiat gliwicki,Sośnicowice,miejsko-wiejska,9063
+2405073,2023,ŚLĄSKIE,Powiat gliwicki,Toszek,miejsko-wiejska,9242
+2405082,2023,ŚLĄSKIE,Powiat gliwicki,Wielowieś,wiejska,5806
+2406013,2023,ŚLĄSKIE,Powiat kłobucki,Kłobuck,miejsko-wiejska,19652
+2406023,2023,ŚLĄSKIE,Powiat kłobucki,Krzepice,miejsko-wiejska,8510
+2406032,2023,ŚLĄSKIE,Powiat kłobucki,Lipie,wiejska,5965
+2406042,2023,ŚLĄSKIE,Powiat kłobucki,Miedźno,wiejska,7433
+2406052,2023,ŚLĄSKIE,Powiat kłobucki,Opatów,wiejska,6613
+2406062,2023,ŚLĄSKIE,Powiat kłobucki,Panki,wiejska,4822
+2406072,2023,ŚLĄSKIE,Powiat kłobucki,Popów,wiejska,5711
+2406082,2023,ŚLĄSKIE,Powiat kłobucki,Przystajń,wiejska,5703
+2406092,2023,ŚLĄSKIE,Powiat kłobucki,Wręczyca Wielka,wiejska,17555
+2407011,2023,ŚLĄSKIE,Powiat lubliniecki,Lubliniec,miejska,23347
+2407022,2023,ŚLĄSKIE,Powiat lubliniecki,Boronów,wiejska,3322
+2407032,2023,ŚLĄSKIE,Powiat lubliniecki,Ciasna,wiejska,7208
+2407042,2023,ŚLĄSKIE,Powiat lubliniecki,Herby,wiejska,6391
+2407052,2023,ŚLĄSKIE,Powiat lubliniecki,Kochanowice,wiejska,6929
+2407062,2023,ŚLĄSKIE,Powiat lubliniecki,Koszęcin,wiejska,11850
+2407072,2023,ŚLĄSKIE,Powiat lubliniecki,Pawonków,wiejska,6475
+2407083,2023,ŚLĄSKIE,Powiat lubliniecki,Woźniki,miejsko-wiejska,9365
+2408011,2023,ŚLĄSKIE,Powiat mikołowski,Łaziska Górne,miejska,21116
+2408021,2023,ŚLĄSKIE,Powiat mikołowski,Mikołów,miejska,41618
+2408031,2023,ŚLĄSKIE,Powiat mikołowski,Orzesze,miejska,21986
+2408042,2023,ŚLĄSKIE,Powiat mikołowski,Ornontowice,wiejska,6205
+2408052,2023,ŚLĄSKIE,Powiat mikołowski,Wyry,wiejska,9077
+2409011,2023,ŚLĄSKIE,Powiat myszkowski,Myszków,miejska,29379
+2409023,2023,ŚLĄSKIE,Powiat myszkowski,Koziegłowy,miejsko-wiejska,14111
+2409032,2023,ŚLĄSKIE,Powiat myszkowski,Niegowa,wiejska,5370
+2409042,2023,ŚLĄSKIE,Powiat myszkowski,Poraj,wiejska,10583
+2409053,2023,ŚLĄSKIE,Powiat myszkowski,Żarki,miejsko-wiejska,8130
+2410012,2023,ŚLĄSKIE,Powiat pszczyński,Goczałkowice-Zdrój,wiejska,6623
+2410022,2023,ŚLĄSKIE,Powiat pszczyński,Kobiór,wiejska,5103
+2410032,2023,ŚLĄSKIE,Powiat pszczyński,Miedźna,wiejska,16071
+2410042,2023,ŚLĄSKIE,Powiat pszczyński,Pawłowice,wiejska,17555
+2410053,2023,ŚLĄSKIE,Powiat pszczyński,Pszczyna,miejsko-wiejska,52703
+2410062,2023,ŚLĄSKIE,Powiat pszczyński,Suszec,wiejska,12722
+2411011,2023,ŚLĄSKIE,Powiat raciborski,Racibórz,miejska,49650
+2411022,2023,ŚLĄSKIE,Powiat raciborski,Kornowac,wiejska,5144
+2411033,2023,ŚLĄSKIE,Powiat raciborski,Krzanowice,miejsko-wiejska,5270
+2411042,2023,ŚLĄSKIE,Powiat raciborski,Krzyżanowice,wiejska,10698
+2411053,2023,ŚLĄSKIE,Powiat raciborski,Kuźnia Raciborska,miejsko-wiejska,10581
+2411062,2023,ŚLĄSKIE,Powiat raciborski,Nędza,wiejska,6641
+2411072,2023,ŚLĄSKIE,Powiat raciborski,Pietrowice Wielkie,wiejska,6544
+2411082,2023,ŚLĄSKIE,Powiat raciborski,Rudnik,wiejska,4804
+2412013,2023,ŚLĄSKIE,Powiat rybnicki,Czerwionka-Leszczyny,miejsko-wiejska,40145
+2412022,2023,ŚLĄSKIE,Powiat rybnicki,Gaszowice,wiejska,9920
+2412032,2023,ŚLĄSKIE,Powiat rybnicki,Jejkowice,wiejska,4180
+2412042,2023,ŚLĄSKIE,Powiat rybnicki,Lyski,wiejska,9780
+2412052,2023,ŚLĄSKIE,Powiat rybnicki,Świerklany,wiejska,12641
+2413011,2023,ŚLĄSKIE,Powiat tarnogórski,Kalety,miejska,8170
+2413021,2023,ŚLĄSKIE,Powiat tarnogórski,Miasteczko Śląskie,miejska,6961
+2413031,2023,ŚLĄSKIE,Powiat tarnogórski,Radzionków,miejska,16034
+2413041,2023,ŚLĄSKIE,Powiat tarnogórski,Tarnowskie Góry,miejska,61321
+2413052,2023,ŚLĄSKIE,Powiat tarnogórski,Krupski Młyn,wiejska,3002
+2413062,2023,ŚLĄSKIE,Powiat tarnogórski,Ożarowice,wiejska,5956
+2413072,2023,ŚLĄSKIE,Powiat tarnogórski,Świerklaniec,wiejska,13174
+2413082,2023,ŚLĄSKIE,Powiat tarnogórski,Tworóg,wiejska,8206
+2413092,2023,ŚLĄSKIE,Powiat tarnogórski,Zbrosławice,wiejska,16336
+2414011,2023,ŚLĄSKIE,Powiat bieruńsko-lędziński,Bieruń,miejska,18835
+2414021,2023,ŚLĄSKIE,Powiat bieruńsko-lędziński,Imielin,miejska,9398
+2414031,2023,ŚLĄSKIE,Powiat bieruńsko-lędziński,Lędziny,miejska,16333
+2414042,2023,ŚLĄSKIE,Powiat bieruńsko-lędziński,Bojszowy,wiejska,8576
+2414052,2023,ŚLĄSKIE,Powiat bieruńsko-lędziński,Chełm Śląski,wiejska,6301
+2415011,2023,ŚLĄSKIE,Powiat wodzisławski,Pszów,miejska,13007
+2415021,2023,ŚLĄSKIE,Powiat wodzisławski,Radlin,miejska,16829
+2415031,2023,ŚLĄSKIE,Powiat wodzisławski,Rydułtowy,miejska,20168
+2415041,2023,ŚLĄSKIE,Powiat wodzisławski,Wodzisław Śląski,miejska,44833
+2415052,2023,ŚLĄSKIE,Powiat wodzisławski,Godów,wiejska,13712
+2415062,2023,ŚLĄSKIE,Powiat wodzisławski,Gorzyce,wiejska,21138
+2415072,2023,ŚLĄSKIE,Powiat wodzisławski,Lubomia,wiejska,7640
+2415082,2023,ŚLĄSKIE,Powiat wodzisławski,Marklowice,wiejska,5337
+2415092,2023,ŚLĄSKIE,Powiat wodzisławski,Mszana,wiejska,7605
+2416011,2023,ŚLĄSKIE,Powiat zawierciański,Poręba,miejska,8104
+2416021,2023,ŚLĄSKIE,Powiat zawierciański,Zawiercie,miejska,46106
+2416032,2023,ŚLĄSKIE,Powiat zawierciański,Irządze,wiejska,2513
+2416042,2023,ŚLĄSKIE,Powiat zawierciański,Kroczyce,wiejska,6040
+2416053,2023,ŚLĄSKIE,Powiat zawierciański,Łazy,miejsko-wiejska,15534
+2416063,2023,ŚLĄSKIE,Powiat zawierciański,Ogrodzieniec,miejsko-wiejska,8871
+2416073,2023,ŚLĄSKIE,Powiat zawierciański,Pilica,miejsko-wiejska,8039
+2416083,2023,ŚLĄSKIE,Powiat zawierciański,Szczekociny,miejsko-wiejska,6874
+2416093,2023,ŚLĄSKIE,Powiat zawierciański,Włodowice,miejsko-wiejska,5127
+2416102,2023,ŚLĄSKIE,Powiat zawierciański,Żarnowiec,wiejska,4420
+2417011,2023,ŚLĄSKIE,Powiat żywiecki,Żywiec,miejska,29732
+2417022,2023,ŚLĄSKIE,Powiat żywiecki,Czernichów,wiejska,6359
+2417032,2023,ŚLĄSKIE,Powiat żywiecki,Gilowice,wiejska,6249
+2417042,2023,ŚLĄSKIE,Powiat żywiecki,Jeleśnia,wiejska,12586
+2417052,2023,ŚLĄSKIE,Powiat żywiecki,Koszarawa,wiejska,2208
+2417062,2023,ŚLĄSKIE,Powiat żywiecki,Lipowa,wiejska,10950
+2417072,2023,ŚLĄSKIE,Powiat żywiecki,Łękawica,wiejska,4528
+2417082,2023,ŚLĄSKIE,Powiat żywiecki,Łodygowice,wiejska,15259
+2417092,2023,ŚLĄSKIE,Powiat żywiecki,Milówka,wiejska,9805
+2417102,2023,ŚLĄSKIE,Powiat żywiecki,Radziechowy-Wieprz,wiejska,12872
+2417112,2023,ŚLĄSKIE,Powiat żywiecki,Rajcza,wiejska,8301
+2417122,2023,ŚLĄSKIE,Powiat żywiecki,Ślemień,wiejska,3507
+2417132,2023,ŚLĄSKIE,Powiat żywiecki,Świnna,wiejska,7877
+2417142,2023,ŚLĄSKIE,Powiat żywiecki,Ujsoły,wiejska,4169
+2417152,2023,ŚLĄSKIE,Powiat żywiecki,Węgierska Górka,wiejska,14427
+2461011,2023,ŚLĄSKIE,Powiat m. Bielsko-Biała,Bielsko-Biała,miejska,165766
+2462011,2023,ŚLĄSKIE,Powiat m. Bytom,Bytom,miejska,147759
+2463011,2023,ŚLĄSKIE,Powiat m. Chorzów,Chorzów,miejska,100593
+2464011,2023,ŚLĄSKIE,Powiat m. Częstochowa,Częstochowa,miejska,205969
+2465011,2023,ŚLĄSKIE,Powiat m. Dąbrowa Górnicza,Dąbrowa Górnicza,miejska,113460
+2466011,2023,ŚLĄSKIE,Powiat m. Gliwice,Gliwice,miejska,169915
+2467011,2023,ŚLĄSKIE,Powiat m. Jastrzębie-Zdrój,Jastrzębie-Zdrój,miejska,82301
+2468011,2023,ŚLĄSKIE,Powiat m. Jaworzno,Jaworzno,miejska,86812
+2469011,2023,ŚLĄSKIE,Powiat m. Katowice,Katowice,miejska,279190
+2470011,2023,ŚLĄSKIE,Powiat m. Mysłowice,Mysłowice,miejska,71280
+2471011,2023,ŚLĄSKIE,Powiat m. Piekary Śląskie,Piekary Śląskie,miejska,51707
+2472011,2023,ŚLĄSKIE,Powiat m. Ruda Śląska,Ruda Śląska,miejska,130302
+2473011,2023,ŚLĄSKIE,Powiat m. Rybnik,Rybnik,miejska,130887
+2474011,2023,ŚLĄSKIE,Powiat m. Siemianowice Śląskie,Siemianowice Śląskie,miejska,63401
+2475011,2023,ŚLĄSKIE,Powiat m. Sosnowiec,Sosnowiec,miejska,187115
+2476011,2023,ŚLĄSKIE,Powiat m. Świętochłowice,Świętochłowice,miejska,45434
+2477011,2023,ŚLĄSKIE,Powiat m. Tychy,Tychy,miejska,122045
+2478011,2023,ŚLĄSKIE,Powiat m. Zabrze,Zabrze,miejska,153838
+2479011,2023,ŚLĄSKIE,Powiat m. Żory,Żory,miejska,61774
+2601013,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Busko-Zdrój,miejsko-wiejska,30637
+2601022,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Gnojno,wiejska,4224
+2601033,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Nowy Korczyn,miejsko-wiejska,5444
+2601043,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Pacanów,miejsko-wiejska,6874
+2601052,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Solec-Zdrój,wiejska,4870
+2601063,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Stopnica,miejsko-wiejska,7072
+2601072,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Tuczępy,wiejska,3588
+2601083,2023,ŚWIĘTOKRZYSKIE,Powiat buski,Wiślica,miejsko-wiejska,5108
+2602012,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Imielno,wiejska,4151
+2602023,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Jędrzejów,miejsko-wiejska,26488
+2602033,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Małogoszcz,miejsko-wiejska,11046
+2602042,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Nagłowice,wiejska,4689
+2602052,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Oksa,wiejska,4363
+2602063,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Sędziszów,miejsko-wiejska,11720
+2602072,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Słupia,wiejska,3905
+2602082,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Sobków,wiejska,8339
+2602093,2023,ŚWIĘTOKRZYSKIE,Powiat jędrzejowski,Wodzisław,miejsko-wiejska,6356
+2603012,2023,ŚWIĘTOKRZYSKIE,Powiat kazimierski,Bejsce,wiejska,3843
+2603022,2023,ŚWIĘTOKRZYSKIE,Powiat kazimierski,Czarnocin,wiejska,3573
+2603033,2023,ŚWIĘTOKRZYSKIE,Powiat kazimierski,Kazimierza Wielka,miejsko-wiejska,15210
+2603043,2023,ŚWIĘTOKRZYSKIE,Powiat kazimierski,Opatowiec,miejsko-wiejska,2960
+2603053,2023,ŚWIĘTOKRZYSKIE,Powiat kazimierski,Skalbmierz,miejsko-wiejska,6107
+2604012,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Bieliny,wiejska,9962
+2604023,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Bodzentyn,miejsko-wiejska,10969
+2604033,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Chęciny,miejsko-wiejska,14760
+2604043,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Chmielnik,miejsko-wiejska,10719
+2604053,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Daleszyce,miejsko-wiejska,16282
+2604062,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Górno,wiejska,15184
+2604073,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Łagów,miejsko-wiejska,6564
+2604083,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Łopuszno,miejsko-wiejska,8701
+2604092,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Masłów,wiejska,11961
+2604102,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Miedziana Góra,wiejska,12563
+2604112,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Mniów,wiejska,9044
+2604123,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Morawica,miejsko-wiejska,17920
+2604133,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Nowa Słupia,miejsko-wiejska,8791
+2604143,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Piekoszów,miejsko-wiejska,16850
+2604153,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Pierzchnica,miejsko-wiejska,4702
+2604162,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Raków,wiejska,5266
+2604172,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Nowiny,wiejska,8119
+2604182,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Strawczyn,wiejska,11227
+2604192,2023,ŚWIĘTOKRZYSKIE,Powiat kielecki,Zagnańsk,wiejska,12180
+2605012,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Fałków,wiejska,3945
+2605022,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Gowarczów,wiejska,4404
+2605033,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Końskie,miejsko-wiejska,32461
+2605043,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Radoszyce,miejsko-wiejska,8125
+2605052,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Ruda Maleniecka,wiejska,2837
+2605062,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Słupia Konecka,wiejska,2960
+2605072,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Smyków,wiejska,3685
+2605083,2023,ŚWIĘTOKRZYSKIE,Powiat konecki,Stąporków,miejsko-wiejska,15324
+2606012,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Baćkowice,wiejska,4528
+2606023,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Iwaniska,miejsko-wiejska,6133
+2606032,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Lipnik,wiejska,4787
+2606043,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Opatów,miejsko-wiejska,10755
+2606053,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Ożarów,miejsko-wiejska,10090
+2606062,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Sadowie,wiejska,3757
+2606072,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Tarłów,wiejska,4584
+2606082,2023,ŚWIĘTOKRZYSKIE,Powiat opatowski,Wojciechowice,wiejska,3760
+2607011,2023,ŚWIĘTOKRZYSKIE,Powiat ostrowiecki,Ostrowiec Świętokrzyski,miejska,62093
+2607022,2023,ŚWIĘTOKRZYSKIE,Powiat ostrowiecki,Bałtów,wiejska,3122
+2607032,2023,ŚWIĘTOKRZYSKIE,Powiat ostrowiecki,Bodzechów,wiejska,12664
+2607043,2023,ŚWIĘTOKRZYSKIE,Powiat ostrowiecki,Ćmielów,miejsko-wiejska,6721
+2607053,2023,ŚWIĘTOKRZYSKIE,Powiat ostrowiecki,Kunów,miejsko-wiejska,9143
+2607062,2023,ŚWIĘTOKRZYSKIE,Powiat ostrowiecki,Waśniów,wiejska,6315
+2608013,2023,ŚWIĘTOKRZYSKIE,Powiat pińczowski,Działoszyce,miejsko-wiejska,4577
+2608022,2023,ŚWIĘTOKRZYSKIE,Powiat pińczowski,Kije,wiejska,4283
+2608032,2023,ŚWIĘTOKRZYSKIE,Powiat pińczowski,Michałów,wiejska,4411
+2608043,2023,ŚWIĘTOKRZYSKIE,Powiat pińczowski,Pińczów,miejsko-wiejska,19240
+2608052,2023,ŚWIĘTOKRZYSKIE,Powiat pińczowski,Złota,wiejska,4228
+2609011,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Sandomierz,miejska,21273
+2609022,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Dwikozy,wiejska,8159
+2609033,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Klimontów,miejsko-wiejska,7465
+2609043,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Koprzywnica,miejsko-wiejska,6218
+2609052,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Łoniów,wiejska,7140
+2609062,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Obrazów,wiejska,6086
+2609072,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Samborzec,wiejska,8047
+2609082,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Wilczyce,wiejska,3430
+2609093,2023,ŚWIĘTOKRZYSKIE,Powiat sandomierski,Zawichost,miejsko-wiejska,4006
+2610011,2023,ŚWIĘTOKRZYSKIE,Powiat skarżyski,Skarżysko-Kamienna,miejska,41224
+2610022,2023,ŚWIĘTOKRZYSKIE,Powiat skarżyski,Bliżyn,wiejska,7445
+2610032,2023,ŚWIĘTOKRZYSKIE,Powiat skarżyski,Łączna,wiejska,4799
+2610042,2023,ŚWIĘTOKRZYSKIE,Powiat skarżyski,Skarżysko Kościelne,wiejska,5500
+2610053,2023,ŚWIĘTOKRZYSKIE,Powiat skarżyski,Suchedniów,miejsko-wiejska,9135
+2611011,2023,ŚWIĘTOKRZYSKIE,Powiat starachowicki,Starachowice,miejska,44416
+2611022,2023,ŚWIĘTOKRZYSKIE,Powiat starachowicki,Brody,wiejska,10119
+2611032,2023,ŚWIĘTOKRZYSKIE,Powiat starachowicki,Mirzec,wiejska,7913
+2611042,2023,ŚWIĘTOKRZYSKIE,Powiat starachowicki,Pawłów,wiejska,14855
+2611053,2023,ŚWIĘTOKRZYSKIE,Powiat starachowicki,Wąchock,miejsko-wiejska,6331
+2612012,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Bogoria,wiejska,7409
+2612022,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Łubnice,wiejska,3925
+2612033,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Oleśnica,miejsko-wiejska,3751
+2612043,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Osiek,miejsko-wiejska,7348
+2612053,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Połaniec,miejsko-wiejska,11018
+2612062,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Rytwiany,wiejska,6231
+2612073,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Staszów,miejsko-wiejska,24424
+2612083,2023,ŚWIĘTOKRZYSKIE,Powiat staszowski,Szydłów,miejsko-wiejska,4342
+2613012,2023,ŚWIĘTOKRZYSKIE,Powiat włoszczowski,Kluczewsko,wiejska,4904
+2613022,2023,ŚWIĘTOKRZYSKIE,Powiat włoszczowski,Krasocin,wiejska,10096
+2613032,2023,ŚWIĘTOKRZYSKIE,Powiat włoszczowski,Moskorzew,wiejska,2533
+2613042,2023,ŚWIĘTOKRZYSKIE,Powiat włoszczowski,Radków,wiejska,2291
+2613052,2023,ŚWIĘTOKRZYSKIE,Powiat włoszczowski,Secemin,wiejska,4530
+2613063,2023,ŚWIĘTOKRZYSKIE,Powiat włoszczowski,Włoszczowa,miejsko-wiejska,18578
+2661011,2023,ŚWIĘTOKRZYSKIE,Powiat m. Kielce,Kielce,miejska,182295
+2801011,2023,WARMIŃSKO-MAZURSKIE,Powiat bartoszycki,Bartoszyce,miejska,21314
+2801021,2023,WARMIŃSKO-MAZURSKIE,Powiat bartoszycki,Górowo Iławeckie,miejska,3627
+2801032,2023,WARMIŃSKO-MAZURSKIE,Powiat bartoszycki,Bartoszyce,wiejska,10224
+2801043,2023,WARMIŃSKO-MAZURSKIE,Powiat bartoszycki,Bisztynek,miejsko-wiejska,5660
+2801052,2023,WARMIŃSKO-MAZURSKIE,Powiat bartoszycki,Górowo Iławeckie,wiejska,6151
+2801063,2023,WARMIŃSKO-MAZURSKIE,Powiat bartoszycki,Sępopol,miejsko-wiejska,5698
+2802011,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Braniewo,miejska,16015
+2802022,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Braniewo,wiejska,5391
+2802033,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Frombork,miejsko-wiejska,3071
+2802042,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Lelkowo,wiejska,2371
+2802053,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Pieniężno,miejsko-wiejska,5530
+2802062,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Płoskinia,wiejska,2349
+2802072,2023,WARMIŃSKO-MAZURSKIE,Powiat braniewski,Wilczęta,wiejska,2554
+2803011,2023,WARMIŃSKO-MAZURSKIE,Powiat działdowski,Działdowo,miejska,20125
+2803022,2023,WARMIŃSKO-MAZURSKIE,Powiat działdowski,Działdowo,wiejska,9608
+2803032,2023,WARMIŃSKO-MAZURSKIE,Powiat działdowski,Iłowo-Osada,wiejska,6703
+2803043,2023,WARMIŃSKO-MAZURSKIE,Powiat działdowski,Lidzbark,miejsko-wiejska,13169
+2803052,2023,WARMIŃSKO-MAZURSKIE,Powiat działdowski,Płośnica,wiejska,5081
+2803062,2023,WARMIŃSKO-MAZURSKIE,Powiat działdowski,Rybno,wiejska,6730
+2804012,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Elbląg,wiejska,7638
+2804022,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Godkowo,wiejska,2723
+2804032,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Gronowo Elbląskie,wiejska,4764
+2804042,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Markusy,wiejska,3864
+2804052,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Milejewo,wiejska,3253
+2804063,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Młynary,miejsko-wiejska,4176
+2804073,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Pasłęk,miejsko-wiejska,18265
+2804082,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Rychliki,wiejska,3486
+2804093,2023,WARMIŃSKO-MAZURSKIE,Powiat elbląski,Tolkmicko,miejsko-wiejska,5973
+2805011,2023,WARMIŃSKO-MAZURSKIE,Powiat ełcki,Ełk,miejska,59759
+2805022,2023,WARMIŃSKO-MAZURSKIE,Powiat ełcki,Ełk,wiejska,12465
+2805032,2023,WARMIŃSKO-MAZURSKIE,Powiat ełcki,Kalinowo,wiejska,6134
+2805042,2023,WARMIŃSKO-MAZURSKIE,Powiat ełcki,Prostki,wiejska,6683
+2805052,2023,WARMIŃSKO-MAZURSKIE,Powiat ełcki,Stare Juchy,wiejska,3302
+2806011,2023,WARMIŃSKO-MAZURSKIE,Powiat giżycki,Giżycko,miejska,27310
+2806042,2023,WARMIŃSKO-MAZURSKIE,Powiat giżycki,Giżycko,wiejska,8887
+2806052,2023,WARMIŃSKO-MAZURSKIE,Powiat giżycki,Kruklanki,wiejska,2930
+2806062,2023,WARMIŃSKO-MAZURSKIE,Powiat giżycki,Miłki,wiejska,3430
+2806083,2023,WARMIŃSKO-MAZURSKIE,Powiat giżycki,Ryn,miejsko-wiejska,5365
+2806102,2023,WARMIŃSKO-MAZURSKIE,Powiat giżycki,Wydminy,wiejska,5814
+2807011,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Iława,miejska,32188
+2807021,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Lubawa,miejska,10633
+2807032,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Iława,wiejska,13214
+2807043,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Kisielice,miejsko-wiejska,5533
+2807052,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Lubawa,wiejska,10391
+2807063,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Susz,miejsko-wiejska,11783
+2807073,2023,WARMIŃSKO-MAZURSKIE,Powiat iławski,Zalewo,miejsko-wiejska,6128
+2808011,2023,WARMIŃSKO-MAZURSKIE,Powiat kętrzyński,Kętrzyn,miejska,25113
+2808022,2023,WARMIŃSKO-MAZURSKIE,Powiat kętrzyński,Barciany,wiejska,5601
+2808032,2023,WARMIŃSKO-MAZURSKIE,Powiat kętrzyński,Kętrzyn,wiejska,7619
+2808043,2023,WARMIŃSKO-MAZURSKIE,Powiat kętrzyński,Korsze,miejsko-wiejska,8700
+2808053,2023,WARMIŃSKO-MAZURSKIE,Powiat kętrzyński,Reszel,miejsko-wiejska,6637
+2808062,2023,WARMIŃSKO-MAZURSKIE,Powiat kętrzyński,Srokowo,wiejska,3375
+2809011,2023,WARMIŃSKO-MAZURSKIE,Powiat lidzbarski,Lidzbark Warmiński,miejska,14459
+2809022,2023,WARMIŃSKO-MAZURSKIE,Powiat lidzbarski,Kiwity,wiejska,3059
+2809032,2023,WARMIŃSKO-MAZURSKIE,Powiat lidzbarski,Lidzbark Warmiński,wiejska,6403
+2809042,2023,WARMIŃSKO-MAZURSKIE,Powiat lidzbarski,Lubomino,wiejska,3293
+2809053,2023,WARMIŃSKO-MAZURSKIE,Powiat lidzbarski,Orneta,miejsko-wiejska,10912
+2810011,2023,WARMIŃSKO-MAZURSKIE,Powiat mrągowski,Mrągowo,miejska,20533
+2810023,2023,WARMIŃSKO-MAZURSKIE,Powiat mrągowski,Mikołajki,miejsko-wiejska,7347
+2810032,2023,WARMIŃSKO-MAZURSKIE,Powiat mrągowski,Mrągowo,wiejska,8054
+2810042,2023,WARMIŃSKO-MAZURSKIE,Powiat mrągowski,Piecki,wiejska,7157
+2810052,2023,WARMIŃSKO-MAZURSKIE,Powiat mrągowski,Sorkwity,wiejska,4381
+2811012,2023,WARMIŃSKO-MAZURSKIE,Powiat nidzicki,Janowiec Kościelny,wiejska,2916
+2811022,2023,WARMIŃSKO-MAZURSKIE,Powiat nidzicki,Janowo,wiejska,2510
+2811032,2023,WARMIŃSKO-MAZURSKIE,Powiat nidzicki,Kozłowo,wiejska,5298
+2811043,2023,WARMIŃSKO-MAZURSKIE,Powiat nidzicki,Nidzica,miejsko-wiejska,19736
+2812011,2023,WARMIŃSKO-MAZURSKIE,Powiat nowomiejski,Nowe Miasto Lubawskie,miejska,10089
+2812022,2023,WARMIŃSKO-MAZURSKIE,Powiat nowomiejski,Biskupiec,wiejska,8587
+2812032,2023,WARMIŃSKO-MAZURSKIE,Powiat nowomiejski,Grodziczno,wiejska,5870
+2812042,2023,WARMIŃSKO-MAZURSKIE,Powiat nowomiejski,Kurzętnik,wiejska,8995
+2812052,2023,WARMIŃSKO-MAZURSKIE,Powiat nowomiejski,Bratian,wiejska,8423
+2813032,2023,WARMIŃSKO-MAZURSKIE,Powiat olecki,Kowale Oleckie,wiejska,4554
+2813043,2023,WARMIŃSKO-MAZURSKIE,Powiat olecki,Olecko,miejsko-wiejska,20956
+2813052,2023,WARMIŃSKO-MAZURSKIE,Powiat olecki,Świętajno,wiejska,3322
+2813062,2023,WARMIŃSKO-MAZURSKIE,Powiat olecki,Wieliczki,wiejska,3164
+2814013,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Barczewo,miejsko-wiejska,18236
+2814023,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Biskupiec,miejsko-wiejska,17735
+2814033,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Dobre Miasto,miejsko-wiejska,14993
+2814042,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Dywity,wiejska,13708
+2814052,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Gietrzwałd,wiejska,6946
+2814063,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Jeziorany,miejsko-wiejska,6952
+2814072,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Jonkowo,wiejska,7811
+2814082,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Kolno,wiejska,2758
+2814093,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Olsztynek,miejsko-wiejska,13114
+2814102,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Purda,wiejska,8975
+2814112,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Stawiguda,wiejska,14975
+2814122,2023,WARMIŃSKO-MAZURSKIE,Powiat olsztyński,Świątki,wiejska,3711
+2815011,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Ostróda,miejska,31336
+2815022,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Dąbrówno,wiejska,3871
+2815032,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Grunwald,wiejska,5073
+2815042,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Łukta,wiejska,4372
+2815052,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Małdyty,wiejska,5765
+2815063,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Miłakowo,miejsko-wiejska,4933
+2815073,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Miłomłyn,miejsko-wiejska,4748
+2815083,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Morąg,miejsko-wiejska,23010
+2815092,2023,WARMIŃSKO-MAZURSKIE,Powiat ostródzki,Ostróda,wiejska,15961
+2816013,2023,WARMIŃSKO-MAZURSKIE,Powiat piski,Biała Piska,miejsko-wiejska,10354
+2816023,2023,WARMIŃSKO-MAZURSKIE,Powiat piski,Orzysz,miejsko-wiejska,8367
+2816033,2023,WARMIŃSKO-MAZURSKIE,Powiat piski,Pisz,miejsko-wiejska,25941
+2816043,2023,WARMIŃSKO-MAZURSKIE,Powiat piski,Ruciane-Nida,miejsko-wiejska,7307
+2817011,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Szczytno,miejska,21878
+2817022,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Dźwierzuty,wiejska,5829
+2817032,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Jedwabno,wiejska,3451
+2817043,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Pasym,miejsko-wiejska,5048
+2817052,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Rozogi,wiejska,5190
+2817062,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Szczytno,wiejska,13567
+2817072,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Świętajno,wiejska,5334
+2817083,2023,WARMIŃSKO-MAZURSKIE,Powiat szczycieński,Wielbark,miejsko-wiejska,6238
+2818012,2023,WARMIŃSKO-MAZURSKIE,Powiat gołdapski,Banie Mazurskie,wiejska,3184
+2818022,2023,WARMIŃSKO-MAZURSKIE,Powiat gołdapski,Dubeninki,wiejska,2635
+2818033,2023,WARMIŃSKO-MAZURSKIE,Powiat gołdapski,Gołdap,miejsko-wiejska,19041
+2819012,2023,WARMIŃSKO-MAZURSKIE,Powiat węgorzewski,Budry,wiejska,2542
+2819022,2023,WARMIŃSKO-MAZURSKIE,Powiat węgorzewski,Pozezdrze,wiejska,2962
+2819033,2023,WARMIŃSKO-MAZURSKIE,Powiat węgorzewski,Węgorzewo,miejsko-wiejska,15300
+2861011,2023,WARMIŃSKO-MAZURSKIE,Powiat m. Elbląg,Elbląg,miejska,112923
+2862011,2023,WARMIŃSKO-MAZURSKIE,Powiat m. Olsztyn,Olsztyn,miejska,167311
+3001011,2023,WIELKOPOLSKIE,Powiat chodzieski,Chodzież,miejska,17321
+3001023,2023,WIELKOPOLSKIE,Powiat chodzieski,Budzyń,miejsko-wiejska,8290
+3001032,2023,WIELKOPOLSKIE,Powiat chodzieski,Chodzież,wiejska,6146
+3001043,2023,WIELKOPOLSKIE,Powiat chodzieski,Margonin,miejsko-wiejska,6302
+3001053,2023,WIELKOPOLSKIE,Powiat chodzieski,Szamocin,miejsko-wiejska,7147
+3002011,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Czarnków,miejska,9916
+3002022,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Czarnków,wiejska,11188
+3002032,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Drawsko,wiejska,5566
+3002043,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Krzyż Wielkopolski,miejsko-wiejska,8237
+3002052,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Lubasz,wiejska,7520
+3002062,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Połajewo,wiejska,5958
+3002073,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Trzcianka,miejsko-wiejska,23382
+3002083,2023,WIELKOPOLSKIE,Powiat czarnkowsko-trzcianecki,Wieleń,miejsko-wiejska,11675
+3003011,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Gniezno,miejska,63549
+3003023,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Czerniejewo,miejsko-wiejska,7261
+3003032,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Gniezno,wiejska,14579
+3003042,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Kiszkowo,wiejska,5138
+3003053,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Kłecko,miejsko-wiejska,7112
+3003062,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Łubowo,wiejska,7300
+3003072,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Mieleszyn,wiejska,3672
+3003082,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Niechanowo,wiejska,5959
+3003093,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Trzemeszno,miejsko-wiejska,13703
+3003103,2023,WIELKOPOLSKIE,Powiat gnieźnieński,Witkowo,miejsko-wiejska,13030
+3004013,2023,WIELKOPOLSKIE,Powiat gostyński,Borek Wielkopolski,miejsko-wiejska,7032
+3004023,2023,WIELKOPOLSKIE,Powiat gostyński,Gostyń,miejsko-wiejska,27763
+3004033,2023,WIELKOPOLSKIE,Powiat gostyński,Krobia,miejsko-wiejska,12609
+3004042,2023,WIELKOPOLSKIE,Powiat gostyński,Pępowo,wiejska,5729
+3004052,2023,WIELKOPOLSKIE,Powiat gostyński,Piaski,wiejska,8239
+3004063,2023,WIELKOPOLSKIE,Powiat gostyński,Pogorzela,miejsko-wiejska,4668
+3004073,2023,WIELKOPOLSKIE,Powiat gostyński,Poniec,miejsko-wiejska,7476
+3005012,2023,WIELKOPOLSKIE,Powiat grodziski,Granowo,wiejska,5051
+3005023,2023,WIELKOPOLSKIE,Powiat grodziski,Grodzisk Wielkopolski,miejsko-wiejska,20372
+3005032,2023,WIELKOPOLSKIE,Powiat grodziski,Kamieniec,wiejska,6210
+3005043,2023,WIELKOPOLSKIE,Powiat grodziski,Rakoniewice,miejsko-wiejska,13254
+3005053,2023,WIELKOPOLSKIE,Powiat grodziski,Wielichowo,miejsko-wiejska,6673
+3006013,2023,WIELKOPOLSKIE,Powiat jarociński,Jaraczewo,miejsko-wiejska,7599
+3006023,2023,WIELKOPOLSKIE,Powiat jarociński,Jarocin,miejsko-wiejska,45466
+3006032,2023,WIELKOPOLSKIE,Powiat jarociński,Kotlin,wiejska,6937
+3006043,2023,WIELKOPOLSKIE,Powiat jarociński,Żerków,miejsko-wiejska,9747
+3007012,2023,WIELKOPOLSKIE,Powiat kaliski,Blizanów,wiejska,10089
+3007022,2023,WIELKOPOLSKIE,Powiat kaliski,Brzeziny,wiejska,5726
+3007032,2023,WIELKOPOLSKIE,Powiat kaliski,Ceków-Kolonia,wiejska,4734
+3007042,2023,WIELKOPOLSKIE,Powiat kaliski,Godziesze Wielkie,wiejska,10174
+3007053,2023,WIELKOPOLSKIE,Powiat kaliski,Koźminek,miejsko-wiejska,7315
+3007062,2023,WIELKOPOLSKIE,Powiat kaliski,Lisków,wiejska,5136
+3007072,2023,WIELKOPOLSKIE,Powiat kaliski,Mycielin,wiejska,4632
+3007083,2023,WIELKOPOLSKIE,Powiat kaliski,Opatówek,miejsko-wiejska,10624
+3007093,2023,WIELKOPOLSKIE,Powiat kaliski,Stawiszyn,miejsko-wiejska,6621
+3007102,2023,WIELKOPOLSKIE,Powiat kaliski,Szczytniki,wiejska,7550
+3007112,2023,WIELKOPOLSKIE,Powiat kaliski,Żelazków,wiejska,9614
+3008012,2023,WIELKOPOLSKIE,Powiat kępiński,Baranów,wiejska,8261
+3008022,2023,WIELKOPOLSKIE,Powiat kępiński,Bralin,wiejska,6099
+3008033,2023,WIELKOPOLSKIE,Powiat kępiński,Kępno,miejsko-wiejska,24119
+3008042,2023,WIELKOPOLSKIE,Powiat kępiński,Łęka Opatowska,wiejska,5159
+3008052,2023,WIELKOPOLSKIE,Powiat kępiński,Perzów,wiejska,3763
+3008062,2023,WIELKOPOLSKIE,Powiat kępiński,Rychtal,wiejska,3596
+3008072,2023,WIELKOPOLSKIE,Powiat kępiński,Trzcinica,wiejska,4927
+3009011,2023,WIELKOPOLSKIE,Powiat kolski,Koło,miejska,19417
+3009022,2023,WIELKOPOLSKIE,Powiat kolski,Babiak,wiejska,7351
+3009032,2023,WIELKOPOLSKIE,Powiat kolski,Chodów,wiejska,2799
+3009043,2023,WIELKOPOLSKIE,Powiat kolski,Dąbie,miejsko-wiejska,5730
+3009052,2023,WIELKOPOLSKIE,Powiat kolski,Grzegorzew,wiejska,5350
+3009063,2023,WIELKOPOLSKIE,Powiat kolski,Kłodawa,miejsko-wiejska,11820
+3009072,2023,WIELKOPOLSKIE,Powiat kolski,Koło,wiejska,7990
+3009082,2023,WIELKOPOLSKIE,Powiat kolski,Kościelec,wiejska,6773
+3009092,2023,WIELKOPOLSKIE,Powiat kolski,Olszówka,wiejska,4127
+3009102,2023,WIELKOPOLSKIE,Powiat kolski,Osiek Mały,wiejska,6289
+3009113,2023,WIELKOPOLSKIE,Powiat kolski,Przedecz,miejsko-wiejska,3916
+3010013,2023,WIELKOPOLSKIE,Powiat koniński,Golina,miejsko-wiejska,12332
+3010022,2023,WIELKOPOLSKIE,Powiat koniński,Grodziec,wiejska,4949
+3010032,2023,WIELKOPOLSKIE,Powiat koniński,Kazimierz Biskupi,wiejska,11535
+3010043,2023,WIELKOPOLSKIE,Powiat koniński,Kleczew,miejsko-wiejska,9608
+3010052,2023,WIELKOPOLSKIE,Powiat koniński,Kramsk,wiejska,11639
+3010062,2023,WIELKOPOLSKIE,Powiat koniński,Krzymów,wiejska,8312
+3010073,2023,WIELKOPOLSKIE,Powiat koniński,Rychwał,miejsko-wiejska,7982
+3010082,2023,WIELKOPOLSKIE,Powiat koniński,Rzgów,wiejska,7127
+3010092,2023,WIELKOPOLSKIE,Powiat koniński,Skulsk,wiejska,5716
+3010103,2023,WIELKOPOLSKIE,Powiat koniński,Sompolno,miejsko-wiejska,10054
+3010112,2023,WIELKOPOLSKIE,Powiat koniński,Stare Miasto,wiejska,12943
+3010123,2023,WIELKOPOLSKIE,Powiat koniński,Ślesin,miejsko-wiejska,13937
+3010132,2023,WIELKOPOLSKIE,Powiat koniński,Wierzbinek,wiejska,6915
+3010142,2023,WIELKOPOLSKIE,Powiat koniński,Wilczyn,wiejska,5788
+3011011,2023,WIELKOPOLSKIE,Powiat kościański,Kościan,miejska,23398
+3011023,2023,WIELKOPOLSKIE,Powiat kościański,Czempiń,miejsko-wiejska,11435
+3011032,2023,WIELKOPOLSKIE,Powiat kościański,Kościan,wiejska,15896
+3011043,2023,WIELKOPOLSKIE,Powiat kościański,Krzywiń,miejsko-wiejska,9480
+3011053,2023,WIELKOPOLSKIE,Powiat kościański,Śmigiel,miejsko-wiejska,17030
+3012011,2023,WIELKOPOLSKIE,Powiat krotoszyński,Sulmierzyce,miejska,2722
+3012023,2023,WIELKOPOLSKIE,Powiat krotoszyński,Kobylin,miejsko-wiejska,7683
+3012033,2023,WIELKOPOLSKIE,Powiat krotoszyński,Koźmin Wielkopolski,miejsko-wiejska,12567
+3012043,2023,WIELKOPOLSKIE,Powiat krotoszyński,Krotoszyn,miejsko-wiejska,39389
+3012052,2023,WIELKOPOLSKIE,Powiat krotoszyński,Rozdrażew,wiejska,4934
+3012063,2023,WIELKOPOLSKIE,Powiat krotoszyński,Zduny,miejsko-wiejska,7626
+3013012,2023,WIELKOPOLSKIE,Powiat leszczyński,Krzemieniewo,wiejska,7774
+3013022,2023,WIELKOPOLSKIE,Powiat leszczyński,Lipno,wiejska,9918
+3013033,2023,WIELKOPOLSKIE,Powiat leszczyński,Osieczna,miejsko-wiejska,9335
+3013043,2023,WIELKOPOLSKIE,Powiat leszczyński,Rydzyna,miejsko-wiejska,10585
+3013052,2023,WIELKOPOLSKIE,Powiat leszczyński,Święciechowa,wiejska,8741
+3013062,2023,WIELKOPOLSKIE,Powiat leszczyński,Wijewo,wiejska,3728
+3013072,2023,WIELKOPOLSKIE,Powiat leszczyński,Włoszakowice,wiejska,9936
+3014012,2023,WIELKOPOLSKIE,Powiat międzychodzki,Chrzypsko Wielkie,wiejska,3194
+3014022,2023,WIELKOPOLSKIE,Powiat międzychodzki,Kwilcz,wiejska,6080
+3014033,2023,WIELKOPOLSKIE,Powiat międzychodzki,Międzychód,miejsko-wiejska,17828
+3014043,2023,WIELKOPOLSKIE,Powiat międzychodzki,Sieraków,miejsko-wiejska,8491
+3015012,2023,WIELKOPOLSKIE,Powiat nowotomyski,Kuślin,wiejska,5150
+3015023,2023,WIELKOPOLSKIE,Powiat nowotomyski,Lwówek,miejsko-wiejska,8722
+3015032,2023,WIELKOPOLSKIE,Powiat nowotomyski,Miedzichowo,wiejska,3893
+3015043,2023,WIELKOPOLSKIE,Powiat nowotomyski,Nowy Tomyśl,miejsko-wiejska,27759
+3015053,2023,WIELKOPOLSKIE,Powiat nowotomyski,Opalenica,miejsko-wiejska,15987
+3015063,2023,WIELKOPOLSKIE,Powiat nowotomyski,Zbąszyń,miejsko-wiejska,13667
+3016013,2023,WIELKOPOLSKIE,Powiat obornicki,Oborniki,miejsko-wiejska,34098
+3016023,2023,WIELKOPOLSKIE,Powiat obornicki,Rogoźno,miejsko-wiejska,17912
+3016032,2023,WIELKOPOLSKIE,Powiat obornicki,Ryczywół,wiejska,6802
+3017011,2023,WIELKOPOLSKIE,Powiat ostrowski,Ostrów Wielkopolski,miejska,69260
+3017023,2023,WIELKOPOLSKIE,Powiat ostrowski,Nowe Skalmierzyce,miejsko-wiejska,15985
+3017033,2023,WIELKOPOLSKIE,Powiat ostrowski,Odolanów,miejsko-wiejska,14458
+3017042,2023,WIELKOPOLSKIE,Powiat ostrowski,Ostrów Wielkopolski,wiejska,19389
+3017052,2023,WIELKOPOLSKIE,Powiat ostrowski,Przygodzice,wiejska,12416
+3017063,2023,WIELKOPOLSKIE,Powiat ostrowski,Raszków,miejsko-wiejska,11433
+3017072,2023,WIELKOPOLSKIE,Powiat ostrowski,Sieroszewice,wiejska,9298
+3017082,2023,WIELKOPOLSKIE,Powiat ostrowski,Sośnie,wiejska,6247
+3018012,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Czajków,wiejska,2455
+3018022,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Doruchów,wiejska,5050
+3018033,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Grabów nad Prosną,miejsko-wiejska,7708
+3018042,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Kobyla Góra,wiejska,6239
+3018052,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Kraszewice,wiejska,3523
+3018063,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Mikstat,miejsko-wiejska,5824
+3018073,2023,WIELKOPOLSKIE,Powiat ostrzeszowski,Ostrzeszów,miejsko-wiejska,23767
+3019011,2023,WIELKOPOLSKIE,Powiat pilski,Piła,miejska,70054
+3019022,2023,WIELKOPOLSKIE,Powiat pilski,Białośliwie,wiejska,4504
+3019033,2023,WIELKOPOLSKIE,Powiat pilski,Kaczory,miejsko-wiejska,7466
+3019043,2023,WIELKOPOLSKIE,Powiat pilski,Łobżenica,miejsko-wiejska,9008
+3019053,2023,WIELKOPOLSKIE,Powiat pilski,Miasteczko Krajeńskie,miejsko-wiejska,3034
+3019062,2023,WIELKOPOLSKIE,Powiat pilski,Szydłowo,wiejska,9748
+3019073,2023,WIELKOPOLSKIE,Powiat pilski,Ujście,miejsko-wiejska,7593
+3019083,2023,WIELKOPOLSKIE,Powiat pilski,Wyrzysk,miejsko-wiejska,13048
+3019093,2023,WIELKOPOLSKIE,Powiat pilski,Wysoka,miejsko-wiejska,6070
+3020013,2023,WIELKOPOLSKIE,Powiat pleszewski,Chocz,miejsko-wiejska,4395
+3020022,2023,WIELKOPOLSKIE,Powiat pleszewski,Czermin,wiejska,4799
+3020033,2023,WIELKOPOLSKIE,Powiat pleszewski,Dobrzyca,miejsko-wiejska,7629
+3020042,2023,WIELKOPOLSKIE,Powiat pleszewski,Gizałki,wiejska,4417
+3020052,2023,WIELKOPOLSKIE,Powiat pleszewski,Gołuchów,wiejska,11020
+3020063,2023,WIELKOPOLSKIE,Powiat pleszewski,Pleszew,miejsko-wiejska,28991
+3021011,2023,WIELKOPOLSKIE,Powiat poznański,Luboń,miejska,32835
+3021021,2023,WIELKOPOLSKIE,Powiat poznański,Puszczykowo,miejska,9292
+3021033,2023,WIELKOPOLSKIE,Powiat poznański,Buk,miejsko-wiejska,12888
+3021042,2023,WIELKOPOLSKIE,Powiat poznański,Czerwonak,wiejska,28065
+3021052,2023,WIELKOPOLSKIE,Powiat poznański,Dopiewo,wiejska,35781
+3021062,2023,WIELKOPOLSKIE,Powiat poznański,Kleszczewo,wiejska,11641
+3021072,2023,WIELKOPOLSKIE,Powiat poznański,Komorniki,wiejska,36715
+3021083,2023,WIELKOPOLSKIE,Powiat poznański,Kostrzyn,miejsko-wiejska,20311
+3021093,2023,WIELKOPOLSKIE,Powiat poznański,Kórnik,miejsko-wiejska,36665
+3021103,2023,WIELKOPOLSKIE,Powiat poznański,Mosina,miejsko-wiejska,35478
+3021113,2023,WIELKOPOLSKIE,Powiat poznański,Murowana Goślina,miejsko-wiejska,17054
+3021123,2023,WIELKOPOLSKIE,Powiat poznański,Pobiedziska,miejsko-wiejska,21362
+3021132,2023,WIELKOPOLSKIE,Powiat poznański,Rokietnica,wiejska,24144
+3021143,2023,WIELKOPOLSKIE,Powiat poznański,Stęszew,miejsko-wiejska,15538
+3021152,2023,WIELKOPOLSKIE,Powiat poznański,Suchy Las,wiejska,20659
+3021163,2023,WIELKOPOLSKIE,Powiat poznański,Swarzędz,miejsko-wiejska,56650
+3021172,2023,WIELKOPOLSKIE,Powiat poznański,Tarnowo Podgórne,wiejska,33585
+3022013,2023,WIELKOPOLSKIE,Powiat rawicki,Bojanowo,miejsko-wiejska,8189
+3022023,2023,WIELKOPOLSKIE,Powiat rawicki,Jutrosin,miejsko-wiejska,6879
+3022033,2023,WIELKOPOLSKIE,Powiat rawicki,Miejska Górka,miejsko-wiejska,8817
+3022042,2023,WIELKOPOLSKIE,Powiat rawicki,Pakosław,wiejska,4788
+3022053,2023,WIELKOPOLSKIE,Powiat rawicki,Rawicz,miejsko-wiejska,29928
+3023011,2023,WIELKOPOLSKIE,Powiat słupecki,Słupca,miejska,12952
+3023022,2023,WIELKOPOLSKIE,Powiat słupecki,Lądek,wiejska,5447
+3023032,2023,WIELKOPOLSKIE,Powiat słupecki,Orchowo,wiejska,3569
+3023042,2023,WIELKOPOLSKIE,Powiat słupecki,Ostrowite,wiejska,4757
+3023052,2023,WIELKOPOLSKIE,Powiat słupecki,Powidz,wiejska,2230
+3023062,2023,WIELKOPOLSKIE,Powiat słupecki,Słupca,wiejska,9885
+3023072,2023,WIELKOPOLSKIE,Powiat słupecki,Strzałkowo,wiejska,9934
+3023083,2023,WIELKOPOLSKIE,Powiat słupecki,Zagórów,miejsko-wiejska,8490
+3024011,2023,WIELKOPOLSKIE,Powiat szamotulski,Obrzycko,miejska,2391
+3024022,2023,WIELKOPOLSKIE,Powiat szamotulski,Duszniki,wiejska,9616
+3024032,2023,WIELKOPOLSKIE,Powiat szamotulski,Kaźmierz,wiejska,9434
+3024042,2023,WIELKOPOLSKIE,Powiat szamotulski,Obrzycko,wiejska,4425
+3024053,2023,WIELKOPOLSKIE,Powiat szamotulski,Ostroróg,miejsko-wiejska,4723
+3024063,2023,WIELKOPOLSKIE,Powiat szamotulski,Pniewy,miejsko-wiejska,12375
+3024073,2023,WIELKOPOLSKIE,Powiat szamotulski,Szamotuły,miejsko-wiejska,29986
+3024083,2023,WIELKOPOLSKIE,Powiat szamotulski,Wronki,miejsko-wiejska,18709
+3025012,2023,WIELKOPOLSKIE,Powiat średzki,Dominowo,wiejska,3443
+3025022,2023,WIELKOPOLSKIE,Powiat średzki,Krzykosy,wiejska,7340
+3025032,2023,WIELKOPOLSKIE,Powiat średzki,Nowe Miasto nad Wartą,wiejska,8586
+3025043,2023,WIELKOPOLSKIE,Powiat średzki,Środa Wielkopolska,miejsko-wiejska,33680
+3025052,2023,WIELKOPOLSKIE,Powiat średzki,Zaniemyśl,wiejska,6905
+3026012,2023,WIELKOPOLSKIE,Powiat śremski,Brodnica,wiejska,4743
+3026023,2023,WIELKOPOLSKIE,Powiat śremski,Dolsk,miejsko-wiejska,5781
+3026033,2023,WIELKOPOLSKIE,Powiat śremski,Książ Wielkopolski,miejsko-wiejska,8044
+3026043,2023,WIELKOPOLSKIE,Powiat śremski,Śrem,miejsko-wiejska,42476
+3027011,2023,WIELKOPOLSKIE,Powiat turecki,Turek,miejska,24463
+3027022,2023,WIELKOPOLSKIE,Powiat turecki,Brudzew,wiejska,5909
+3027033,2023,WIELKOPOLSKIE,Powiat turecki,Dobra,miejsko-wiejska,5833
+3027042,2023,WIELKOPOLSKIE,Powiat turecki,Kawęczyn,wiejska,4915
+3027052,2023,WIELKOPOLSKIE,Powiat turecki,Malanów,wiejska,6440
+3027062,2023,WIELKOPOLSKIE,Powiat turecki,Przykona,wiejska,4630
+3027073,2023,WIELKOPOLSKIE,Powiat turecki,Tuliszków,miejsko-wiejska,10156
+3027082,2023,WIELKOPOLSKIE,Powiat turecki,Turek,wiejska,10746
+3027092,2023,WIELKOPOLSKIE,Powiat turecki,Władysławów,wiejska,7898
+3028011,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Wągrowiec,miejska,25398
+3028022,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Damasławek,wiejska,4985
+3028033,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Gołańcz,miejsko-wiejska,7771
+3028042,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Mieścisko,wiejska,5681
+3028053,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Skoki,miejsko-wiejska,10180
+3028062,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Wapno,wiejska,2676
+3028072,2023,WIELKOPOLSKIE,Powiat wągrowiecki,Wągrowiec,wiejska,12316
+3029012,2023,WIELKOPOLSKIE,Powiat wolsztyński,Przemęt,wiejska,13998
+3029022,2023,WIELKOPOLSKIE,Powiat wolsztyński,Siedlec,wiejska,12460
+3029033,2023,WIELKOPOLSKIE,Powiat wolsztyński,Wolsztyn,miejsko-wiejska,30214
+3030012,2023,WIELKOPOLSKIE,Powiat wrzesiński,Kołaczkowo,wiejska,5587
+3030023,2023,WIELKOPOLSKIE,Powiat wrzesiński,Miłosław,miejsko-wiejska,9837
+3030033,2023,WIELKOPOLSKIE,Powiat wrzesiński,Nekla,miejsko-wiejska,7916
+3030043,2023,WIELKOPOLSKIE,Powiat wrzesiński,Pyzdry,miejsko-wiejska,6491
+3030053,2023,WIELKOPOLSKIE,Powiat wrzesiński,Września,miejsko-wiejska,48392
+3031011,2023,WIELKOPOLSKIE,Powiat złotowski,Złotów,miejska,18138
+3031023,2023,WIELKOPOLSKIE,Powiat złotowski,Jastrowie,miejsko-wiejska,10806
+3031033,2023,WIELKOPOLSKIE,Powiat złotowski,Krajenka,miejsko-wiejska,7366
+3031042,2023,WIELKOPOLSKIE,Powiat złotowski,Lipka,wiejska,5299
+3031053,2023,WIELKOPOLSKIE,Powiat złotowski,Okonek,miejsko-wiejska,7911
+3031062,2023,WIELKOPOLSKIE,Powiat złotowski,Tarnówka,wiejska,2969
+3031072,2023,WIELKOPOLSKIE,Powiat złotowski,Zakrzewo,wiejska,4833
+3031082,2023,WIELKOPOLSKIE,Powiat złotowski,Złotów,wiejska,9979
+3061011,2023,WIELKOPOLSKIE,Powiat m. Kalisz,Kalisz,miejska,93137
+3062011,2023,WIELKOPOLSKIE,Powiat m. Konin,Konin,miejska,67066
+3063011,2023,WIELKOPOLSKIE,Powiat m. Leszno,Leszno,miejska,60051
+3064011,2023,WIELKOPOLSKIE,Powiat m. Poznań,Poznań,miejska,538439
+3201011,2023,ZACHODNIOPOMORSKIE,Powiat białogardzki,Białogard,miejska,22418
+3201022,2023,ZACHODNIOPOMORSKIE,Powiat białogardzki,Białogard,wiejska,7253
+3201033,2023,ZACHODNIOPOMORSKIE,Powiat białogardzki,Karlino,miejsko-wiejska,8492
+3201043,2023,ZACHODNIOPOMORSKIE,Powiat białogardzki,Tychowo,miejsko-wiejska,6210
+3202012,2023,ZACHODNIOPOMORSKIE,Powiat choszczeński,Bierzwnik,wiejska,4322
+3202023,2023,ZACHODNIOPOMORSKIE,Powiat choszczeński,Choszczno,miejsko-wiejska,20111
+3202033,2023,ZACHODNIOPOMORSKIE,Powiat choszczeński,Drawno,miejsko-wiejska,4606
+3202042,2023,ZACHODNIOPOMORSKIE,Powiat choszczeński,Krzęcin,wiejska,3244
+3202053,2023,ZACHODNIOPOMORSKIE,Powiat choszczeński,Pełczyce,miejsko-wiejska,7177
+3202063,2023,ZACHODNIOPOMORSKIE,Powiat choszczeński,Recz,miejsko-wiejska,4962
+3203013,2023,ZACHODNIOPOMORSKIE,Powiat drawski,Czaplinek,miejsko-wiejska,11113
+3203023,2023,ZACHODNIOPOMORSKIE,Powiat drawski,Drawsko Pomorskie,miejsko-wiejska,16321
+3203033,2023,ZACHODNIOPOMORSKIE,Powiat drawski,Kalisz Pomorski,miejsko-wiejska,6839
+3203052,2023,ZACHODNIOPOMORSKIE,Powiat drawski,Wierzchowo,wiejska,4025
+3203063,2023,ZACHODNIOPOMORSKIE,Powiat drawski,Złocieniec,miejsko-wiejska,15218
+3204023,2023,ZACHODNIOPOMORSKIE,Powiat goleniowski,Goleniów,miejsko-wiejska,36986
+3204033,2023,ZACHODNIOPOMORSKIE,Powiat goleniowski,Maszewo,miejsko-wiejska,8533
+3204043,2023,ZACHODNIOPOMORSKIE,Powiat goleniowski,Nowogard,miejsko-wiejska,23428
+3204052,2023,ZACHODNIOPOMORSKIE,Powiat goleniowski,Osina,wiejska,2897
+3204062,2023,ZACHODNIOPOMORSKIE,Powiat goleniowski,Przybiernów,wiejska,4817
+3204073,2023,ZACHODNIOPOMORSKIE,Powiat goleniowski,Stepnica,miejsko-wiejska,4702
+3205012,2023,ZACHODNIOPOMORSKIE,Powiat gryficki,Brojce,wiejska,3494
+3205023,2023,ZACHODNIOPOMORSKIE,Powiat gryficki,Gryfice,miejsko-wiejska,22726
+3205032,2023,ZACHODNIOPOMORSKIE,Powiat gryficki,Karnice,wiejska,3683
+3205043,2023,ZACHODNIOPOMORSKIE,Powiat gryficki,Płoty,miejsko-wiejska,8068
+3205072,2023,ZACHODNIOPOMORSKIE,Powiat gryficki,Rewal,wiejska,3590
+3205083,2023,ZACHODNIOPOMORSKIE,Powiat gryficki,Trzebiatów,miejsko-wiejska,14874
+3206012,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Banie,wiejska,5763
+3206023,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Cedynia,miejsko-wiejska,3933
+3206033,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Chojna,miejsko-wiejska,13094
+3206043,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Gryfino,miejsko-wiejska,30102
+3206053,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Mieszkowice,miejsko-wiejska,6501
+3206063,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Moryń,miejsko-wiejska,4112
+3206072,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Stare Czarnowo,wiejska,3672
+3206083,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Trzcińsko-Zdrój,miejsko-wiejska,4802
+3206092,2023,ZACHODNIOPOMORSKIE,Powiat gryfiński,Widuchowa,wiejska,4980
+3207013,2023,ZACHODNIOPOMORSKIE,Powiat kamieński,Dziwnów,miejsko-wiejska,3561
+3207023,2023,ZACHODNIOPOMORSKIE,Powiat kamieński,Golczewo,miejsko-wiejska,5504
+3207033,2023,ZACHODNIOPOMORSKIE,Powiat kamieński,Kamień Pomorski,miejsko-wiejska,13431
+3207043,2023,ZACHODNIOPOMORSKIE,Powiat kamieński,Międzyzdroje,miejsko-wiejska,6028
+3207052,2023,ZACHODNIOPOMORSKIE,Powiat kamieński,Świerzno,wiejska,3966
+3207063,2023,ZACHODNIOPOMORSKIE,Powiat kamieński,Wolin,miejsko-wiejska,11647
+3208011,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Kołobrzeg,miejska,43426
+3208022,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Dygowo,wiejska,5341
+3208033,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Gościno,miejsko-wiejska,5324
+3208042,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Kołobrzeg,wiejska,11242
+3208052,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Rymań,wiejska,3649
+3208062,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Siemyśl,wiejska,3995
+3208072,2023,ZACHODNIOPOMORSKIE,Powiat kołobrzeski,Ustronie Morskie,wiejska,3744
+3209012,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Będzino,wiejska,8550
+3209022,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Biesiekierz,wiejska,6746
+3209033,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Bobolice,miejsko-wiejska,8249
+3209042,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Manowo,wiejska,5735
+3209053,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Mielno,miejsko-wiejska,4630
+3209063,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Polanów,miejsko-wiejska,8004
+3209073,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Sianów,miejsko-wiejska,13972
+3209082,2023,ZACHODNIOPOMORSKIE,Powiat koszaliński,Świeszyno,wiejska,8564
+3210013,2023,ZACHODNIOPOMORSKIE,Powiat myśliborski,Barlinek,miejsko-wiejska,18300
+3210022,2023,ZACHODNIOPOMORSKIE,Powiat myśliborski,Boleszkowice,wiejska,2741
+3210033,2023,ZACHODNIOPOMORSKIE,Powiat myśliborski,Dębno,miejsko-wiejska,19339
+3210043,2023,ZACHODNIOPOMORSKIE,Powiat myśliborski,Myślibórz,miejsko-wiejska,18537
+3210052,2023,ZACHODNIOPOMORSKIE,Powiat myśliborski,Nowogródek Pomorski,wiejska,3307
+3211012,2023,ZACHODNIOPOMORSKIE,Powiat policki,Dobra (Szczecińska),wiejska,30056
+3211022,2023,ZACHODNIOPOMORSKIE,Powiat policki,Kołbaskowo,wiejska,15321
+3211033,2023,ZACHODNIOPOMORSKIE,Powiat policki,Nowe Warpno,miejsko-wiejska,1518
+3211043,2023,ZACHODNIOPOMORSKIE,Powiat policki,Police,miejsko-wiejska,39022
+3212012,2023,ZACHODNIOPOMORSKIE,Powiat pyrzycki,Bielice,wiejska,2917
+3212022,2023,ZACHODNIOPOMORSKIE,Powiat pyrzycki,Kozielice,wiejska,2357
+3212033,2023,ZACHODNIOPOMORSKIE,Powiat pyrzycki,Lipiany,miejsko-wiejska,5465
+3212042,2023,ZACHODNIOPOMORSKIE,Powiat pyrzycki,Przelewice,wiejska,4480
+3212053,2023,ZACHODNIOPOMORSKIE,Powiat pyrzycki,Pyrzyce,miejsko-wiejska,18165
+3212062,2023,ZACHODNIOPOMORSKIE,Powiat pyrzycki,Warnice,wiejska,3029
+3213011,2023,ZACHODNIOPOMORSKIE,Powiat sławieński,Darłowo,miejska,12512
+3213021,2023,ZACHODNIOPOMORSKIE,Powiat sławieński,Sławno,miejska,11777
+3213032,2023,ZACHODNIOPOMORSKIE,Powiat sławieński,Darłowo,wiejska,7596
+3213042,2023,ZACHODNIOPOMORSKIE,Powiat sławieński,Malechowo,wiejska,5935
+3213052,2023,ZACHODNIOPOMORSKIE,Powiat sławieński,Postomino,wiejska,6785
+3213062,2023,ZACHODNIOPOMORSKIE,Powiat sławieński,Sławno,wiejska,8298
+3214011,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Stargard,miejska,66604
+3214023,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Chociwel,miejsko-wiejska,5466
+3214033,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Dobrzany,miejsko-wiejska,4509
+3214042,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Dolice,wiejska,7057
+3214053,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Ińsko,miejsko-wiejska,3093
+3214062,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Kobylanka,wiejska,6554
+3214082,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Marianowo,wiejska,2886
+3214092,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Stara Dąbrowa,wiejska,3540
+3214102,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Stargard,wiejska,15317
+3214113,2023,ZACHODNIOPOMORSKIE,Powiat stargardzki,Suchań,miejsko-wiejska,4064
+3215011,2023,ZACHODNIOPOMORSKIE,Powiat szczecinecki,Szczecinek,miejska,37557
+3215023,2023,ZACHODNIOPOMORSKIE,Powiat szczecinecki,Barwice,miejsko-wiejska,7831
+3215033,2023,ZACHODNIOPOMORSKIE,Powiat szczecinecki,Biały Bór,miejsko-wiejska,4971
+3215043,2023,ZACHODNIOPOMORSKIE,Powiat szczecinecki,Borne Sulinowo,miejsko-wiejska,9212
+3215052,2023,ZACHODNIOPOMORSKIE,Powiat szczecinecki,Grzmiąca,wiejska,4290
+3215062,2023,ZACHODNIOPOMORSKIE,Powiat szczecinecki,Szczecinek,wiejska,8856
+3216011,2023,ZACHODNIOPOMORSKIE,Powiat świdwiński,Świdwin,miejska,14547
+3216022,2023,ZACHODNIOPOMORSKIE,Powiat świdwiński,Brzeżno,wiejska,2573
+3216033,2023,ZACHODNIOPOMORSKIE,Powiat świdwiński,Połczyn-Zdrój,miejsko-wiejska,13724
+3216042,2023,ZACHODNIOPOMORSKIE,Powiat świdwiński,Rąbino,wiejska,3267
+3216052,2023,ZACHODNIOPOMORSKIE,Powiat świdwiński,Sławoborze,wiejska,3802
+3216062,2023,ZACHODNIOPOMORSKIE,Powiat świdwiński,Świdwin,wiejska,5324
+3217011,2023,ZACHODNIOPOMORSKIE,Powiat wałecki,Wałcz,miejska,23578
+3217023,2023,ZACHODNIOPOMORSKIE,Powiat wałecki,Człopa,miejsko-wiejska,4547
+3217033,2023,ZACHODNIOPOMORSKIE,Powiat wałecki,Mirosławiec,miejsko-wiejska,5328
+3217043,2023,ZACHODNIOPOMORSKIE,Powiat wałecki,Tuczno,miejsko-wiejska,4461
+3217052,2023,ZACHODNIOPOMORSKIE,Powiat wałecki,Wałcz,wiejska,12089
+3218013,2023,ZACHODNIOPOMORSKIE,Powiat łobeski,Dobra,miejsko-wiejska,3852
+3218023,2023,ZACHODNIOPOMORSKIE,Powiat łobeski,Łobez,miejsko-wiejska,12807
+3218032,2023,ZACHODNIOPOMORSKIE,Powiat łobeski,Radowo Małe,wiejska,3188
+3218043,2023,ZACHODNIOPOMORSKIE,Powiat łobeski,Resko,miejsko-wiejska,7227
+3218053,2023,ZACHODNIOPOMORSKIE,Powiat łobeski,Węgorzyno,miejsko-wiejska,6320
+3261011,2023,ZACHODNIOPOMORSKIE,Powiat m. Koszalin,Koszalin,miejska,105540
+3262011,2023,ZACHODNIOPOMORSKIE,Powiat m. Szczecin,Szczecin,miejska,389066
+3263011,2023,ZACHODNIOPOMORSKIE,Powiat m. Świnoujście,Świnoujście,miejska,38904

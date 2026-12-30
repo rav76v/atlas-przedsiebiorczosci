@@ -1,54 +1,63 @@
-# Warsztat, materiały dydaktyczne i prywatne raporty
+# Materiały kursowe, prywatne notatki i lokalne pakiety modeli
 _KURS_DS/
 modele_lokalne/
 docs/chatgpt/
 docs/prywatne/
-.priv/
-.private/
 prywatne/
 raporty_prywatne/
-AGENTS.override.md
+.priv/
+.private/
 .codex/
 .agents/
 .claude/
-.runtime/
-robocze/
+AGENTS.override.md
+
+# Robocze wersje dokumentacji i rozpakowane zestawy do redakcji
+/README_v[0-9]*.md
+/AGENTS_v[0-9]*.md
+/Atlas_podglad.html
+/Atlas_podglad_v[0-9]*.html
+/Atlas_[0-9][0-9]_*/
+
+# Konfiguracja lokalna i dane dostępowe. Szablony bez sekretów zostają w Git.
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+!.env.example
+!*.env.example
+secrets/
+.secrets/
+**/.streamlit/secrets.toml
+credentials*.json
+service-account*.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+.netrc
+.pgpass
+compose.override.y*ml
+docker-compose.override.y*ml
+
+# Pliki robocze generowane w różnych częściach projektu
 work/
+robocze/
+.runtime/
 tmp/
 temp/
 .cache/
 .cache-*/
 *.local
 *.local.*
+*.log
 *.tmp
 *.temp
 *.partial
-*.log
 
-# Ustawienia i dane uwierzytelniające
-.env
-.env.*
-*.env
-.envrc
-!.env.example
-!*.env.example
-secrets/
-.secrets/
-credentials*.json
-service-account*.json
-*.pem
-*.key
-*.p12
-*.pfx
-*.jks
-.netrc
-.pgpass
-**/.streamlit/secrets.toml
-.jupyter/
-compose.override.y*ml
-docker-compose.override.y*ml
-
-# Python, notebooki, interfejs
+# Python, JupyterLab i testy
 .venv*/
 venv/
 env/
@@ -57,6 +66,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .ipynb_checkpoints/
+.jupyter/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -67,17 +77,19 @@ htmlcov/
 build/
 dist/
 node_modules/
+
+# Modele zapisane poza katalogiem modeli lokalnych
 *.pkl
 *.pickle
 *.joblib
 
-# Lokalne bazy, kopie i archiwa. SQL projektu i paczki źródłowe GUS pozostają dostępne.
+# Lokalne bazy i kopie zapasowe. Zachowujemy definicje tabel SQL i archiwa GUS.
 pgdata/
 pg_data/
 postgres-data/
 volumes/
-backups/
 backup/
+backups/
 kopie_zapasowe/
 *.sqlite*
 *.db
@@ -95,7 +107,7 @@ kopie_zapasowe/
 *.zip
 !/01_Dane/01_GUS_BDL/raw/bdl-v1/*.zip
 
-# Edytory i pliki systemowe
+# Ustawienia edytorów i pliki systemowe
 .vscode/
 .idea/
 *.code-workspace

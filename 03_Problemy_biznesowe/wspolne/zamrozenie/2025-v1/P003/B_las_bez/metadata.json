@@ -1,0 +1,190 @@
+{
+  "decyzja": "2024-12-31",
+  "etykiety_do": 2023,
+  "final": {
+    "algorytm": "RandomForestClassifier",
+    "bajty": 2166739,
+    "commit": "805d4ea9d62d95bd37fe6e175eecbdc52fc4610a",
+    "glowny": true,
+    "id": "P003/B_las_bez",
+    "imputacja": {
+      "add_indicator": false,
+      "copy": true,
+      "fill_value": null,
+      "keep_empty_features": true,
+      "missing_values": NaN,
+      "strategy": "median"
+    },
+    "konfiguracja": {
+      "koszt_fn": 3,
+      "koszt_fp": 1,
+      "krok_progu_pct": 2,
+      "limit_alarmow": 0.2,
+      "min_czulosc": 0.7,
+      "min_poprawa": 0.1,
+      "min_samples_leaf": 20,
+      "n_estimators": 40,
+      "parametry": {
+        "drzewo": [
+          4,
+          7
+        ],
+        "las": [
+          6,
+          10
+        ],
+        "logit": [
+          0.1,
+          1.0
+        ]
+      },
+      "strojenie": [
+        2017,
+        2018
+      ],
+      "top_pct": 10,
+      "walidacja": [
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "ziarno": 42
+    },
+    "lata_X_trening": [
+      2012,
+      2021
+    ],
+    "lata_panelu": [
+      2012,
+      2023
+    ],
+    "lata_y_trening": [
+      2014,
+      2023
+    ],
+    "mediany": [
+      437.5,
+      47.0,
+      7506.0,
+      4673.0,
+      298.0,
+      11182.0,
+      -9.0,
+      11.0,
+      9.0,
+      7.0,
+      2.6178010471204187,
+      10.394265232974911,
+      7.625482625482626,
+      59.62942937342727,
+      6.157183504306872,
+      0.0,
+      7.93025150224688
+    ],
+    "sekundy": 1.805165678000776,
+    "trening_sha256": "5905884d5ee15b7934f72886802b0a863ace02b5ead6d99b114fd30b150254a3",
+    "typy_trening": [
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "int64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64",
+      "float64"
+    ],
+    "wersja": "2025-v1",
+    "ziarno": 42
+  },
+  "historia_sha256": "cfd6092a3753a9a804d7444c1c01f2b5e2b5078fe3e0c1996a8b09021c1d36c4",
+  "kandydat": "B_las_bez",
+  "kod_sha256": "f11485e9f12a3fb37467c8716db028aad3bdcf706090290b320c6993f3bd62d1",
+  "kolumny": [
+    "przedsiebiorcy",
+    "rejestracje",
+    "ludnosc",
+    "wiek_prod",
+    "bezrobotni",
+    "powierzchnia_ha",
+    "przyrost_naturalny",
+    "saldo",
+    "ostatnia",
+    "srednia_3",
+    "tempo_pct",
+    "rejestracje_na_100",
+    "wyrejestrowania_na_100",
+    "na_1000",
+    "bezrobotni_na_100_prod",
+    "spadki_3",
+    "zmiennosc_3"
+  ],
+  "konfiguracja_sha256": {
+    "P001": "cb4eaa496ff148823611955f20a26c9bd06908aecb6d2a9aadeb9f6e74edc7f2",
+    "P002": "f7447c9e45bd3082742d31dbda4a896678d4350aa81aab6a1064c4fa63907740",
+    "P003": "d214173d24932625fc4246ddbc89e633afc6486a0be77afc10770bd93ef997a9"
+  },
+  "model_sha256": "93a7b72bd023643ed8122f1eb2a5260e7fcdb08b46bea9d5ffddb1d8c823737a",
+  "n_trening": 24640,
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "parametry": {
+    "bootstrap": true,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 20,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 40,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "problem": "P003",
+  "python": "3.13.18",
+  "reguly": {
+    "czestosc": 0.18563311688311687,
+    "prog": 0.8
+  },
+  "rok_y": 2025,
+  "sklearn": "1.10.0",
+  "typy": [
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "int64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64",
+    "float64"
+  ],
+  "wydanie": "bdl-v1"
+}
