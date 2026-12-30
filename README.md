@@ -8,6 +8,10 @@ W Atlasie sprawdzisz, jak często zdarzają się takie sytuacje, znajdziesz gmin
 
 [Co dzieje się w gminach?](#co-dzieje-się-w-gminach) · [Trzy problemy biznesowe](#trzy-pytania-o-gminę) · [Wyniki 2025](#co-pokazał-test) · [Demo](#atlas-jdg) · [Uruchomienie](#pierwsze-uruchomienie)
 
+**Poznaj Atlas bez instalacji** · [Przewodnik HTML](04_Prezentacja_projektu/Atlas_podglad.html) · [Streszczenie na jednej stronie](04_Prezentacja_projektu/Atlas_streszczenie.pdf) · [Slajdy z ćwiczeniem](04_Prezentacja_projektu/Atlas_prezentacja.html) · [13 slajdów w PDF](04_Prezentacja_projektu/Atlas_prezentacja.pdf)
+
+Ile miejsc dla nowych klientów przygotować w biurze rachunkowym w Turawie? Otwórz slajdy HTML i wybierz **Ćwiczenie z Turawy**. Żeby przechodzić z przewodnika do pozostałych materiałów bez internetu, pobierz wszystkie cztery pliki do jednego katalogu. [Opis materiałów i zrzuty ekranu](04_Prezentacja_projektu/README.md) · [Źródła wyników ze slajdów](04_Prezentacja_projektu/KONCEPCJA_PREZENTACJI.md)
+
 ## Od gminy do gospodarki kraju
 
 Docelowo Atlas ma pokazywać, **gdzie powstają firmy, z kim współpracują i jak zmienia się ich otoczenie**. Punktem wyjścia jest gmina. Porównania między gminami, powiatami i województwami pozwolą sprawdzić, które zjawiska mają zasięg lokalny, a które widać w całym kraju.
@@ -131,6 +135,10 @@ Prosta reguła dała dokładniejszą prognozę, ale w obu przypadkach biuro zare
 
 ## Pierwsze uruchomienie
 
+**Instrukcje instalacji** · [Linux](INSTALL.md) · [Windows 11 z Ubuntu w WSL 2](INSTALL_WINDOWS.md) · [Windows 11 w PDF](Atlas_Instrukcja_Windows.pdf)
+
+Projekt sprawdzono na Linuksie. Instrukcja dla Windows czeka na próbę na tym systemie.
+
 Zapisane wyniki można czytać bez instalacji. Zacznij od [analizy gmin](02_Analiza_gospodarki/README.md) albo [prognozy nowych rejestracji](03_Problemy_biznesowe/P002_Prognozowanie_nowych_rejestracji_JDG/README.md).
 
 Do pracy w notebookach potrzebujesz Dockera z Compose v2, GNU Make i Pythona 3.11+. W katalogu głównym pobranego repozytorium uruchom poniższe polecenie.
@@ -141,9 +149,9 @@ make test-infra
 
 Polecenie uruchamia JupyterLab i PostgreSQL w oddzielnych kontenerach oraz sprawdza połączenie z bazą. Otwórz [JupyterLab](http://127.0.0.1:8890/lab), użyj wartości `JUPYTER_TOKEN` z lokalnego pliku `.env` i wybierz [notebook 00](00_Infrastruktura/notebooks/00_Sprawdzenie_srodowiska.ipynb). Usługi zatrzymasz przez `make stop`.
 
-**Jak sprawdzić wyniki?** Otwórz [raport z testu 2025](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) lub wykonaj `make quick`, żeby sprawdzić zapisane wyniki i dane bez treningu. Polecenie `make all` odtwarza pracę od archiwów GUS do walidacji za lata 2020–2023. [Instrukcja uruchomienia](INSTALL.md) opisuje oba warianty.
+**Jak sprawdzić wyniki?** Otwórz [raport z testu 2025](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) lub wykonaj `make quick`, żeby sprawdzić zapisane wyniki i dane bez treningu. Polecenie `make all` odtwarza pracę od archiwów GUS do walidacji za lata 2020–2023. [Instrukcja dla Linuksa](INSTALL.md) opisuje oba warianty.
 
-**Jak uruchomić demo?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli, które udostępniam oddzielnie. Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [przykładów i zrzutów ekranu](04_Prezentacja_projektu/README.md).
+**Jak uruchomić demo?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli, które udostępniam oddzielnie. Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [ćwiczenia z zapisanymi prognozami](04_Prezentacja_projektu/Atlas_prezentacja.html).
 
 Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) przed modelowaniem i [interfejs Streamlit połączony z API](docs/ARCHITEKTURA.md).
 
@@ -151,6 +159,14 @@ Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/0
 
 ## Autor i pochodzenie projektu
 
-**Rafał Sawicki** · projekt zaliczeniowy z Data Science. Określiłem zakres badań i zatwierdzałem decyzje metodologiczne, wybór modeli i zasady testu. Z ChatGPT omawiałem pytania badawcze, hipotezy i interpretację wyników. Codex współprojektował rozwiązania, tworzył kod, notebooki, testy i dokumentację oraz wykonywał obliczenia.
+**Rafał Sawicki** · projekt zaliczeniowy z Data Science.
+
+Pomysł na Atlas zrodził się z dwóch pytań. Czym różnią się lokalne gospodarki i kiedy prognoza pomaga podjąć decyzję biznesową? Wybrałem gminę jako jednostkę badania, bo średnia dla powiatu może ukryć różnice między sąsiednimi gminami. W pierwszej wersji ograniczyłem badanie do osób fizycznych prowadzących działalność gospodarczą.
+
+Zdecydowałem się na walidację czasową dla znanych gmin. Zatwierdziłem kryteria sukcesu, wybór finalistów, zamrożenie prognoz i jednorazowe otwarcie testu za 2025 r.
+
+Postawiłem hipotezę, że w gminach turystycznych sezonowe zawieszanie działalności może częściowo wyjaśniać różnicę między liczbą wpisów a liczbą aktywnych firm. Dane roczne nie pozwalają ustalić skali tego zjawiska. Zwróciłem też uwagę na ograniczenia prognoz. W modelach brakuje informacji o innych podmiotach, w tym spółkach, oraz o sytuacji makroekonomicznej, np. inflacji i stopach procentowych.
+
+**Wykorzystanie AI.** Z ChatGPT omawiałem koncepcję, pytania badawcze, hipotezy i interpretację wyników. Korzystałem też z jego pomocy przy redakcji i przygotowaniu materiałów prezentacyjnych. Codex współprojektował rozwiązania, przygotowywał infrastrukturę, kod, notebooki, testy i dokumentację, pobierał dane, wykonywał obliczenia i sprawdzał wyniki.
 
 Repozytorium zawiera uporządkowane wydanie wcześniejszego projektu badawczego. [Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md).
