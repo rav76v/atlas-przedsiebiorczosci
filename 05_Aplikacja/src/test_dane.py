@@ -1,6 +1,7 @@
 import pytest
 import pandas as pd
 
+from dane import koszt_planu, miejsca, rejestracje_przed_decyzja, typowe_rej
 from dane import agreguj, branze, csv, sasiedzi, segmenty, slownik, szereg
 
 
@@ -35,3 +36,39 @@ def test_brak_nie_jest_zerem():
     dane.loc[0, "saldo_migracji"] = None
     t = agreguj(dane, ["rok"])
     assert pd.isna(t.loc[0, "migracje_na_1000"])
+
+
+def test_p002_historia_przed_decyzja():
+    r = rejestracje_przed_decyzja(csv("historia"), "1609132")
+    assert r.to_dict() == {2021: 90, 2022: 75, 2023: 66}
+    assert typowe_rej(r) == 77
+    fragment = pd.DataFrame({
+        "teryt": ["0201011"] * 4 + ["0201022"],
+        "rok": [2020, 2021, 2023, 2024, 2022],
+        "rejestracje": [300, 10, 0, 900, 600],
+    })
+    r = rejestracje_przed_decyzja(fragment, "0201011")
+    assert r.index.tolist() == [2021, 2022, 2023]
+    assert r.loc[2021] == 10 and pd.isna(r.loc[2022]) and r.loc[2023] == 0
+    assert typowe_rej(r) == 0
+    r.loc[2023] = 17
+    assert typowe_rej(r) == 17
+    r.loc[2022] = 0
+    assert typowe_rej(r) == 9
+    r.loc[2023] = None
+    assert pd.isna(typowe_rej(r))
+
+
+def test_p002_plan_i_koszt():
+    assert [miejsca(x) for x in (0, 20, 20.01, 56, 66, 75.31)] == [0, 1, 2, 3, 4, 4]
+    assert [koszt_planu(plan, 3) for plan in (0, 2, 3, 4)] == [1200, 400, 0, 100]
+    assert koszt_planu(0, miejsca(0)) == 0
+
+
+def test_p002_oszczednosci_w_grupach():
+    miary = csv("miary")
+    wybrane = miary.loc[miary.problem.eq("P002")].set_index(["metoda", "grupa"])
+    for grupa, kwota in [("do 20 tys.", 34900), ("ponad 20 tys.", -76100), ("ogółem", -41200)]:
+        las = wybrane.loc[("B_las", grupa), :]
+        regula = wybrane.loc[("baseline", grupa), :]
+        assert regula.koszt_zl - las.koszt_zl == las.oszczednosc_zl == kwota

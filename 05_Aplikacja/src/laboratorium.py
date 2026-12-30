@@ -1,7 +1,6 @@
 """Laboratorium. Predykcje przychodzą wyłącznie z API, pomiary z zapisu oceny."""
 
 import os
-from math import ceil
 from time import perf_counter
 
 import altair as alt
@@ -9,6 +8,7 @@ import httpx
 import pandas as pd
 import streamlit as st
 from dane import csv, slownik, zasoby, MODELE, GRUPY
+from dane import koszt_planu, miejsca, rejestracje_przed_decyzja, typowe_rej
 from ui import pl, nad, uwaga, liczby, tabela, slupki, rysuj, ZIELEN, GRANAT
 
 PYTANIA = {"P001": "Zmiana liczby JDG", "P002": "Nowe rejestracje", "P003": "Ryzyko spadku"}
@@ -44,6 +44,42 @@ def zapytaj(kod, p, model):
     return d
 
 
+def wyjasnij_cechy(kod, p):
+    """Wyjaśniamy wybrane cechy. Właściwy wektor wejściowy nadal przygotowuje API."""
+    with st.expander("Z czego model wylicza prognozę?"):
+        if p == "P002":
+            r = rejestracje_przed_decyzja(csv("historia"), kod)
+            liczby(*[(str(rok), pl(v), "nowe rejestracje") for rok, v in r.items()])
+            cecha = typowe_rej(r)
+            if r.notna().all():
+                skladniki = " + ".join(pl(v) for v in r)
+                st.write(f"**Średnia z trzech lat** · ({skladniki}) / 3 = **{pl(cecha, 2)}**. "
+                         "To jedna z cech modelu. Prosta reguła powtarza tylko wynik z 2023 r.")
+            elif pd.notna(cecha):
+                st.write(f"Brakuje pełnych trzech lat dla tego kodu. Zamiast średniej do modelu "
+                         f"trafia wynik z 2023 r. **{pl(cecha)}**. Taką samą liczbę podaje prosta reguła.")
+            else:
+                st.write("Brak pomiaru z 2023 r. Nie można pokazać wartości zastępczej tej cechy.")
+            st.write("**Wariant B** wykorzystuje 19 cech, m.in. historię rejestracji, gęstość "
+                     "zaludnienia i koncentrację branż. Las losowy i gradient boosting "
+                     "korzystają z tego samego zestawu. **Wariant C** dodaje trzy odległości "
+                     "od centrów skupień branżowych. K-Means dopasowano na danych treningowych.")
+            st.caption("B i C oznaczają tutaj zestawy cech modelu. Segmenty A, B i C z widoku "
+                       "„Podobne gminy” opisują gminy w 2024 r. i nie wchodzą do prognozy.")
+        elif p == "P001":
+            st.write("Las losowy szacuje roczną zmianę liczby JDG na podstawie 15 cech, "
+                     "m.in. ostatniej znanej zmiany, średniej trzech zmian i salda rejestracji. "
+                     "Do prognozy wystarcza historia do 2023 r. Stany na koniec 2024 i 2025 r. "
+                     "służą później do obliczenia rzeczywistej zmiany.")
+        else:
+            st.write("Las klasyfikacyjny korzysta z 17 cech. Do zestawu z P001 dochodzą "
+                     "liczba spadków i zmienność trzech ostatnich zmian. Klasa 1 oznacza "
+                     "spadek, a 0 obejmuje też brak zmiany. Próg 0,80 służy do alarmowania. "
+                     "Ranking porządkuje gminy według wyniku modelu niezależnie od progu.")
+        st.caption("W każdym oknie walidacji model i przekształcenia uczą się wyłącznie "
+                   "na zbiorze treningowym. Tutaj korzystamy z gotowego modelu.")
+
+
 def prognozuj(kod, przejdz):
     stan = st.session_state
     nad("Symulacja historyczna  /  modele 2025-v1")
@@ -54,7 +90,9 @@ def prognozuj(kod, przejdz):
     if kod not in set(csv("populacja").teryt):
         st.warning("W 2023 r. ten kod nie należał do populacji prognoz. Wyszukaj historyczny kod lub inną gminę.")
         stan.pop("predykcja", None)
+        stan.odslon = False
         return
+    wyjasnij_cechy(kod, p)
     if p == "P002":
         model = st.selectbox("Model", ["wszystkie", "B_las", "C_las", "B_boosting"],
                              format_func=lambda k: MODELE.get(k, "Porównaj trzy modele"))
@@ -84,7 +122,8 @@ def prognozuj(kod, przejdz):
     d = stan.predykcja
     y = d["prognozy"]
     ref = d["odniesienia"]
-    st.header("Wynik z FastAPI")
+    st.header("Prognoza na 2025 rok")
+    plan = None
     st.caption(f"Odpowiedź API · {pl(stan.czas_ms)} ms · łącznie z przesłaniem danych dla wybranego zestawu.")
     if not d["pelna_historia"]:
         st.info("Niepełna historia. Obowiązują reguły zastępcze i imputacja z zamrożonej procedury.")
@@ -93,29 +132,41 @@ def prognozuj(kod, przejdz):
                ("Alarm", "Tak" if d["alarm"] else "Nie", f"próg ≥ {pl(d['prog'], 2)}"),
                ("Pozycja", pl(d["miejsce"]), "z 2477 gmin"),
                ("TOP 10%", "Tak" if d["top10"] else "Nie", "pierwsze 247 miejsc"))
-        st.caption("Ocena nie jest skalibrowanym prawdopodobieństwem. Miejsce pochodzi z zamrożonej listy krajowej.")
+        st.caption("Wynik modelu służy do porządkowania gmin. Nie jest skalibrowanym prawdopodobieństwem. Miejsce pochodzi z zamrożonej listy krajowej.")
         st.write(f"Częstość w treningu **{pl(100*ref['czestosc'],2)}%**. Decyzje reguł (1 = alarm)")
         tabela(pd.DataFrame([{"Reguła":MODELE[k], "Decyzja":int(v)} for k,v in ref.items() if k != "czestosc"]))
     else:
         jednostka = "zmiana stanu" if p == "P001" else "rejestracji"
-        liczby(*[(MODELE[k], pl(v,2), jednostka) for k,v in y.items()])
+        liczby(*[(MODELE[k], ("+" if p == "P001" and v > 0 else "") + pl(v, 2), jednostka)
+                 for k, v in y.items()])
         st.write("**Metody odniesienia**　" + "　·　".join(f"{MODELE[k]} — {pl(v,2)}" for k,v in ref.items()))
         if p == "P001":
             kierunek = "wzrost" if y["B_las"] > 0 else "spadek" if y["B_las"] < 0 else "bez zmian"
-            st.caption(f"Kierunek według lasu B · {kierunek}. Zmiana stanu może różnić się od salda rejestracji.")
+            st.caption(f"Kierunek według lasu B · {kierunek}. To różnica stanów na koniec dwóch lat. Liczbę nowych rejestracji prognozuje P002.")
         if p == "P002":
             st.caption("Główny model z walidacji to las B. Lasy B i C mają tę samą konfigurację drzew. "
                        "C uwzględnia też odległości od trzech centrów dopasowanych na treningu.")
+            # Decyzja korzysta tylko z prognozy. Koszt poznamy po odsłonięciu pomiaru.
+            domyslny = "B_las" if "B_las" in y else next(iter(y))
+            plan = st.number_input(
+                "Ile miejsc na nowych klientów przygotujesz w biurze?",
+                min_value=0, step=1, value=miejsca(y[domyslny]),
+                key=f"plan_{kod}_{model}",
+            )
+            st.caption("Przyjmujemy 5% rynku i zaokrąglamy w górę. "
+                       f"Liczba miejsc według {MODELE[domyslny]} · {miejsca(y[domyslny])}. "
+                       f"Według prostej reguły · {miejsca(ref['baseline'])}. "
+                       "Wolne miejsce kosztuje 100 zł, brakujące 400 zł. To założenia symulacji.")
     if st.button("Ukryj pomiar" if stan.get("odslon") else "Pokaż rzeczywisty wynik", icon=":material/visibility:"):
         stan.odslon = not stan.get("odslon", False)
         st.rerun()
     if stan.get("odslon"):
-        rzeczywistosc(kod, p, d)
+        rzeczywistosc(kod, p, d, plan)
     if p == "P003" and st.button("Zobacz ranking"):
         przejdz("ranking")
 
 
-def rzeczywistosc(kod, p, d):
+def rzeczywistosc(kod, p, d, plan):
     t = csv("rozliczone")
     r = t[t.teryt == kod].iloc[0]
     st.header("Po zakończeniu roku · pomiar GUS")
@@ -133,27 +184,32 @@ def rzeczywistosc(kod, p, d):
         uwaga(f"Faktyczny wynik — {wynik}. Werdykt przy progu 0,80 był {trafny}.")
         st.caption("Kwadrat błędu oceny ryzyka — " + pl((d["prognozy"]["B_las_bez"]-cel)**2,4))
     else:
-        st.write(f"**{PYTANIA[p]} · {pl(cel)}**")
+        znak = "+" if p == "P001" and cel > 0 else ""
+        st.write(f"**{PYTANIA[p]} · {znak}{pl(cel)}**")
+        if p == "P002":
+            potrzeba = miejsca(cel)
+            koszt = koszt_planu(plan, potrzeba)
+            uwaga(f"Planowana liczba miejsc · {pl(plan)}. Potrzebna liczba miejsc · {pl(potrzeba)}. "
+                  f"Koszt Twojej decyzji · {pl(koszt)} zł.")
         wiersze = []
         for nazwa, v in {**d["prognozy"], **d["odniesienia"]}.items():
             w = {"Metoda": MODELE[nazwa], "Prognoza": v, "Błąd": v-cel, "Moduł błędu":abs(v-cel)}
             if p == "P002":
-                delta = ceil(v/20)-ceil(cel/20)
-                w["Miejsca"] = ceil(v/20)
-                w["Koszt (zł)"] = max(100*delta, -400*delta)
+                w["Miejsca"] = miejsca(v)
+                w["Koszt (zł)"] = koszt_planu(w["Miejsca"], potrzeba)
             wiersze.append(w)
         tabela(pd.DataFrame(wiersze))
         st.caption("Błąd = prognoza − pomiar. Dodatnia liczba oznacza przeszacowanie.")
         if p == "P002":
-            st.caption(f"Scenariusz biura · 5% rynku, potrzeba {ceil(cel/20)} miejsc. "
-                       "Zaokrąglam w górę. Nadmiar kosztuje 100 zł, niedobór 400 zł za miejsce.")
+            st.caption("Możesz zmienić plan i porównać koszty. Każda metoda w tabeli zachowuje "
+                       "swój pierwotny wynik. Różne prognozy mogą prowadzić do tej samej decyzji.")
 
 
 def ranking(kod, przejdz):
     nad("P003  /  priorytet ręcznej analizy")
     st.title("Ranking ryzyka spadku")
     st.write("Kolejność z dnia decyzji 31.12.2024. TOP 10% to pierwsze 247 z 2477 gmin. "
-             "Filtrowanie zachowuje krajową pozycję. Próg 0,80 nie wywołał żadnego alarmu.")
+             "Filtrowanie zachowuje krajową pozycję. Wynik modelu służy do ustalenia kolejności. Przy progu 0,80 nie było alarmów.")
     t = csv("ranking").join(csv("populacja").set_index("teryt")[["gmina","rodzaj","wojewodztwo"]], on="teryt")
     t.loc[t.teryt == "1465011", "gmina"] = "Warszawa"
     moje = t[t.teryt == kod]
@@ -187,7 +243,9 @@ def ranking(kod, przejdz):
         st.info("Brak pasujących gmin. Poszerz filtry lub wyłącz ograniczenie do TOP 10%.")
     else:
         tabela(w)
-        wybor = st.selectbox("Wypróbuj model dla pozycji z listy", w.TERYT.tolist(),
+        opcje = w.TERYT.tolist()
+        wybor = st.selectbox("Wypróbuj model dla pozycji z listy", opcje,
+                             index=opcje.index(kod) if kod in opcje else 0,
                              format_func=slownik().opis.to_dict().get)
         if st.button("Przejdź do P003", icon=":material/arrow_forward:"):
             przejdz("prognoza", wybor, problem="P003")
@@ -207,10 +265,11 @@ def lista_top():
     st.write("Porównuję z oczekiwaną liczbą trafień na 243 ocenione miejsca. Drugie losowanie "
              "zachowuje liczbę miejsc w każdej grupie wielkości. Las trafił **1,55 razy** tyle spadków. "
              "Cztery nieznane wyniki dają zakres od 27,13% do 28,74% trafień w pełnym budżecie. "
-             "Lista pominęła 314 spadków. Jako alarmy kosztowałaby 1118 wobec 1143 przy ciszy.")
+             "Lista pominęła 314 spadków. Koszt użycia listy jako alarmów to 1118 jednostek wobec 1143 przy braku alarmów.")
 
 
-def regresja(p, grupa):
+def regresja(p, grupa, nazwa_grupy):
+    st.subheader("Walidacja i test · wszystkie ocenione gminy")
     por = csv("porownanie")
     t = por[por.problem == p].copy()
     t["metoda"] = t.metoda.map(MODELE)
@@ -230,23 +289,35 @@ def regresja(p, grupa):
         jakie.update(kierunek_pct="Znak (%)", wykryte_spadki="Trafione spadki")
     else:
         jakie.update(blad_sumy_pct="Błąd sumy (%)")
+    if p == "P002":
+        st.caption("Cele dla całej próby to poprawa MAE o co najmniej 10% i błąd sumy w granicach ±5%. "
+                   "Oba lasy spełniły tylko warunek sumy. Boosting nie spełnił żadnego. "
+                   "Najniższe MAE dało powtórzenie liczby rejestracji z 2023 r.")
+    st.subheader(f"Test 2025 · {nazwa_grupy}")
     tabela(grupa[list(jakie)].rename(columns=jakie),3,True)
+    las = grupa.loc[MODELE["B_las"]]
+    reg = grupa.loc[MODELE["zero" if p == "P001" else "baseline"]]
+    st.caption(f"MAE lasu B · {pl(las.mae, 2)}. Punkt odniesienia · {reg.name} "
+               f"(MAE {pl(reg.mae, 2)}). Niższe MAE oznacza mniejszą przeciętną pomyłkę.")
     if p == "P001":
-        uwaga("Las B zredukował MAE względem zera o 57,03% przy wymaganych 10%. "
-              "Do 5000 mieszkańców miał jednak 8,80 wobec 6,39 zera. Drugi warunek nie został spełniony. "
+        uwaga("W całej próbie las B zmniejszył MAE względem prognozy zerowej o 57,03% przy wymaganych 10%. "
+              "W gminach do 5000 mieszkańców MAE wyniosło jednak 8,80 wobec 6,39 dla prognozy zerowej. Drugi warunek nie został spełniony. "
               "Średnia trzech zmian była w teście najdokładniejsza.")
         st.write("Las B trafił znak w 81,57% ocen i wykrył tylko 2 z 381 spadków.")
     else:
-        uwaga("Wymagałem poprawy MAE o 10% i błędu sumy w granicach ±5%. Oba lasy spełniły tylko "
-              "warunek sumy. Boosting nie spełnił żadnego. W teście najniższe MAE dała reguła R(2023).")
         st.subheader("Scenariusz biura rachunkowego · wybrana grupa")
         tabela(grupa[["nadmiar","niedobor","koszt_zl","oszczednosc_zl"]].astype(int).rename(columns={
             "nadmiar":"Nadmiar","niedobor":"Niedobór","koszt_zl":"Koszt (zł)","oszczednosc_zl":"Oszczędność (zł)"}),0,True)
         st.caption("5% rynku. Zaokrąglam w górę w każdej gminie. 100 zł za wolne miejsce, 400 zł za brakujące. "
                    "Oszczędność to koszt reguły minus koszt modelu.")
-        st.write("**Hipoteza eksploracyjna** · do 20 tys. mieszkańców poprawa MAE lasu B wyniosła "
-                 "9,46%, powyżej granicy −22,90%. Mniejsze gminy dałyby 34 900 zł oszczędności, "
-                 "ale łącznie model kosztowałby o 41 200 zł więcej. Nie znam rzeczywistej konwersji klientów.")
+        roznica = int(las.oszczednosc_zl)
+        bilans = "oszczędność" if roznica > 0 else "dodatkowy koszt"
+        wynik = f"{bilans} w wysokości {pl(abs(roznica))} zł" if roznica else "taki sam koszt"
+        uwaga(f"{nazwa_grupy.capitalize()} · Las B względem reguły historycznej. Symulacja wskazuje na {wynik}.")
+        st.caption("Porównanie eksploracyjne. Granicę 20 tys. mieszkańców wybrano podczas walidacji. "
+                   "W porównaniu z regułą historyczną MAE lasu B było o 9,46% niższe w mniejszych gminach "
+                   "i o 22,90% wyższe w większych. Główne kryteria dotyczą całej próby. "
+                   "Rzeczywisty udział biura w rynku jest nieznany.")
 
 
 def klasyfikacja(grupa):
@@ -285,13 +356,21 @@ def ocena():
     t = t[t.problem == p].copy()
     t["metoda"] = t.metoda.map(MODELE)
     grupy = list(t.grupa.unique())
-    g = st.selectbox("Grupa w tabelach testowych · ludność w 2023", grupy)
+    g = st.selectbox("Zakres tabel testowych · grupy ludności według stanu z 2023 r.", grupy)
     grupa = t[t.grupa == g].set_index("metoda").rename_axis("Metoda")
     st.caption(f"Tabele dla grupy „{g}” · {int(grupa.n.iloc[0])} ocen. Wykresy i wnioski główne dotyczą całego testu.")
     if p == "P003":
         klasyfikacja(grupa)
     else:
-        regresja(p, grupa)
+        regresja(p, grupa, g)
+    with st.expander("Jak wybrano modele przed testem?"):
+        st.write("W każdym z czterech okien walidacji dochodził kolejny rok historii. "
+                 "Prognozując rok 2023, można było korzystać z danych do 2021 r. "
+                 "Takie przesunięcie uwzględnia czas potrzebny na publikację danych.")
+        st.write("Dla P001 i P002 porównujemy średni roczny MAE. W P003 żaden model "
+                 "nie spełnił warunków alarmowania, więc do porównania rankingów "
+                 "użyto Average Precision. Po walidacji do testu zakwalifikowano "
+                 "5 z 27 wariantów. Wyniki testu nie zmieniły wyboru głównych modeli.")
     with st.expander("Największe błędy · cały test"):
         x = csv("najwieksze")
         x = x[x.problem == p]

@@ -1,6 +1,7 @@
 """Widok czyta przekroje BDL i oddzielny, zamknięty zapis oceny."""
 
 import json
+from math import ceil
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -71,6 +72,29 @@ def szereg(poziom="", kod=""):
     if poziom:
         t = t[t[poziom].eq(kod)]
     return t.sort_values("rok").set_index("rok")
+
+
+def rejestracje_przed_decyzja(historia, kod):
+    """Trzy konkretne lata użyte w P002. Późniejsze pomiary zostają poza przykładem."""
+    lata = [2021, 2022, 2023]
+    wybrane = historia.teryt.eq(kod) & historia.rok.isin(lata)
+    return historia.loc[wybrane].set_index("rok").rejestracje.reindex(lata)
+
+
+def typowe_rej(r):
+    """Ilustracja P002. Średnia wymaga trzech kolejnych pomiarów, także gdy wynoszą zero."""
+    return r.mean(skipna=False) if r.notna().all() else r.loc[2023]
+
+
+def miejsca(rejestracje):
+    """Hipotetyczne biuro przejmuje 5% rynku. Potrzebuje całych miejsc."""
+    return ceil(rejestracje / 20)
+
+
+def koszt_planu(plan, potrzeba):
+    """W symulacji brak miejsca kosztuje cztery razy więcej niż wolne miejsce."""
+    roznica = plan - potrzeba
+    return 100 * roznica if roznica >= 0 else -400 * roznica
 
 
 def branze(w):

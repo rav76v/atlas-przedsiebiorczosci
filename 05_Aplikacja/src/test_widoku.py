@@ -22,14 +22,43 @@ prognozuj("1609132", st.write)
     assert at.session_state["czas_ms"] > 0
     assert round(wynik["prognozy"]["B_las"], 2) == 75.31
     assert not at.session_state["odslon"] and "y" not in wynik
+    assert at.number_input[0].value == 4
+    at.number_input[0].set_value(2).run()
+    assert not at.exception and not at.session_state["odslon"]
+    assert at.session_state["predykcja"] == wynik
     nacisnij(at, "Pokaż rzeczywisty wynik")
     assert at.session_state["odslon"]
     assert any("56" in m.value for m in at.markdown)
+    assert at.number_input[0].value == 2
+    at.number_input[0].set_value(3).run()
+    assert not at.exception and at.session_state["odslon"]
+    assert at.session_state["predykcja"] == wynik
+    nacisnij(at, "Ukryj pomiar")
+    assert not at.session_state["odslon"] and at.session_state["predykcja"] == wynik
+    assert not any("Nowe rejestracje · 56" in m.value for m in at.markdown)
     monkeypatch.setenv("API_URL", "http://127.0.0.1:1")
     nacisnij(at, "Prognozuj")
     assert "Nie udało" in at.error[0].value
     assert "predykcja" not in at.session_state
     assert not at.session_state["odslon"]
+
+
+def test_zmiana_modelu_czysci_prognoze_i_plan():
+    at = AppTest.from_string("""
+import streamlit as st
+from laboratorium import prognozuj
+prognozuj("1609132", st.write)
+""", default_timeout=45).run()
+    nacisnij(at, "Prognozuj")
+    at.number_input[0].set_value(0).run()
+    assert at.number_input[0].value == 0 and not at.session_state["odslon"]
+    nacisnij(at, "Pokaż rzeczywisty wynik")
+    at.selectbox[0].select("C_las").run()
+    assert not at.exception and not at.number_input
+    assert "predykcja" not in at.session_state and not at.session_state["odslon"]
+    nacisnij(at, "Prognozuj")
+    assert set(at.session_state["predykcja"]["prognozy"]) == {"C_las"}
+    assert at.number_input[0].value == 4 and not at.session_state["odslon"]
 
 
 def test_brak_pomiaru_i_zmiana_zadania():
