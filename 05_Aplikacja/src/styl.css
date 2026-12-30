@@ -42,6 +42,21 @@ h1,h2,h3{letter-spacing:-.04em}
 [data-testid="stVegaLiteChart"]{border-radius:15px;overflow:hidden}
 @media(max-width:850px){[data-testid="stMainBlockContainer"]{padding:3rem 18px}.title{font-size:clamp(1.65rem,6.6vw,2.5rem)}.map img{max-height:240px}.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px 12px}.stat strong{font-size:1.32rem}}
 
+/* Na telefonie trzy opcje w jednym rzędzie nie mieszczą się z pełnymi nazwami. */
+@media(max-width:580px){
+  [data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]),
+  [data-testid="stButtonGroup"]{width:100%!important}
+  [data-testid="stButtonGroup"] [role="radiogroup"]{display:grid;grid-template-columns:1fr;gap:5px;min-width:100%}
+  [data-testid="stButtonGroup"] button[role="radio"]{
+    width:100%;min-height:38px;margin:0;border:1px solid #bdcdd0!important;border-radius:9px
+  }
+  [data-testid="stButtonGroup"] button[aria-checked="true"]{border-color:#007766!important;background:#def2eb}
+  .statgrid{gap:8px}
+  .statgrid>.stat:last-child:nth-child(odd){grid-column:1/-1}
+  [data-testid="stHeader"]{background:#f7f9fa}
+  [data-testid="stMainBlockContainer"]{padding-top:4rem}
+}
+
 .brand img{width:42px}
 [data-testid="stSidebarHeader"]{height:36px;padding:0 12px}
 [data-testid="stSidebarUserContent"]{padding:.5rem 1rem}

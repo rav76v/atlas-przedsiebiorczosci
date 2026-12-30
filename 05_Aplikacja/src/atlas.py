@@ -45,8 +45,8 @@ def start():
     a, b, c = st.columns(3)
     for kol, numer, tytul, tekst, cel in [
         (a, "01  /  Gospodarka", "Polska i regiony", "Porównaj województwa i zobacz zmiany od 2012 roku.", "polska"),
-        (b, "02  /  Laboratorium", "Prognoza na żądanie", "Wywołaj pięć modeli w trzech historycznych zadaniach.", "prognoza"),
-        (c, "03  /  Wyniki", "Co wygrało z ML?", "Porównaj błędy lasu i prostych reguł historycznych.", "wyniki")]:
+        (b, "02  /  Laboratorium", "Prognoza na 2025 rok", "Porównaj modele z prostą regułą i zaplanuj pracę biura rachunkowego.", "prognoza"),
+        (c, "03  /  Wyniki", "Skuteczność modeli", "Sprawdź, kiedy niższy błąd prognozy pomaga obniżyć koszty.", "wyniki")]:
         with kol:
             kafel(numer, tytul, tekst)
             st.page_link(strony[cel], label=tytul, icon=":material/arrow_forward:")

@@ -155,6 +155,7 @@ def segmenty(kod, przejdz):
                     WYMIARY[p], "Brak B", "Brakuje pełnych pięciu zmian dla tego kodu.")
     else:
         st.info("Wybranego kodu nie było w przekroju 2024. Poniżej pokazuję wszystkie profile.")
+    st.caption("A, B i C to trzy sposoby porównania gmin. W prognozach te same litery oznaczają zestawy cech modeli.")
     w = st.segmented_control("Porównaj według", list("ABC"), format_func=WYMIARY.get,
                              default="A", required=True)
     st.write({"A":"Porównuję 19 udziałów PKD w 2024 r. w punktach procentowych.",
@@ -177,8 +178,16 @@ def segmenty(kod, przejdz):
         st.markdown(f"**{klucz} · {grupa['profil_'+w].iloc[0]}** — {pl(len(grupa))} gmin")
         st.caption(f"Mediana JDG na 1000 mieszkańców {pl(grupa.jdg_na_1000.median(),2)} · "
                    f"Przykłady według TERYT — {', '.join(grupa.gmina.head(3))}")
-    uwaga("W A3 jest 41 gmin. Wcześniejsza regresja opisowa z odłożeniem całych powiatów "
-          "zaniżyła wynik we wszystkich 41. Obsługa turystów to możliwa przyczyna, której tu nie mierzę.")
+    if w == "A":
+        uwaga("We wszystkich 41 gminach profilu A3 regresja opisowa zaniżyła liczbę JDG "
+              "na 1000 mieszkańców w 2024 r. Każdą gminę oceniano po wyłączeniu jej powiatu "
+              "z treningu. Znaczenie klientów spoza gminy pozostaje hipotezą.")
+    elif w == "B":
+        uwaga("Profile B3 i B4 mają podobne mediany tempa wzrostu, ale w B3 roczne tempo "
+              "silniej się waha. Samo średnie tempo nie opisuje stabilności wzrostu.")
+    else:
+        uwaga("Do podziału C wykorzystano cechy otoczenia. Liczba JDG na 1000 mieszkańców "
+              "służy tu do porównania gotowych grup i nie decydowała o przypisaniu gminy.")
     with st.expander("Jak działa K-Means i dlaczego sąsiedzi się zmieniają?"):
         st.write("K-Means przypisał gminy do najbliższych centrów w przestrzeni cech. "
                  "Numery nie są oceną jakości. W B i C standaryzuję cechy do wspólnej skali. "
