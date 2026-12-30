@@ -1,6 +1,6 @@
 # Atlas Przedsiębiorczości w Polsce · propozycja wystąpienia
 
-**Projekt do omówienia.** Planuję 12 slajdów, 10 minut razem z pokazem i osobne 5 minut na pytania. Nie przygotowałem jeszcze HTML, PDF ani jednostronicowego streszczenia. Punktem odniesienia są [wymagania ze stron 19–21](../docs/WYMAGANIA_ZALICZENIOWE.md).
+**Projekt do omówienia.** Planuję 12 slajdów, 10 minut razem z pokazem i osobne 5 minut na pytania. Nie przygotowałem jeszcze HTML, PDF ani jednostronicowego streszczenia. Wartości na slajdach można sprawdzić w [raporcie z testu 2025](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md).
 
 ## Pytanie przewodnie
 

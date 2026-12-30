@@ -147,7 +147,7 @@ Polecenie uruchamia JupyterLab i PostgreSQL w oddzielnych kontenerach oraz spraw
 
 Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) przed modelowaniem i [interfejs Streamlit połączony z API](docs/ARCHITEKTURA.md).
 
-[Konfiguracja środowiska](00_Infrastruktura/README.md) · [Od eksportów GUS do panelu](01_Dane/01_GUS_BDL/notebooks/README.md) · [Praca z PostgreSQL](01_Dane/database/README.md) · [Porównanie zadań](03_Problemy_biznesowe/README.md) · [Kierunki rozwoju](docs/KONCEPCJA_PROJEKTU.md) · [Przewodnik po projekcie](docs/WYMAGANIA_ZALICZENIOWE.md)
+[Konfiguracja środowiska](00_Infrastruktura/README.md) · [Od eksportów GUS do panelu](01_Dane/01_GUS_BDL/notebooks/README.md) · [Praca z PostgreSQL](01_Dane/database/README.md) · [Porównanie zadań](03_Problemy_biznesowe/README.md) · [Kierunki rozwoju](docs/KONCEPCJA_PROJEKTU.md) · [Weryfikacja wyników](docs/POCHODZENIE_WYDANIA.md)
 
 ## Autor i pochodzenie projektu
 
