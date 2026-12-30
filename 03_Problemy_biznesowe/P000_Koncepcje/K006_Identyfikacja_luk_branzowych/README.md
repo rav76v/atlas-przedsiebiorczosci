@@ -6,10 +6,8 @@
 
 **Dane.** Z GUS BDL wykorzystam `stan_*`, `ludnosc` i `rodzaj`. Do potwierdzenia luki rynkowej potrzebowałbym lokalizacji placówek, informacji o dojazdach i zakupach, np. z badań ankietowych i danych sprzedażowych.
 
-**Podejście i ryzyko.** Obliczę różnicę liczby wpisów branży na 1000 mieszkańców względem mediany najbliższych sąsiadów. Niski wynik może wynikać z obsługi klientów w sąsiednim mieście. Adres rejestracji nie określa zasięgu usług.
+**Jak sprawdzić pomysł.** Porównam liczbę wpisów w branży na 1000 mieszkańców z medianą dla podobnych gmin. Osobno sprawdzę, jak udział tej branży wśród JDG w gminie wypada na tle kraju (LQ). Jeśli obie miary są niskie, warto zapytać mieszkańców, czy korzystają z usług w sąsiednim mieście. Adres rejestracji firmy nie określa zasięgu jej usług.
 
-Powiązane pomysły i problemy — [K004](../K004_Benchmarking_gospodarczy_gmin/README.md) · [K002](../K002_Prognozowanie_rozwoju_branz/README.md) · [K007](../K007_Rekomendowanie_rynkow_ekspansji/README.md)
+**Powiązania** · [K004](../K004_Benchmarking_gospodarczy_gmin/README.md) · [K002](../K002_Prognozowanie_rozwoju_branz/README.md) · [K007](../K007_Rekomendowanie_rynkow_ekspansji/README.md) · [Koncentracja i specjalizacja](../../../02_Analiza_gospodarki/05_Koncentracja_i_specjalizacja/01_JDG/README.md)
 
-**Przykład sprawdzenia pomysłu.** Niski iloraz lokalizacji LQ w porównywalnych gminach uzasadnia rozmowę z mieszkańcami. Popyt trzeba potwierdzić np. obserwacją zakupów poza gminą.
-
-[GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [CEIDG](../../../01_Dane/02_CEIDG/README.md)
+**Źródła** · [GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [CEIDG](../../../01_Dane/02_CEIDG/README.md)

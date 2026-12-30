@@ -1,50 +1,60 @@
 # 03. Problemy biznesowe
 
-Zacznij od [nowych rejestracji JDG](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) i sprawdź, dlaczego mniejszy błąd prognozy nie wystarczył do planowania obsady. [Wspólne reguły](wspolne/README.md) wyjaśniają wybór finalistów, podział w czasie i 74 pary bez porównywalnego pomiaru w każdym zadaniu. [Metodologia](../docs/METODOLOGIA.md) uzasadnia wybór walidacji czasowej i opisuje ograniczenia tej decyzji.
+Wyobraźmy sobie gminę, w której na początku roku było 800 przedsiębiorców. W ciągu roku zarejestrowano 60 nowych działalności, a na koniec roku w rejestrze zostało 790 osób. Jak opisać ten rok? Wszystko zależy od tego, jaką decyzję chcemy podjąć.
 
-[Analiza wykonalności P001–P003](ANALIZA_WYKONALNOSCI.md) pokazuje rzeczywiste liczebności dla różnych zestawów cech, opóźnienie publikacji, podziały czasowe oraz wyniki prostych reguł.
+| Problem | Czego chce się dowiedzieć odbiorca? | Wynik w przykładzie | Zadanie ML |
+|---|---|---|---|
+| [P001 · Zmiana liczby JDG](P001_Prognozowanie_zmiany_liczby_JDG/README.md) | Samorząd chce znać skalę zmiany. | 790 − 800 = **−10 osób** | Regresja |
+| [P002 · Nowe rejestracje](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | Biuro rachunkowe ocenia potencjalny napływ klientów. | **60 rejestracji** | Regresja |
+| [P003 · Ryzyko spadku](P003_Ryzyko_spadku_liczby_JDG/README.md) | Zespół regionalny typuje gminy do przeglądu. | **1**, wystąpił spadek | Klasyfikacja binarna |
+
+To przykład ilustracyjny. Z tych trzech liczb nie da się ustalić, ile działalności wykreślono. Stan mogą zmienić również przeprowadzki przedsiębiorców i zmiany granic. W całym badaniu [JDG](../02_Analiza_gospodarki/README.md) oznacza osoby fizyczne prowadzące działalność według REGON. Wśród wpisów są także działalności zawieszone.
+
+## Od analizy danych do modelu
+
+Z [panelu GUS BDL](../01_Dane/01_GUS_BDL/README.md) przygotowałem trzy zbiory z tymi samymi parami gmina–rok. W każdym zadaniu najpierw ustaliłem, co ma być wynikiem (`y`), a następnie wybrałem informacje, które mogły być dostępne w dniu prognozy (`X`). [Analiza wykonalności](ANALIZA_WYKONALNOSCI.md) pokazuje, ile obserwacji tracimy, gdy dołączamy kolejne wskaźniki.
+
+1. **Analiza eksploracyjna (EDA).** Sprawdziłem rozkłady, braki, skrajne obserwacje i różnice między grupami gmin. Duże miasta silnie wpływają na błędy liczone w osobach. W P003 osobnym problemem jest mała i zmienna w czasie częstość spadków.
+2. **Przygotowanie cech.** Punktem wyjścia było osiem [wskaźników GUS](../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv). Sprawdziłem, ile wnosi historia gminy, a w P002 także [struktura branżowa](../02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/README.md). Pomysł z [segmentacji gmin](../02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) wykorzystałem w osobnym wariancie. K-Means uczył się od nowa na danych treningowych każdego podziału.
+3. **Porównanie metod.** Najpierw policzyłem błędy prostych reguł. W regresji porównałem regresję liniową, las losowy i gradient boosting. W klasyfikacji sprawdziłem regresję logistyczną, drzewo decyzyjne i las losowy, z wagami klas i bez nich. Razem dało to **27 wariantów ML**.
+4. **Ocena.** W regresji główną miarą był MAE, czyli średnia z bezwzględnych różnic między prognozą a pomiarem. W klasyfikacji osobno sprawdziłem, jak model porządkuje gminy, jak często trafia z alarmem i ile spadków przeoczył. W każdym zadaniu zestawiłem wyniki z kryteriami ustalonymi przed treningiem.
+
+## Jak odtworzyłem moment prognozy
+
+Symuluję decyzję z 31 grudnia poprzedniego roku. Pełne dane za właśnie kończący się rok mogą się jeszcze nie ukazać. Przy prognozie na 2025 r. przyjąłem więc, że znam dane do 2023 r. Stan z końca 2024 r. jest potrzebny później do obliczenia rzeczywistej zmiany w P001 i P003.
+
+| Etap | Rok prognozy | Najnowszy rocznik cech do prognozy i etykiet treningowych | Obserwacje w treningu | Ocenione prognozy na metodę |
+|---|---:|---:|---:|---:|
+| Walidacja | 2020 | 2018 | 12 345 | 2463 |
+| Walidacja | 2021 | 2019 | 14 805 | 2463 |
+| Walidacja | 2022 | 2020 | 17 268 | 2457 |
+| Walidacja | 2023 | 2021 | 19 731 | 2452 |
+| Test końcowy | 2025 | 2023 | 24 640 | 2436 |
+
+**Dlaczego ten sam TERYT może wystąpić w treningu i walidacji?** Chcemy przewidzieć przyszłość znanej gminy. Dlatego oddzieliłem całe roczniki, a okno treningowe rozszerzałem co rok. To pozwala korzystać z przeszłości tej samej gminy. Ocena dla zupełnie nowych gmin wymagałaby dodatkowego podziału grupowego. Ograniczenie opisuję w [metodologii](../docs/METODOLOGIA.md).
+
+Parametry dobierałem na wcześniejszych prognozach za 2017 i 2018 r. W każdym podziale dopasowywałem przetwarzanie danych wyłącznie na treningu. Każdy z czterech lat walidacji miał równą wagę. [Tabela porównań](wspolne/results/porownanie.csv) zawiera wyniki roczne.
+
+W walidacji na każdą metodę przypada 9909 prognoz i 9835 porównywalnych pomiarów. Dopiero przy ocenie sprawdziłem [ciągłość kodów](../01_Dane/01_GUS_BDL/processed/bdl-v1/zmiany_kodow.csv). Pozostałe 74 prognozy zachowałem bez oceny. [Raport jakości](../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md) opisuje również ograniczenia jednej wersji danych GUS. Historyczne rewizje i dokładne daty pierwszych publikacji nie zawsze są znane.
 
 ## Co zmienił test 2025?
 
-Porównaj [reguły ustalone przed testem](../docs/PROTOKOL_TESTU_KONCOWEGO_2025.md), [prognozy dla 2477 gmin](wspolne/zamrozenie/README.md) i [trzy lekcje z wynikami](wspolne/ocena_2025/README.md). W teście 41 kodów utraciło ciągłość, więc wszystkie metody porównujemy dla tych samych 2436 gmin. Brak pomiaru nie oznacza zerowej zmiany.
+Po walidacji wybrałem [pięciu finalistów](wspolne/README.md) i dopasowałem ich na pełnym zbiorze rozwojowym. Przed oceną zapisałem [protokół](../docs/PROTOKOL_TESTU_KONCOWEGO_2025.md) i [prognozy dla 2477 gmin](wspolne/zamrozenie/README.md). Dla 41 kodów zabrakło ciągłości. Wszystkie metody oceniłem na pozostałych 2436 gminach.
 
-Czy warto planować pracę całego biura na podstawie trafnej prognozy krajowej? W P002 błąd sumy lasu B zmieścił się w limicie 5%, ale symulowany koszt obsady wzrósł o 41 200 zł względem prostej reguły. Dodatkowa analiza gmin do 20 tys. mieszkańców wykazała oszczędność 34 900 zł w tej grupie. To wyniki scenariusza kosztowego dla jednego roku.
+| Problem | Walidacja 2020–2023 | Test 2025 |
+|---|---|---|
+| P001 | Najniższy MAE dało powtórzenie ostatniej znanej zmiany (20,92). | Najmniejszy błąd miała średnia trzech zmian (15,95). Las B uzyskał 17,70. |
+| P002 | Las B zmniejszył MAE o 8,46% względem ostatniej liczby rejestracji. | MAE lasu B był o 4,14% wyższy od błędu tej samej reguły. W gminach do 20 tys. mieszkańców był o 9,46% niższy. |
+| P003 | Przy progu 0,80 las B bez wag nie zgłosił alarmów. Ranking TOP 10% objął 153 z 668 spadków. | Przy tym samym progu znów nie było alarmów. Na liście TOP 10% znalazło się 67 z 381 spadków. |
 
-## Który wynik przyda się odbiorcy?
+**Żaden z pięciu modeli nie spełnił w teście wszystkich swoich kryteriów biznesowych.** Warto przyjrzeć się temu, co znika w średniej dla kraju. W P002 las B oszacował sumę rejestracji z błędem +3,92%, a w symulacji planowania obsady koszt pomyłek wzrósł o 41 200 zł względem prostej reguły.
 
-| Kryterium | [P001 · Zmiana liczby JDG](P001_Prognozowanie_zmiany_liczby_JDG/README.md) | [P002 · Nowe rejestracje](P002_Prognozowanie_nowych_rejestracji_JDG/README.md) | [P003 · Ryzyko spadku](P003_Ryzyko_spadku_liczby_JDG/README.md) |
-|---|---|---|---|
-| Wartość biznesowa | Samorząd oceni skalę przyrostu lub ubytku. | Biuro rachunkowe zaplanuje obsadę dla nowych klientów. | Samorząd wybierze gminy do wcześniejszej diagnozy. |
-| Dostępność w GUS | Dwa porównywalne stany rok po roku. | Jeden opublikowany przepływ za rok docelowy. | Te same pary stanów co w P001. Potrzebna kontrola częstości spadków. |
-| Trudność | Średnia. Mała zmiana może być różnicą dwóch dużych liczb. | Umiarkowana. Wynik nieujemny i silnie zależny od skali gminy. | Wyższa. Trzeba ustalić próg decyzji, ocenić prawdopodobieństwa i koszt alarmów. |
-| Zgodność z kursem | Regresja, analiza reszt i porównanie z brakiem zmiany. | Regresja, interpretacja błędu w zdarzeniach i walidacja czasowa. | Klasyfikacja, macierz pomyłek, koszty FN i FP oraz kalibracja. |
-| Nakład pracy, szacunek | Średni. Kontrola ciągłości gmin i dwóch skal celu. | Relatywnie najmniejszy. Prosta etykieta, pozostaje ocena małych liczebności. | Średni do dużego. Współdzieli przygotowanie z P001, wymaga osobnej oceny alarmów. |
-| Prezentacja | Łatwo pokazać różnicę w osobach i znak błędu. | Łatwo zestawić liczbę przewidywaną z rzeczywistą. | Czytelna lista ostrzeżeń. Trzeba wyjaśnić próg oraz skutki obu pomyłek. |
-| Wspólne cechy | Stany, ruch w rejestrze i demografia. | Ten sam zestaw historyczny, dodatkowo dynamika napływu. | Pełna zgodność kluczy z P001 umożliwia porównanie kierunku. |
+[Trzy notebooki z oceną końcową](wspolne/ocena_2025/README.md) · [Pełne wyniki i ograniczenia testu](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md)
 
-Oceny trudności są wstępne. Gmina może odnotować wiele rejestracji i jednoczesny spadek liczby przedsiębiorców. W małej gminie różnica kilku wpisów silniej zmienia wskaźnik procentowy, a w dużej nawet mały błąd względny może oznaczać wiele osób. Każdy moduł odpowiada na inne pytanie i wymaga własnej oceny.
+## Od czego zacząć przegląd notebooków
 
-## Wspólne dane i granice badania
+Jeśli chcesz prześledzić jeden eksperyment, zacznij od **P002**. Widać w nim, jak zmienia się błąd po dodaniu cech. Potem zestaw **P001 z P003**. Ta sama zmiana liczby przedsiębiorców służy w jednym zadaniu do oceny skali, a w drugim do rozpoznania spadku.
 
-[Udziały PKD](../02_Analiza_gospodarki/02_Struktura_branzowa/01_JDG/README.md) mogę policzyć dla dostępnego w danym momencie rocznika bez uruchamiania notebooków. W P002 wariant B z dodatkowymi cechami poprawił średnie MAE, a odległości od centrów w C nie dały dalszej poprawy. Nie izolowałem samego efektu udziałów branż.
+W każdym katalogu notebooki 01–03 prowadzą od definicji celu przez EDA do prostych prognoz. W 04 porównujemy modele, w 05 analizujemy błędy. P002 ma dodatkowo notebook 06 o wielkości gmin i kosztach. Zapisane wyniki wystarczą do lektury. Ponowne wykonanie notebooków 04 i 05 uruchamia trening.
 
-Korzystam z [panelu GUS BDL](../01_Dane/01_GUS_BDL/README.md). [Definicja JDG](../02_Analiza_gospodarki/README.md) obejmuje osoby fizyczne prowadzące działalność gospodarczą według statystyk REGON. Skrót nie oznacza pełnej populacji CEIDG. Jeden wiersz badania opisuje całą gminę w roku bazowym `t`. Oceniany wynik dotyczy następnego roku `t+1`. Oznaczam stan na koniec roku przez `N`, nowe rejestracje w ciągu roku przez `R`.
-
-**Co było wiadomo w chwili prognozy?** Dla każdej próby ustalę datę odcięcia, rok pomiaru i datę udostępnienia każdej zmiennej. Wzory na cechy odnoszą się do ostatniego potwierdzonego rocznika `s ≤ t` danej serii. Dla ilorazu dobiorę wspólny dostępny rok. Jeśli w dniu decyzji GUS jeszcze nie podał stanu za `t`, nie użyję go jako wejścia. Może posłużyć później do rozliczenia zmiany. Prognozę wydaną już w trakcie roku docelowego opiszę z rzeczywistym wyprzedzeniem.
-
-[Raport jakości](../01_Dane/01_GUS_BDL/docs/JAKOSC_BDL_V1.md) opisuje migawkę pobraną w 2026 r. Wersje historyczne i daty pierwszych publikacji nie są w pełni znane. Przy niepewności cofnę wejście do uzasadnionego rocznika albo je pominę. Pozostałe ryzyko rewizji opiszę przy wyniku. Z panelu można przeprowadzić symulację historyczną. Nie ma gwarancji odtworzenia każdej informacji w wersji dostępnej w dniu decyzji.
-
-## Jak zaplanowano porównanie modeli
-
-Punkty 1–5 zachowują perspektywę z planowania badania. Rezultaty walidacji można odczytać z [tabeli porównań](wspolne/results/porownanie.csv).
-
-1. **Próba.** Połączę kod `teryt` i dokładny rok docelowy. Kod zachowam jako tekst. Sprawdzę ciągłość jednostek, [zmiany kodów](../01_Dane/01_GUS_BDL/processed/bdl-v1/zmiany_kodow.csv) oraz `powierzchnia_ha`. Zmiana granic jest możliwa nawet przy tym samym kodzie. Brak etykiety pozostawię poza oceną i podam liczbę wyłączeń. Nie wykorzystam przyszłej zmiany granic jako wejścia.
-2. **Lata.** Dla P002, P001 i P003 rozwój kończę na wynikach z 2023 r. W dniu decyzji na 2025 r. nie zakładam znajomości wyniku za 2024 r. Przykładowo przy walidacji na wyniku za 2023 r. kandydat dostaje historię znaną w dacie odcięcia. Do treningu dopuszczam tylko wcześniejsze etykiety już wtedy opublikowane. W kolejnej próbie przesuwam datę o rok. Dzielę całe roczniki, wszystkie gminy danego roku docelowego trafiają do jednej części. Historia tych samych gmin odpowiada pytaniu o ich przyszłość. Badanie nowych gmin wymagałoby osobnego podziału grupowego.
-3. **Przygotowanie.** Sprawdzę minimum 5000 obserwacji i 8 rzeczywistych cech po filtrach. Dane wejściowe dobiorę ze [słownika](../01_Dane/01_GUS_BDL/processed/bdl-v1/slownik.csv). Zera zachowam. Braków etykiety nie uzupełniam. Imputację wejść, kodowanie, skalowanie i selekcję dopasuję w `Pipeline` na treningu danego podziału. Uwzględnię m.in. przerwę metodologiczną ludności 2019/2020, luki migracji 2015 i zmianę PKD w 2025 r.
-4. **Ocena.** Porównam punkt odniesienia i co najmniej trzy algorytmy na tych samych obserwacjach. Strojenie ograniczę do wcześniejszych podziałów czasowych. Pokażę wszystkie próby, rozrzut wyników między rocznikami oraz błędy według wielkości i rodzaju gmin. [Segmentacja z obszaru 02](../02_Analiza_gospodarki/07_Segmentacja_gospodarcza/01_JDG/README.md) może pomóc zrozumieć błędy. Grupowanie dopasuję tylko na historii dostępnej w danej próbie. Nie przeniosę archiwalnych etykiet z 2024 r. do wcześniejszych lat.
-5. **Green IT.** W P002, P001 i P003 zestawiłem czas dopasowania, rozmiar, liczbę prób i jakość. Wersję danych, konfigurację i ziarno przechowuję obok wyników. Czas obsługi zapytania pozostaje do sprawdzenia przy wdrożeniu.
-6. **Test końcowy.** Po zamrożeniu pięciu modeli, reguł i prognoz przeprowadzono [wspólną ocenę 2025](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md). Wynik tego roku nie zmienia zwycięzców walidacji.
-
-## Jakie kolejne decyzje może wspierać Atlas?
-
-[Bank 14 koncepcji](P000_Koncepcje/README.md) oddziela pomysły możliwe do sprawdzenia na panelu GUS od tych, które wymagają danych uzupełniających albo całkiem nowych źródeł. Na przykład spadek udziału branży w gminie można już zmierzyć. Aby doradzić otwarcie punktu usługowego, trzeba jeszcze sprawdzić, czy mieszkańcy faktycznie szukają danej usługi.
+[Bank 14 koncepcji](P000_Koncepcje/README.md) zawiera pomysły na rozwinięcie Atlasu wraz z informacją, które z nich można sprawdzić na obecnych danych.

@@ -1,10 +1,16 @@
-# Czy z panelu GUS da się przygotować prognozę na zaliczenie?
+# Analiza wykonalności prognoz na podstawie panelu GUS
 
-> **Dokument historyczny.** To ocena wykonalności przed wyborem wariantów. Liczebności z kontroli wstępnej nie są rozmiarem treningu końcowego. [Wspólne reguły](wspolne/README.md) opisują zastosowany później podział czasowy.
+> **Etap planowania · 17 grudnia 2026 r.** Poniżej zachowuję założenia i obliczenia sprzed treningu. W tabeli podziałów test 2025 figuruje jako zamknięty, bo taki był jego status w dniu analizy. [Wspólne reguły](wspolne/README.md) opisują ostateczny przebieg walidacji, a [raport końcowy](../docs/WYNIKI_TESTU_KONCOWEGO_2025.md) zawiera późniejszą ocenę.
 
-**Ocena wykonalności · 17 grudnia 2026 r.** Przyjęliśmy rekomendowaną kolejność **P002 → P001 → P003**. Zakres wykonania zależy od czasu. Dla każdej propozycji znalazłem **27 068 przykładów gmina–rok z ośmioma liczbowymi wejściami** w tym samym wariancie kontrolnym. Nawet pierwszy proponowany trening zawiera 12 345 wierszy. Pod względem liczby obserwacji i cech każdy kandydat spełnia minimum kursu. Otwarte pozostają historyczna dostępność danych oraz jakość przyszłych prognoz.
+Na początku sprawdziłem trzy rzeczy. Czy potrafię obliczyć wynik dla każdej gminy? Czy mam wystarczająco długą historię, żeby wyznaczyć cechy dostępne przed prognozą? Jak dobrze poradzi sobie najprostsza reguła?
 
-Policzyłem pokrycie, rozkłady celów i wyniki prostych reguł. Nie trenowałem modeli, nie zapisywałem tabel do modelowania i nie oceniałem roku 2025. Wciąż trzeba uzgodnić moment prognozy i cechy. Scenariusze użycia są w [opisach problemów](README.md).
+| Liczba obserwacji | Jak ją rozumieć |
+|---:|---|
+| 27 068 | Wstępna kontrola z ośmioma cechami i wynikami z lat 2014–2024. |
+| 24 640 | Po wyłączeniu 2428 obserwacji z wynikiem za 2024 r. pozostają lata 2014–2023. Na tym zbiorze można przeprowadzić trening końcowy. |
+| 12 345 | Część tej historii dostępna do treningu przy pierwszej prognozie walidacyjnej na 2020 r. |
+
+Każdy z trzech [problemów](README.md) spełniał wymagania dotyczące liczby obserwacji i cech. Wybrałem kolejność **P002 → P001 → P003**. Najpierw można zbadać zdarzenia rejestrowane wprost, potem różnicę dwóch stanów, a na końcu rozpoznać jej ujemny znak. Na tym etapie sprawdziłem rozkłady i proste reguły bez trenowania modeli.
 
 ## 1. Kiedy miałbym wydać prognozę?
 
@@ -52,7 +58,7 @@ P002 wymaga tylko kodu w `s` oraz `Y`. Sprawdziłem to oddzielnie. W tym wydaniu
 
 W 1926 z 27 068 przypadków powierzchnia między `t` i `Y` zmieniła się mimo zachowania kodu. Sam rok 2022 odpowiada za 1626 takich przypadków. Zmiana pomiaru geodezyjnego również może wpływać na wynik. Mechaniczne odrzucenie każdej różnicy pozostawiłoby 25 142 wiersze. Proponuję osobny przekrój błędów po poznaniu wyniku, bez używania przyszłej powierzchni jako cechy lub filtra prognozy.
 
-## 4. Jakie wejścia wytrzymają podział po czasie?
+## 4. Dobór cech i długość dostępnej historii
 
 **Wariant kontrolny dla wszystkich trzech problemów.** Użyłem ośmiu liczbowych kolumn z roku `s`. Każda ma zmienność już w pierwszym treningu i żadna nie ma braków w panelu do 2024 r. Klucz, rok, nazwy gmin, rodzaj i etykieta nie wchodzą do tej ósemki.
 
@@ -64,7 +70,7 @@ W 1926 z 27 068 przypadków powierzchnia między `t` i `Y` zmieniła się mimo z
 
 To sprawdzenie dostępności. Kilka pól może mierzyć głównie wielkość gminy. Dopiero walidacja pokaże przydatność każdego z nich.
 
-### Jaką cenę ma dołączenie kolejnych kolumn?
+### Jak dodatkowe cechy zmieniają liczebność próby
 
 Każdy wiersz sprawdziłem niezależnie. Wymagam kompletności wskazanych pól w roku wejścia. Liczb z różnych wierszy nie sumuję.
 
@@ -100,13 +106,13 @@ Każdy podział zawiera wszystkie kwalifikujące się gminy danego roku. Trening
 | 2022 | 2020 | 17 268 | 2457 | 220 (8,95%) | 45,98 | 25,21 |
 | 2023 | 2021 | 19 731 | 2452 | 267 (10,89%) | 44,09 | 18,76 |
 | 2024, wyłącznie kontrola wykonalności | 2022 | 22 188 | 2428 | 339 (13,96%) | — | — |
-| 2025, test zamknięty | 2023 | 24 640 | nie sprawdzałem | — | — | — |
+| 2025, test zamknięty w dniu analizy | 2023 | 24 640 | nie sprawdzałem | — | — | — |
 
 **Dlaczego walidację kończę na 2023 r.?** Przy prognozie na 2025 r. wydanej 31 grudnia 2024 r. nie mogę uzależnić doboru modelu, progu ani cech od pełnego wyniku za 2024 r. Użyłem go do kontroli wykonalności i znamy już jego EDA. To ograniczenie badania retrospektywnego. Proponuję oprzeć wybór wyłącznie na walidacji 2020–2023. Potem ponownie dopasować zamrożoną procedurę na kwalifikujących się wynikach do 2023 r. i jeden raz ocenić wybrane rozwiązania na 2025 r. Zmiana daty decyzji wymaga przeliczenia tej tabeli.
 
 **Powtarzające się gminy.** W 2023 r. 2438 z 2452 kodów z walidacji występowało już w treningu. To odpowiada prognozie przyszłości znanych gmin. Dla oceny transferu na nowe tereny proponuję uzupełniająco odłożyć całe powiaty, wykluczyć ich gminy z treningu we wszystkich latach i zachować odcięcie czasowe. Zmiany kodów i powiązania terytorialne trzeba wtedy sprawdzić przed przypisaniem grup. Z prowadzącym uzgodnię, jak udokumentować oba sprawdzenia.
 
-### Co dają najprostsze reguły i co porównać na kursie?
+### Proste reguły i planowane modele
 
 MAE to średnia wielkość pomyłki bez względu na znak, w osobach na gminę. Każdemu z czterech roczników walidacji nadaję równą wagę. Wartości policzyłem przed zaokrągleniem. Cele mają różne skale. Niższe MAE w P002 nie oznacza przewagi nad P001. Odwołuję się do regresji, klasyfikacji, metod zespołowych i podziału w czasie z lekcji 20, 21, 23 i 38.
 
@@ -118,7 +124,7 @@ MAE to średnia wielkość pomyłki bez względu na znak, w osobach na gminę. K
 
 W P003 w latach 2014–2017 udział spadków wynosił **36,86%**, w latach 2018–2024 **7,40%**. Reguła bez alarmów przeoczyłaby wszystkie **668** spadków w walidacji. Próg trzeba uzgodnić z odbiorcą na podstawie kosztów i liczby możliwych kontroli, a później oceniać osobno w każdym roku. Jeśli powstanie P001, dołączę alarm przy ujemnej prognozie regresji na tych samych gminach.
 
-## 6. Co mogę przygotować wspólnie?
+## 6. Wspólne przygotowanie danych i ocena błędów
 
 1. Przygotuję jedną kontrolę kodu, roku, daty publikacji i wersji danych. Wspólne klucze i [funkcję wskaźników z 02](../02_Analiza_gospodarki/01_Charakterystyka_populacji/01_JDG/src/wskazniki_jdg.py) wykorzystam w każdym wariancie. Etykiety będę tworzył oddzielnie. Kolumny z `Y`, w tym `zmiana_stanu`, saldo i branżowe składniki rejestracji, pozostają poza X.
 2. Uzgodnię te same roczniki, porównywalne zbiory gmin i sposób raportowania błędów. Braki wejść, kodowanie, skalowanie, selekcję i ewentualne wagi klas ustalę wyłącznie w treningu danego podziału. Zachowam czas obliczeń i rozmiar modeli dla Green IT.

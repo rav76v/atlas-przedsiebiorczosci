@@ -6,10 +6,8 @@
 
 **Dane.** GUS BDL pozwala zestawić `wiek_prod`, `bezrobotni`, `stan_*` i `wydatki_inwest_zl`. Dla konkretnego terenu potrzebuję jeszcze dostępności działek, uzbrojenia i dojazdu, np. z ewidencji gminy i danych transportowych. Granice PRG pomogłyby zlokalizować obszar.
 
-**Podejście i ryzyko.** Porównam rangi i warianty wag uzgodnionych z odbiorcą. Metoda k-średnich może wskazać alternatywne lokalizacje o podobnych cechach. Wysokie wydatki w pojedynczym roku mogą dotyczyć jednej inwestycji. Profil gminy nie przesądza o opłacalności konkretnej działki.
+**Jak sprawdzić pomysł.** Uzgodnię z inwestorem wagi kryteriów i sprawdzę, jak zmienia się lista gmin, gdy większe znaczenie mają np. dojazdy lub dostępność pracowników. Grupowanie metodą k-średnich mogłoby wskazać podobne lokalizacje. Wysokie wydatki gminy w jednym roku mogą wynikać z jednej inwestycji. Opłacalność konkretnej działki wymaga osobnej oceny.
 
-Powiązane pomysły i problemy — [K004](../K004_Benchmarking_gospodarczy_gmin/README.md) · [K007](../K007_Rekomendowanie_rynkow_ekspansji/README.md) · [K011](../K011_Prognozowanie_rynku_pracy/README.md)
+**Powiązania** · [K004](../K004_Benchmarking_gospodarczy_gmin/README.md) · [K007](../K007_Rekomendowanie_rynkow_ekspansji/README.md) · [K011](../K011_Prognozowanie_rynku_pracy/README.md)
 
-**Przykład sprawdzenia pomysłu.** Porównałbym kolejność gmin przy różnych wagach dostępności pracowników, sąsiedztwa i dynamiki branży. Duże przesunięcia trzeba pokazać inwestorowi.
-
-[GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [ePraca](../../../01_Dane/06_ePraca/README.md) · [PRG](../../../01_Dane/09_PRG/README.md)
+**Źródła** · [GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [ePraca](../../../01_Dane/06_ePraca/README.md) · [PRG](../../../01_Dane/09_PRG/README.md)

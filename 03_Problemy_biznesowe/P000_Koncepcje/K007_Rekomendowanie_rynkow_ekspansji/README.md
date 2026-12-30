@@ -6,10 +6,8 @@
 
 **Dane.** W GUS BDL mam `przedsiebiorcy`, `rejestracje`, `stan_*` i `ludnosc`. Brakuje historii skuteczności ofert, marży i kosztu obsługi z systemu sprzedaży oraz danych o czasie dojazdu.
 
-**Podejście i ryzyko.** Najpierw porównam rankingi oparte na wielkości rynku i dynamice wpisów. Po uzyskaniu historii sprzedaży można rozważyć regresję spodziewanego wyniku. Dotychczasowy wybór terenów przez handlowców może zniekształcać ocenę nowych lokalizacji.
+**Jak sprawdzić pomysł.** Porównam listę gmin wybranych na podstawie wielkości rynku i dynamiki rejestracji z listą uwzględniającą także czas dojazdu. W pilotażu sprawdzę marżę po odjęciu kosztów obsługi. Po zebraniu danych można rozważyć model regresyjny. Dotychczasowy wybór terenów przez handlowców może zniekształcać ocenę nowych lokalizacji.
 
-Powiązane pomysły i problemy — [K006](../K006_Identyfikacja_luk_branzowych/README.md) · [K014](../K014_Identyfikacja_potencjalu_inwestycyjnego_gmin/README.md) · [P002](../../P002_Prognozowanie_nowych_rejestracji_JDG/README.md)
+**Powiązania** · [K006](../K006_Identyfikacja_luk_branzowych/README.md) · [K014](../K014_Identyfikacja_potencjalu_inwestycyjnego_gmin/README.md) · [P002](../../P002_Prognozowanie_nowych_rejestracji_JDG/README.md)
 
-**Przykład sprawdzenia pomysłu.** Porównałbym ranking zbudowany z dynamiki rejestracji i liczby mieszkańców z rankingiem po dodaniu dostępności sąsiednich rynków. Trafność wymaga danych o wynikach działalności.
-
-[GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [CEIDG](../../../01_Dane/02_CEIDG/README.md) · [PRG](../../../01_Dane/09_PRG/README.md)
+**Źródła** · [GUS BDL](../../../01_Dane/01_GUS_BDL/README.md) · [CEIDG](../../../01_Dane/02_CEIDG/README.md) · [PRG](../../../01_Dane/09_PRG/README.md)
