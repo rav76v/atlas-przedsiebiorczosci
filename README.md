@@ -168,16 +168,14 @@ Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/0
 
 [Konfiguracja środowiska](00_Infrastruktura/README.md) · [Od eksportów GUS do panelu](01_Dane/01_GUS_BDL/notebooks/README.md) · [Praca z PostgreSQL](01_Dane/database/README.md) · [Porównanie zadań](03_Problemy_biznesowe/README.md) · [Kierunki rozwoju](docs/KONCEPCJA_PROJEKTU.md) · [Weryfikacja wyników](docs/POCHODZENIE_WYDANIA.md)
 
-## Autor i pochodzenie projektu
+## Autorstwo i wykorzystanie AI
 
 **Rafał Sawicki** · projekt zaliczeniowy z Data Science.
 
-Pomysł na Atlas zrodził się z dwóch pytań. Czym różnią się lokalne gospodarki i kiedy prognoza pomaga podjąć decyzję biznesową? Wybrałem gminę jako jednostkę badania, bo średnia dla powiatu może ukryć różnice między sąsiednimi gminami. W pierwszej wersji ograniczyłem badanie do osób fizycznych prowadzących działalność gospodarczą.
+Opracowałem koncepcję Atlasu i wybrałem gminę jako jednostkę badania. Chciałem, żeby z analiz i prognoz mogły korzystać również osoby bez znajomości Pythona, dlatego założyłem niezależne działanie środowiska badawczego i aplikacji.
 
-Zdecydowałem się na walidację czasową dla znanych gmin. Zatwierdziłem kryteria sukcesu, wybór finalistów, zamrożenie prognoz i jednorazowe otwarcie testu za 2025 r.
+Postawiłem hipotezę o wpływie sezonowych zawieszeń działalności w gminach turystycznych. Zdecydowałem o sposobie walidacji i zasadach wyboru finalistów. Zwróciłem też uwagę na ograniczenia prognoz wynikające z braku danych o innych podmiotach gospodarczych i sytuacji makroekonomicznej.
 
-Postawiłem hipotezę, że w gminach turystycznych sezonowe zawieszanie działalności może częściowo wyjaśniać różnicę między liczbą wpisów a liczbą aktywnych firm. Dane roczne nie pozwalają ustalić skali tego zjawiska. Zwróciłem też uwagę na ograniczenia prognoz. W modelach brakuje informacji o innych podmiotach, w tym spółkach, oraz o sytuacji makroekonomicznej, np. inflacji i stopach procentowych.
-
-**Wykorzystanie AI.** Z ChatGPT omawiałem koncepcję, pytania badawcze, hipotezy i interpretację wyników. Korzystałem też z jego pomocy przy redakcji i przygotowaniu materiałów prezentacyjnych. Codex współprojektował rozwiązania, przygotowywał infrastrukturę, kod, notebooki, testy i dokumentację, pobierał dane, wykonywał obliczenia i sprawdzał wyniki.
+Z ChatGPT omawiałem koncepcję i interpretację wyników oraz przygotowywałem materiały, a Codex współtworzył rozwiązania techniczne, pisał i sprawdzał kod oraz przeprowadzał eksperymenty.
 
 Repozytorium zawiera uporządkowane wydanie wcześniejszego projektu badawczego. [Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md).
