@@ -180,10 +180,12 @@ Trzy rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/
 
 **Rafał Sawicki** · projekt zaliczeniowy z Data Science.
 
-Opracowałem koncepcję Atlasu i wybrałem gminę jako jednostkę badania. Chciałem, żeby z analiz i prognoz mogły korzystać również osoby bez znajomości Pythona, dlatego założyłem niezależne działanie środowiska badawczego i aplikacji.
+Pomysł na Atlas zrodził się z dwóch pytań. Czym różnią się lokalne gospodarki i kiedy prognoza pomaga podjąć decyzję biznesową? Wybrałem gminę jako jednostkę badania, bo średnia dla powiatu może ukryć różnice między sąsiednimi gminami. W pierwszej wersji ograniczyłem badanie do osób fizycznych prowadzących działalność gospodarczą.
 
-Postawiłem hipotezę o wpływie sezonowych zawieszeń działalności w gminach turystycznych. Zdecydowałem o sposobie walidacji i zasadach wyboru finalistów. Zwróciłem też uwagę na ograniczenia prognoz wynikające z braku danych o innych podmiotach gospodarczych i sytuacji makroekonomicznej.
+Zdecydowałem się na walidację czasową dla znanych gmin. Zatwierdziłem kryteria sukcesu, wybór finalistów, zamrożenie prognoz i jednorazowe otwarcie testu za 2025 r.
 
-Z ChatGPT omawiałem koncepcję i interpretację wyników oraz przygotowywałem materiały, a Codex współtworzył rozwiązania techniczne, pisał i sprawdzał kod, uruchamiał uzgodnione eksperymenty oraz wspierał obsługę systemu kontroli wersji Git, w tym przygotowywanie, opisywanie i publikowanie commitów w repozytorium GitHub.
+Postawiłem hipotezę, że w gminach turystycznych sezonowe zawieszanie działalności może częściowo wyjaśniać różnicę między liczbą wpisów a liczbą aktywnych firm. Dane roczne nie pozwalają ustalić skali tego zjawiska. Zwróciłem też uwagę na ograniczenia prognoz. W modelach brakuje informacji o innych podmiotach, w tym spółkach, oraz o sytuacji makroekonomicznej, np. inflacji i stopach procentowych.
+
+Wykorzystanie AI. Z ChatGPT omawiałem koncepcję i interpretację wyników oraz przygotowywałem materiały, a Codex współtworzył rozwiązania techniczne, pisał i sprawdzał kod, uruchamiał uzgodnione eksperymenty oraz wspierał obsługę systemu kontroli wersji Git, w tym przygotowywanie, opisywanie i publikowanie commitów w repozytorium GitHub.
 
 Repozytorium zawiera uporządkowane wydanie wcześniejszego projektu badawczego. [Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md).
