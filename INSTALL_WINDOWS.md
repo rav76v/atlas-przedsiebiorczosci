@@ -82,7 +82,7 @@ Polecenie pobiera główną gałąź `main`. Jeśli masz już właściwą kopię
 
 ### 6. Aplikacja · prognoza dla Turawy
 
-Od autora potrzebujesz **Atlas-2025-v1.zip**. To oddzielna paczka z modelami. Zawiera pliki pickle, dlatego zweryfikuj nadawcę i sumę przed rozpakowaniem. W Ubuntu otwórz katalog domowy w Eksploratorze Windows.
+Pobierz [Atlas-2025-v1.zip](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/download/v1.0.0/Atlas-2025-v1.zip) z GitHub Releases. To oddzielna paczka z modelami. Zawiera pliki pickle, dlatego zweryfikuj nadawcę i sumę przed rozpakowaniem. W Ubuntu otwórz katalog domowy w Eksploratorze Windows.
 
 ```bash
 cd ~

@@ -26,7 +26,7 @@ make demo-test
 
 Otwórz [Atlas JDG](http://127.0.0.1:8502). Polecenie `make demo` wyświetla adres po starcie. Jeśli port jest zajęty, wybierz inny, np. `ATLAS_PORT=8503 make demo`. Przy kolejnych poleceniach zachowaj tę samą wartość. Adresy w tym przewodniku zakładają port domyślny.
 
-**Pakiety lokalne.** Do wykonania prognozy potrzebujesz zaufanej kopii katalogów `modele_lokalne/2025-v1/wejscie` oraz `modele_lokalne/2025-v1/wydanie` w katalogu głównym projektu. [Opis plików i sum kontrolnych](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) podaje oczekiwany układ. Pakiety są przekazywane osobno przez autora. Nie wczytuj obcych plików pickle. Brak lub niezgodność pliku zatrzymuje start. Bez pakietów można czytać [wyniki i wykresy](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md) oraz uruchomić `make sprawdz-wyniki`.
+**Pakiety lokalne.** Do wykonania prognozy potrzebujesz zaufanej kopii katalogów `modele_lokalne/2025-v1/wejscie` oraz `modele_lokalne/2025-v1/wydanie` w katalogu głównym projektu. [Opis plików i sum kontrolnych](../03_Problemy_biznesowe/wspolne/zamrozenie/README.md) podaje oczekiwany układ. Pobierz [Atlas-2025-v1.zip](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/download/v1.0.0/Atlas-2025-v1.zip) z GitHub Releases i [sprawdź sumę przed rozpakowaniem](../INSTALL.md#demo-na-innym-komputerze). Nie wczytuj obcych plików pickle. Brak lub niezgodność pliku zatrzymuje start. Bez pakietów można czytać [wyniki i wykresy](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md) oraz uruchomić `make sprawdz-wyniki`.
 
 ## Pierwsze trzy minuty
 
@@ -92,4 +92,4 @@ Model wejścia odrzuca m.in. kod liczbowy, obce pola i inny problem. Błędne ż
 
 ## Demo z czystego klonu
 
-[Instalacja na drugim komputerze](../INSTALL.md#demo-na-innym-komputerze) opisuje osobną paczkę od autora i sprawdzenie jej sumy przed rozpakowaniem. Gdy nie masz pakietów, przejdź do [zapisanych wyników](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md).
+[Instalacja na drugim komputerze](../INSTALL.md#demo-na-innym-komputerze) opisuje paczkę z GitHub Releases i sprawdzenie jej sumy przed rozpakowaniem. Gdy nie masz pakietów, przejdź do [zapisanych wyników](../03_Problemy_biznesowe/wspolne/ocena_2025/README.md).

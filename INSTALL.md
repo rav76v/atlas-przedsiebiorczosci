@@ -6,7 +6,7 @@ Na komputerze z Windows 11 skorzystaj z [instrukcji dla Ubuntu w WSL 2](INSTALL_
 
 ## Przygotowanie
 
-Przykłady dotyczą Linuksa z Bash, Git, GNU Make, GNU coreutils, Pythonem 3.11+ i Docker Engine z Compose v2. Pierwsze budowanie obrazów wymaga dostępu do rejestru i pakietów Pythona. Archiwa GUS są w repozytorium. Poniższe polecenie pobiera główną gałąź `main`. Jeśli repozytorium jest prywatne, potrzebujesz dostępu od autora.
+Przykłady dotyczą Linuksa z Bash, Git, GNU Make, GNU coreutils, Pythonem 3.11+ i Docker Engine z Compose v2. Pierwsze budowanie obrazów wymaga dostępu do rejestru i pakietów Pythona. Archiwa GUS są w repozytorium. Poniższe polecenie pobiera główną gałąź `main`.
 
 ```sh
 git clone --branch main https://github.com/rav76v/atlas-przedsiebiorczosci.git atlas_przedsiebiorczosci
@@ -42,7 +42,9 @@ Każdy przebieg trafia do osobnego podkatalogu `03_Problemy_biznesowe/wspolne/ro
 
 ## Demo na innym komputerze
 
-Do [Atlasu JDG](05_Aplikacja/README.md) potrzebujesz osobnego, zaufanego pakietu autora **Atlas-2025-v1.zip**. Bez niego działają wszystkie powyższe ścieżki. Pliki pickle mogą wykonać kod. Najpierw potwierdź nadawcę i sumę paczki. Uruchom poniższe polecenia w czystym klonie, podając własną ścieżkę do pobranego pliku. Zatrzymaj się przy błędzie.
+Pobierz [Atlas-2025-v1.zip](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/download/v1.0.0/Atlas-2025-v1.zip) z [GitHub Releases · v1.0.0](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/tag/v1.0.0). Wybierz ten plik w sekcji **Assets**. Archiwa z samym kodem źródłowym nie zawierają modeli. Paczka do [Atlasu JDG](05_Aplikacja/README.md) zawiera pięć modeli, ich konfigurację, dane wejściowe i zamrożone prognozy. Do przeglądania wyników nie musisz jej pobierać.
+
+Pliki pickle mogą wykonać kod podczas wczytywania. Korzystaj z oficjalnego wydania i sprawdź SHA-256 przed rozpakowaniem. Uruchom poniższe polecenia w czystym klonie, podając własną ścieżkę do pobranego pliku. Zatrzymaj się przy błędzie.
 
 ```sh
 pakiet="$HOME/Downloads/Atlas-2025-v1.zip"

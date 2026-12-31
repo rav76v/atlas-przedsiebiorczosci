@@ -162,7 +162,7 @@ Polecenie uruchamia JupyterLab i PostgreSQL w oddzielnych kontenerach oraz spraw
 
 **Jak sprawdzić wyniki?** Otwórz [raport z testu 2025](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) lub wykonaj `make quick`, żeby sprawdzić zapisane wyniki i dane bez treningu. Polecenie `make all` odtwarza pracę od archiwów GUS do walidacji za lata 2020–2023. [Instrukcja dla Linuksa](INSTALL.md) opisuje oba warianty.
 
-**Jak uruchomić demo?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli, które udostępniam oddzielnie. Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [ćwiczenia z zapisanymi prognozami](04_Prezentacja_projektu/Atlas_prezentacja.html).
+**Jak uruchomić demo?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli. Pobierz [Atlas-2025-v1.zip](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/download/v1.0.0/Atlas-2025-v1.zip) z [GitHub Releases](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/tag/v1.0.0). Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [ćwiczenia z zapisanymi prognozami](04_Prezentacja_projektu/Atlas_prezentacja.html).
 
 Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) przed modelowaniem i [interfejs Streamlit połączony z API](docs/ARCHITEKTURA.md).
 
