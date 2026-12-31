@@ -1,0 +1,71 @@
+# Nginx na hoście łączy się tylko z widokiem. Dane i kod pochodzą z jednego wydania.
+name: atlas-cloud
+x-runtime: &runtime
+  image: ${ATLAS_IMAGE:?wskaż obraz wydania}
+  pull_policy: never
+  user: "65532:65532"
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=96m,mode=1777"]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  init: true
+  restart: unless-stopped
+  pids_limit: 96
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  api:
+    <<: *runtime
+    networks: [backend]
+    volumes:
+      - ./api:/dane:ro,Z
+      - ./kod-api:/demo:ro,Z
+    environment:
+      ATLAS_PUBLIC: "1"
+    cpus: 0.40
+    mem_limit: 448m
+    memswap_limit: 448m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 25s
+      timeout: 6s
+      start_period: 60s
+      start_interval: 3s
+      retries: 4
+  widok:
+    <<: *runtime
+    networks: [backend, frontend]
+    ports:
+      - "127.0.0.1:${ATLAS_PORT:-18502}:8501"
+    command: ["streamlit", "run", "atlas.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.serverAddress=${ATLAS_HOST:?podaj adres publiczny}",
+              "--browser.serverPort=${ATLAS_HTTPS_PORT:-443}", "--server.fileWatcherType=none",
+              "--server.disconnectedSessionTTL=20", "--server.enableXsrfProtection=true", "--server.enableCORS=true",
+              "--browser.gatherUsageStats=false"]
+    environment:
+      API_URL: http://api:8000
+      ATLAS_PUBLIC: "1"
+      PYTHONPATH: /demo:/dane/analizy
+    volumes:
+      - ./widok:/dane:ro,Z
+      - ./kod-widok:/demo:ro,Z
+    cpus: 0.35
+    mem_limit: 576m
+    memswap_limit: 576m
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3)"]
+      interval: 25s
+      timeout: 6s
+      start_period: 60s
+      start_interval: 3s
+      retries: 4
+networks:
+  backend:
+    internal: true
+  frontend: {}

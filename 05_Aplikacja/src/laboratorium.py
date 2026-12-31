@@ -28,6 +28,8 @@ def problem():
 def zapytaj(kod, p, model):
     q = {"teryt": kod, "problem": p, "model": model}
     r = httpx.post(os.environ["API_URL"] + "/predict", json=q, timeout=15, trust_env=False)
+    if r.status_code == 429:
+        raise BlockingIOError
     r.raise_for_status()
     d = r.json()
     if (d["teryt"], d["problem"], d["wydanie"], d["dane_do"], d["rok"]) != (
@@ -107,11 +109,20 @@ def prognozuj(kod, przejdz):
     if st.button("Prognozuj", type="primary", icon=":material/bolt:"):
         stan.pop("predykcja", None)
         stan.odslon = False
+        if os.getenv("ATLAS_PUBLIC") == "1":
+            teraz = perf_counter()
+            if teraz - stan.get("ostatnia_proba", -10) < 3:
+                st.info("Odczekaj trzy sekundy przed kolejną prognozą.")
+                return
+            stan.ostatnia_proba = teraz
         try:
             with st.spinner("FastAPI oblicza prognozę…"):
                 poczatek = perf_counter()
                 stan.predykcja = zapytaj(*klucz)
                 stan.czas_ms = (perf_counter() - poczatek) * 1000
+        except BlockingIOError:
+            st.info("Trwa obliczanie innej prognozy. Spróbuj ponownie za kilka sekund.")
+            return
         except (httpx.HTTPError, ValueError, KeyError, TypeError):
             st.error("Nie udało się pobrać prognozy. Sprawdź dostępność usługi API i spróbuj ponownie. "
                      "Profile gmin i utrwalone wyniki pozostają dostępne.")

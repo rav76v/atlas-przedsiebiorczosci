@@ -1,6 +1,8 @@
 """Jedna predykcja z odizolowanej historii. Do API nie trafiają wyniki testu."""
 
 import json
+import os
+from threading import BoundedSemaphore
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -69,8 +71,23 @@ def stan():
     return {"stan": "gotowe", "wydanie": "2025-v1"}
 
 
+# Jedna instancja Uvicorn w środowisku użytkowym. Kontrola zdrowia pozostaje dostępna.
+_limit = BoundedSemaphore(1) if os.getenv("ATLAS_PUBLIC") == "1" else None
+
+
 @app.post("/predict", response_model=Odpowiedz, response_model_exclude_none=True)
 def oblicz(q: Zapytanie, request: Request):
+    if _limit is None:
+        return odpowiedz(q, request)
+    if not _limit.acquire(timeout=2):
+        raise HTTPException(429, "Trwa inne obliczenie.", headers={"Retry-After": "3"})
+    try:
+        return odpowiedz(q, request)
+    finally:
+        _limit.release()
+
+
+def odpowiedz(q: Zapytanie, request: Request):
     h, pakiety, ranking = request.app.state.zasoby
     p, kod = q.problem, q.teryt
     if kod not in ranking.index:

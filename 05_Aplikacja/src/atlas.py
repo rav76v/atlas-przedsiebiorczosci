@@ -1,5 +1,6 @@
 """Punkt wejścia Streamlit. Stan wyboru jest wspólny dla wszystkich stron."""
 
+import os
 from html import escape
 from pathlib import Path
 
@@ -164,6 +165,15 @@ with st.sidebar:
             st.page_link(strony[k], width="stretch", query_params={"teryt": stan.kod})
     r = slownik().loc[stan.kod]
     st.html(f'<div class="memo">Wybrana gmina<b>{escape(r.gmina)}</b>{escape(r.rodzaj)} · {stan.kod}</div>')
+    if os.getenv("ATLAS_PUBLIC") == "1":
+        with st.expander("Materiały i kod", icon=":material/menu_book:"):
+            st.markdown(
+                "[Przewodnik](/materialy/)  \n"
+                "[Slajdy interaktywne](/materialy/Atlas_prezentacja.html)  \n"
+                "[Prezentacja PDF](/materialy/Atlas_prezentacja.pdf)  \n"
+                "[Streszczenie PDF](/materialy/Atlas_streszczenie.pdf)  \n"
+                "[Kod na GitHubie](https://github.com/rav76v/atlas-przedsiebiorczosci)"
+            )
 strona.run()
 st.divider()
 st.caption("Atlas JDG  ·  GUS BDL  ·  REGON  ·  bdl-v1  /  Symulacja historyczna 2025-v1")
