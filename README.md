@@ -8,9 +8,11 @@ W Atlasie sprawdzisz, jak często zdarzają się takie sytuacje, znajdziesz gmin
 
 [Co dzieje się w gminach?](#co-dzieje-się-w-gminach) · [Trzy problemy biznesowe](#trzy-pytania-o-gminę) · [Wyniki 2025](#co-pokazał-test) · [Demo](#atlas-jdg) · [Uruchomienie](#pierwsze-uruchomienie)
 
-**Poznaj Atlas bez instalacji** · [Przewodnik HTML](04_Prezentacja_projektu/Atlas_podglad.html) · [Streszczenie na jednej stronie](04_Prezentacja_projektu/Atlas_streszczenie.pdf) · [Slajdy z ćwiczeniem](04_Prezentacja_projektu/Atlas_prezentacja.html) · [13 slajdów w PDF](04_Prezentacja_projektu/Atlas_prezentacja.pdf)
+**[Uruchom Atlas JDG online](https://45.83.41.133/)**
 
-Ile miejsc dla nowych klientów przygotować w biurze rachunkowym w Turawie? Otwórz slajdy HTML i wybierz **Ćwiczenie z Turawy**. Żeby przechodzić z przewodnika do pozostałych materiałów bez internetu, pobierz wszystkie cztery pliki do jednego katalogu. [Opis materiałów i zrzuty ekranu](04_Prezentacja_projektu/README.md) · [Źródła wyników ze slajdów](04_Prezentacja_projektu/KONCEPCJA_PREZENTACJI.md)
+**Poznaj Atlas bez instalacji** · [Przewodnik HTML](https://45.83.41.133/materialy/Atlas_podglad.html) · [Streszczenie na jednej stronie](https://45.83.41.133/materialy/Atlas_streszczenie.pdf) · [Slajdy z ćwiczeniem](https://45.83.41.133/materialy/Atlas_prezentacja.html) · [13 slajdów w PDF](https://45.83.41.133/materialy/Atlas_prezentacja.pdf)
+
+Ile miejsc dla nowych klientów przygotować w biurze rachunkowym w Turawie? Otwórz slajdy HTML i wybierz **Ćwiczenie z Turawy**. Żeby przechodzić z przewodnika do pozostałych materiałów bez internetu, pobierz wszystkie cztery pliki z [katalogu materiałów](04_Prezentacja_projektu/) do jednego katalogu lokalnego. [Opis materiałów i zrzuty ekranu](04_Prezentacja_projektu/README.md) · [Źródła wyników ze slajdów](04_Prezentacja_projektu/KONCEPCJA_PREZENTACJI.md)
 
 ## Od gminy do gospodarki kraju
 
@@ -122,7 +124,7 @@ Chciałem, żeby z wyników Atlasu mogła korzystać także osoba, która nie zn
 - W **środowisku analityczno-badawczym** można pozyskiwać i przygotowywać dane, prowadzić analizy, porównywać modele i je trenować.
 - W **środowisku użytkowym** wystarczy przeglądarka, żeby porównać gminy i uzyskać prognozę z wytrenowanego modelu.
 
-Oba środowiska łączy [pakiet wdrożeniowy](INSTALL.md#demo-na-innym-komputerze) z modelami, ich konfiguracją i danymi wejściowymi. Aplikacja korzysta z niego oraz z wyników zapisanych w repozytorium. Działa bez środowiska treningowego, JupyterLab i PostgreSQL. Ten podział jest podstawą planowanego wdrożenia w chmurze.
+Oba środowiska łączy [pakiet wdrożeniowy](INSTALL.md#demo-na-innym-komputerze) z modelami, ich konfiguracją i danymi wejściowymi. Aplikacja korzysta z niego oraz z wyników zapisanych w repozytorium. Działa bez środowiska treningowego, JupyterLab i PostgreSQL. Ten podział umożliwił wdrożenie środowiska użytkowego na serwerze Kamatera bez instalowania środowiska badawczego. [Publiczna aplikacja Atlas JDG](https://45.83.41.133/) działa w dwóch kontenerach Docker, za pośrednictwem Nginx z szyfrowanym połączeniem HTTPS. [Kod przygotowania wdrożenia](05_Aplikacja/wdrozenie/).
 
 ### Jak działa aplikacja
 
@@ -133,6 +135,8 @@ W Atlasie JDG możesz obejrzeć profil gminy, znaleźć podobne gminy i porówna
 Wybierz gminę i zadanie, a następnie kliknij „Prognozuj”. Interfejs **Streamlit** prześle zapytanie do **FastAPI**. **Pydantic** sprawdzi poprawność danych wejściowych, a wytrenowany model obliczy prognozę. Gdy zechcesz ją zweryfikować, kliknij „Pokaż rzeczywisty wynik”.
 
 ### Przykład z Turawy
+
+[Wykonaj prognozę i symulację biznesową w aplikacji](https://45.83.41.133/prognoza?teryt=1609132&problem=P002).
 
 Biuro rachunkowe zakłada, że obsłuży 5% nowo zarejestrowanych przedsiębiorców. Rezerwuje jedno miejsce na każde rozpoczęte 20 rejestracji. Ile miejsc powinno przygotować?
 
@@ -145,6 +149,10 @@ Biuro rachunkowe zakłada, że obsłuży 5% nowo zarejestrowanych przedsiębiorc
 Prosta reguła dała dokładniejszą prognozę, ale w obu przypadkach biuro zarezerwowałoby cztery miejsca. Wystarczyłyby trzy. Przy założonym koszcie 100 zł za niewykorzystane miejsce biuro straciłoby **100 zł** niezależnie od wybranej metody. Udział w rynku i koszt miejsca to założenia symulacji.
 
 ## Pierwsze uruchomienie
+
+**Bez instalacji:** [otwórz publiczną aplikację](https://45.83.41.133/) w przeglądarce internetowej.
+
+Poniższe instrukcje dotyczą uruchomienia projektu na własnym komputerze.
 
 **Instrukcje instalacji** · [Linux](INSTALL.md) · [Windows 11 z Ubuntu w WSL 2](INSTALL_WINDOWS.md) · [Windows 11 w PDF](Atlas_Instrukcja_Windows.pdf)
 
@@ -162,9 +170,9 @@ Polecenie uruchamia JupyterLab i PostgreSQL w oddzielnych kontenerach oraz spraw
 
 **Jak sprawdzić wyniki?** Otwórz [raport z testu 2025](docs/WYNIKI_TESTU_KONCOWEGO_2025.md) lub wykonaj `make quick`, żeby sprawdzić zapisane wyniki i dane bez treningu. Polecenie `make all` odtwarza pracę od archiwów GUS do walidacji za lata 2020–2023. [Instrukcja dla Linuksa](INSTALL.md) opisuje oba warianty.
 
-**Jak uruchomić demo?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli. Pobierz [Atlas-2025-v1.zip](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/download/v1.0.0/Atlas-2025-v1.zip) z [GitHub Releases](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/tag/v1.0.0). Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [ćwiczenia z zapisanymi prognozami](04_Prezentacja_projektu/Atlas_prezentacja.html).
+**Jak uruchomić demo lokalnie?** [Atlas JDG](05_Aplikacja/README.md) korzysta z pięciu modeli. Pobierz [Atlas-2025-v1.zip](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/download/v1.0.0/Atlas-2025-v1.zip) z [GitHub Releases](https://github.com/rav76v/atlas-przedsiebiorczosci/releases/tag/v1.0.0). Po [sprawdzeniu i rozpakowaniu paczki](INSTALL.md#demo-na-innym-komputerze) uruchom `make demo` i otwórz [prognozę dla Turawy](http://127.0.0.1:8502/prognoza?teryt=1609132&problem=P002). Bez paczki możesz skorzystać z [ćwiczenia z zapisanymi prognozami](04_Prezentacja_projektu/Atlas_prezentacja.html).
 
-Dwa rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) przed modelowaniem i [interfejs Streamlit połączony z API](docs/ARCHITEKTURA.md).
+Trzy rozszerzenia end-to-end to [automatyczna kontrola jakości danych](01_Dane/01_GUS_BDL/notebooks/08_Walidacja_jakosci_danych.ipynb) przed modelowaniem, [interfejs Streamlit połączony z API](docs/ARCHITEKTURA.md) oraz [publiczne wdrożenie aplikacji w chmurze](https://45.83.41.133/).
 
 [Konfiguracja środowiska](00_Infrastruktura/README.md) · [Od eksportów GUS do panelu](01_Dane/01_GUS_BDL/notebooks/README.md) · [Praca z PostgreSQL](01_Dane/database/README.md) · [Porównanie zadań](03_Problemy_biznesowe/README.md) · [Kierunki rozwoju](docs/KONCEPCJA_PROJEKTU.md) · [Weryfikacja wyników](docs/POCHODZENIE_WYDANIA.md)
 
@@ -176,6 +184,6 @@ Opracowałem koncepcję Atlasu i wybrałem gminę jako jednostkę badania. Chcia
 
 Postawiłem hipotezę o wpływie sezonowych zawieszeń działalności w gminach turystycznych. Zdecydowałem o sposobie walidacji i zasadach wyboru finalistów. Zwróciłem też uwagę na ograniczenia prognoz wynikające z braku danych o innych podmiotach gospodarczych i sytuacji makroekonomicznej.
 
-Z ChatGPT omawiałem koncepcję i interpretację wyników oraz przygotowywałem materiały, a Codex współtworzył rozwiązania techniczne, pisał i sprawdzał kod oraz przeprowadzał eksperymenty.
+Z ChatGPT omawiałem koncepcję i interpretację wyników oraz przygotowywałem materiały, a Codex współtworzył rozwiązania techniczne, pisał i sprawdzał kod, uruchamiał uzgodnione eksperymenty oraz wspierał obsługę systemu kontroli wersji Git, w tym przygotowywanie, opisywanie i publikowanie commitów w repozytorium GitHub.
 
 Repozytorium zawiera uporządkowane wydanie wcześniejszego projektu badawczego. [Pochodzenie danych, kodu i wyników](docs/POCHODZENIE_WYDANIA.md).
